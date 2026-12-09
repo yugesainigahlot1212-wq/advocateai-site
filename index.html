@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Advocate AI · Your legal practice in your pocket</title>
+    <meta name="description" content="Advocate AI: case diary, CNR case fetch, cause list, fees and Hindi voice notes for advocates of Rajasthan. Android first." />
+    <meta name="theme-color" content="#0a1230" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Noto+Sans+Devanagari:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="hero.css" />
+    <style>
+      :root {
+        --x-navy: #0a1230;
+        --x-navy-2: #101b44;
+        --x-gold: #e7c26a;
+        --x-gold-2: #c9973a;
+        --x-gold-soft: rgba(231, 194, 106, 0.16);
+        --x-white: #ffffff;
+        --x-muted: rgba(235, 239, 255, 0.72);
+        --x-line: rgba(255, 255, 255, 0.12);
+        --x-glass: #151f48;
+        --x-glass-2: #1c2858;
+        --x-gold-tint: #2a2a3c;
+        --x-hindi: "Noto Sans Devanagari", var(--sans);
+        --x-wide: 1360px;
+      }
+      body.x-body {
+        background: var(--x-navy);
+        color: var(--x-white);
+        font-family: var(--sans);
+      }
+      .x-body .page { max-width: none; padding: 0; gap: 0; }
+      .x-body a { color: inherit; }
+      .x-body :focus-visible { outline-color: var(--x-gold); }
+      .x-bleed { position: relative; width: 100%; }
+      .x-wrap { max-width: var(--x-wide); margin: 0 auto; padding-inline: clamp(20px, 4vw, 56px); }
+
+      /* top bar */
+      .x-bar {
+        position: fixed; inset: 0 0 auto 0; z-index: 50;
+        background: rgba(10, 18, 48, 0.62);
+        backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
+        border-bottom: 1px solid var(--x-line);
+      }
+      .x-bar__in { display: flex; align-items: center; gap: 24px; height: 64px; }
+      .x-mark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: var(--weight-medium); font-size: 17px; letter-spacing: -0.01em; }
+      .x-mark svg { width: 28px; height: 28px; color: var(--x-gold); filter: drop-shadow(0 0 8px rgba(231, 194, 106, 0.45)); }
+      .x-mark b { color: var(--x-gold); font-weight: var(--weight-medium); }
+      .x-bar__links { display: flex; gap: 28px; margin-left: auto; }
+      .x-bar__links a { text-decoration: none; color: var(--x-muted); font: var(--type-label); transition: color var(--dur-quick) var(--ease-out); }
+      .x-bar__links a:hover { color: var(--x-white); }
+      .x-bar__cta { display: flex; gap: 10px; }
+
+      .x-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: var(--tap); padding: 0 20px; border-radius: var(--r-pill);
+        font: var(--type-label); font-weight: var(--weight-medium); text-decoration: none; white-space: nowrap;
+        transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out), background var(--dur-quick) var(--ease-out);
+      }
+      .x-btn--gold {
+        background-color: var(--x-gold);
+        background-image: linear-gradient(135deg, #f6dc95, var(--x-gold) 45%, var(--x-gold-2));
+        color: #1a1405 !important; box-shadow: 0 6px 24px rgba(231, 194, 106, 0.3);
+      }
+      .x-btn--gold:hover { transform: translateY(-1px); box-shadow: 0 10px 32px rgba(231, 194, 106, 0.45); }
+      .x-btn--ghost { border: 1px solid rgba(231, 194, 106, 0.55); color: var(--x-gold) !important; background: transparent; }
+      .x-btn--ghost:hover { background: var(--x-gold-tint); }
+      .x-btn--line { border: 1px solid var(--x-line); background: var(--x-glass); color: var(--x-white); }
+      .x-btn--line:hover { background: var(--x-glass-2); }
+
+      /* scene dots */
+      .x-dots { position: fixed; right: clamp(12px, 2vw, 28px); top: 50%; transform: translateY(-50%); z-index: 40; display: flex; flex-direction: column; gap: 6px; }
+      .x-dots button {
+        width: var(--tap); height: 32px; border: 0; background: none; cursor: pointer; padding: 0;
+        display: grid; place-items: center; position: relative;
+      }
+      .x-dots button::before {
+        content: ""; width: 8px; height: 8px; border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3); transition: all var(--dur-quick) var(--ease-out);
+      }
+      .x-dots button.is-on::before { background: var(--x-gold); height: 22px; border-radius: 6px; box-shadow: 0 0 12px rgba(231, 194, 106, 0.7); }
+      .x-dots span { position: absolute; right: 40px; font: var(--type-caption); color: var(--x-muted); opacity: 0; white-space: nowrap; transition: opacity var(--dur-quick); }
+      .x-dots button:hover span, .x-dots button:focus-visible span { opacity: 1; }
+
+      /* scenes */
+      .x-scene { --p: 0; --o: 1; --s: 1; position: relative; height: 240vh; }
+      .x-scene__stick {
+        position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+        display: flex; align-items: center;
+      }
+      .x-scene__glow {
+        position: absolute; inset: -20%; pointer-events: none;
+        background:
+          radial-gradient(40% 40% at var(--gx, 70%) 40%, rgba(231, 194, 106, 0.14), transparent 70%),
+          radial-gradient(50% 50% at 20% 80%, rgba(60, 90, 200, 0.22), transparent 70%);
+        transform: translateY(calc(var(--p) * -8%));
+      }
+      .x-scene__in {
+        position: relative; width: 100%;
+        opacity: var(--o); transform: scale(var(--s)); transition: opacity 0.1s linear;
+        will-change: opacity, transform;
+      }
+      .x-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 88px); align-items: center; padding-top: 64px; }
+      .x-grid--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+      .x-grid--flip .x-copy { order: 2; }
+
+      .x-eyebrow { font: var(--type-tag); letter-spacing: 0.14em; text-transform: uppercase; color: var(--x-gold); margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+      .x-eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+      .x-h {
+        font-family: var(--sans); font-weight: var(--weight-medium);
+        font-size: clamp(36px, 4.6vw, 76px); line-height: 1.04; letter-spacing: -0.035em;
+      }
+      .x-h1 { font-size: clamp(40px, 5.4vw, 92px); }
+      .x-w { display: inline-block; opacity: 0; transform: translateY(0.5em); filter: blur(8px); transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out), filter 0.7s var(--ease-out); transition-delay: calc(var(--i) * 85ms); }
+      .is-in .x-w { opacity: 1; transform: none; filter: none; }
+      .x-goldtext {
+        background: linear-gradient(100deg, #fff2c9, var(--x-gold) 30%, var(--x-gold-2) 55%, #fff2c9 80%);
+        background-size: 220% 100%; -webkit-background-clip: text; background-clip: text;
+        color: var(--x-gold); -webkit-text-fill-color: transparent;
+        animation: x-sheen 6s linear infinite; text-shadow: 0 0 40px rgba(231, 194, 106, 0.25);
+      }
+      @keyframes x-sheen { to { background-position: -220% 0; } }
+      .x-hindi { font-family: var(--x-hindi); font-size: clamp(18px, 1.7vw, 26px); color: var(--x-gold); margin-top: 16px; opacity: 0; transform: translateY(10px); transition: all 0.8s var(--ease-out) 0.5s; }
+      .x-sub { font-size: clamp(15px, 1.2vw, 19px); line-height: 1.55; color: var(--x-muted); margin-top: 20px; max-width: 34em; opacity: 0; transition: opacity 0.8s var(--ease-out) 0.7s; }
+      .is-in .x-hindi, .is-in .x-sub, .is-in .x-points, .is-in .x-actions { opacity: 1; transform: none; }
+      .x-points { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 10px; opacity: 0; transform: translateY(14px); transition: all 0.8s var(--ease-out) 0.85s; }
+      .x-points li {
+        display: flex; gap: 14px; align-items: flex-start; padding: 14px 18px; border-radius: var(--r-m);
+        background: var(--x-glass); border: 1px solid var(--x-line);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        font-size: 15px; line-height: 1.45;
+      }
+      .x-points li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--x-gold); box-shadow: 0 0 10px var(--x-gold); }
+      .x-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 32px; opacity: 0; transform: translateY(14px); transition: all 0.8s var(--ease-out) 0.85s; }
+      .x-already { margin-top: 18px; font: var(--type-small); color: var(--x-muted); }
+      .x-already a { color: var(--x-gold); text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); padding-inline: 4px; }
+      .x-mark { min-height: var(--tap); }
+      .x-foot p a { display: inline-flex; align-items: center; min-height: var(--tap); }
+      .x-foot__links a { min-width: var(--tap); justify-content: center; }
+      .x-badge {
+        display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: var(--r-pill);
+        background: var(--x-gold-tint); border: 1px solid rgba(231, 194, 106, 0.35); color: #f6dc95;
+        font: var(--type-tag); margin-bottom: 22px;
+      }
+      .x-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--x-gold); animation: x-pulse 2s ease-in-out infinite; }
+      @keyframes x-pulse { 50% { box-shadow: 0 0 0 6px rgba(231, 194, 106, 0); opacity: 0.5; } 0%, 100% { box-shadow: 0 0 0 0 rgba(231, 194, 106, 0.5); } }
+
+      /* 3D image stage */
+      .x-stage { perspective: 1400px; }
+      .x-card3d {
+        --mx: 0; --my: 0;
+        position: relative; border-radius: var(--r-xl); overflow: hidden;
+        aspect-ratio: 1376 / 768;
+        box-shadow: 0 40px 120px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(231, 194, 106, 0.22), 0 0 80px rgba(231, 194, 106, 0.1);
+        transform:
+          rotateY(calc((0.5 - var(--p)) * var(--x-ry, 22deg) + var(--mx) * 10deg))
+          rotateX(calc((var(--p) - 0.5) * 10deg - var(--my) * 8deg))
+          translateZ(calc(var(--p) * 60px - 30px));
+        transform-style: preserve-3d; will-change: transform;
+      }
+      .x-grid--flip .x-card3d { --x-ry: -22deg; }
+      .x-card3d img {
+        width: 100%; height: 100%; object-fit: cover;
+        transform: scale(calc(1.04 + var(--p) * 0.12)) translate(calc(var(--mx) * -10px), calc(var(--p) * -2% + var(--my) * -8px));
+      }
+      .x-card3d::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(115deg, rgba(255, 255, 255, 0.16), transparent 35%, transparent 70%, rgba(231, 194, 106, 0.12));
+      }
+      .x-float { animation: x-float 7s ease-in-out infinite; }
+      @keyframes x-float { 50% { transform: translateY(-14px); } }
+
+      /* scene 5: pricing on a gold particle field */
+      .x-pricing { position: relative; min-height: 100vh; overflow: hidden; padding-block: 140px 110px; isolation: isolate; }
+      .x-gold-bg {
+        position: absolute; inset: -30%; z-index: -2;
+        background:
+          radial-gradient(35% 30% at 30% 30%, rgba(231, 194, 106, 0.22), transparent 70%),
+          radial-gradient(30% 35% at 75% 65%, rgba(201, 151, 58, 0.2), transparent 70%),
+          conic-gradient(from 0deg at 50% 50%, transparent, rgba(231, 194, 106, 0.07), transparent 40%);
+        animation: x-drift 22s ease-in-out infinite alternate;
+      }
+      @keyframes x-drift { to { transform: rotate(14deg) scale(1.1); } }
+      .x-particles { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+      .x-particles i {
+        position: absolute; bottom: -10px; left: var(--l); width: var(--z); height: var(--z); border-radius: 50%;
+        background: var(--x-gold); box-shadow: 0 0 10px var(--x-gold); opacity: 0;
+        animation: x-rise var(--d) linear infinite; animation-delay: var(--dl);
+      }
+      @keyframes x-rise { 10% { opacity: 0.8; } 90% { opacity: 0.5; } to { transform: translateY(-110vh); opacity: 0; } }
+      .x-center { text-align: center; }
+      .x-center .x-eyebrow { justify-content: center; }
+      .x-center .x-eyebrow::after { content: ""; width: 28px; height: 1px; background: currentColor; }
+      .x-center .x-sub { margin-inline: auto; }
+      .x-reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms + 300ms); }
+      .is-in .x-reveal, .x-reveal.is-in { opacity: 1; transform: none; }
+
+      .x-trial {
+        margin: 48px auto 0; max-width: 900px; padding: 28px clamp(20px, 3vw, 40px); border-radius: var(--r-xl);
+        background-color: var(--x-gold-tint);
+        background-image: linear-gradient(135deg, #2e2d3c, #161f45);
+        border: 1px solid rgba(231, 194, 106, 0.35);
+        backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      }
+      .x-trial__head { font: var(--type-heading); margin-bottom: 18px; }
+      .x-counters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .x-num { display: block; font-size: clamp(44px, 5vw, 72px); font-weight: var(--weight-medium); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+      .x-counters small { display: block; color: var(--x-muted); font: var(--type-label); margin-top: 8px; }
+      .x-trial__note { margin-top: 18px; font: var(--type-small); color: #f6dc95; }
+
+      .x-plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+      .x-plan {
+        position: relative; text-align: left; padding: 26px 22px; border-radius: var(--r-l);
+        background: var(--x-glass); border: 1px solid var(--x-line);
+        backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+        transition: transform var(--dur-quick) var(--ease-out), border-color var(--dur-quick);
+      }
+      .x-plan:hover { transform: translateY(-4px); border-color: rgba(231, 194, 106, 0.45); }
+      .x-plan h3 { font: var(--type-label); color: var(--x-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+      .x-plan__price { font-size: clamp(30px, 2.6vw, 42px); font-weight: var(--weight-medium); letter-spacing: -0.03em; margin-top: 10px; }
+      .x-plan__price small { font-size: 14px; color: var(--x-muted); font-weight: var(--weight-regular); letter-spacing: 0; }
+      .x-plan p { margin-top: 12px; font: var(--type-small); color: var(--x-muted); }
+      .x-meter { display: flex; gap: 4px; margin-top: 16px; }
+      .x-meter i { flex: 1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.14); }
+      .x-meter i.on { background: var(--x-gold); }
+      .x-plan--pick {
+        background-color: var(--x-gold-tint);
+        background-image: linear-gradient(160deg, #3a3538, #161f45);
+        border-color: rgba(231, 194, 106, 0.7); box-shadow: 0 20px 60px rgba(231, 194, 106, 0.18);
+      }
+      .x-plan--pick h3 { color: var(--x-gold); }
+      .x-tag { position: absolute; top: -12px; left: 18px; padding: 4px 10px; border-radius: var(--r-pill); background: var(--x-gold); color: #1a1405; font: var(--type-tag); font-weight: var(--weight-medium); }
+      .x-plan--unl {
+        background-color: #2b2516;
+        background-image: linear-gradient(160deg, #4a3c1c, #1c1a2c 55%, #161f45);
+        border-color: var(--x-gold); box-shadow: 0 0 0 1px rgba(231, 194, 106, 0.35), 0 24px 70px rgba(231, 194, 106, 0.28);
+      }
+      .x-plan--unl h3 { color: var(--x-gold); }
+      .x-plan--unl p { color: #f6dc95; }
+      .x-plan--unl .x-meter i { background: linear-gradient(90deg, #f6dc95, var(--x-gold), var(--x-gold-2)); box-shadow: 0 0 8px rgba(231, 194, 106, 0.6); }
+      .x-tag--unl {
+        background-image: linear-gradient(135deg, #fff2c9, var(--x-gold) 45%, var(--x-gold-2));
+        box-shadow: 0 4px 16px rgba(231, 194, 106, 0.5); letter-spacing: 0.08em; text-transform: uppercase;
+      }
+      .x-fine { margin-top: 28px; font: var(--type-small); color: var(--x-muted); }
+
+      /* desktop section */
+      .x-band { padding-block: clamp(90px, 12vw, 160px); position: relative; overflow: hidden; }
+      .x-band--alt { background: linear-gradient(180deg, var(--x-navy), var(--x-navy-2) 50%, var(--x-navy)); }
+      .x-desk { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 88px); align-items: center; }
+      .x-desk .x-h { font-size: clamp(34px, 4vw, 64px); }
+      .x-desk .x-points { opacity: 1; transform: none; }
+      .x-devices { position: relative; perspective: 1400px; padding-bottom: 40px; }
+      .x-browser {
+        border-radius: var(--r-l); overflow: hidden; border: 1px solid rgba(231, 194, 106, 0.3);
+        background: linear-gradient(180deg, #121e4d, #0c1538);
+        box-shadow: 0 40px 120px rgba(0, 0, 0, 0.5), 0 0 60px rgba(231, 194, 106, 0.08);
+        transform: rotateY(-10deg) rotateX(4deg);
+      }
+      .x-browser__bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--x-line); }
+      .x-browser__bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); }
+      .x-browser__bar span { margin-left: 14px; padding: 4px 14px; border-radius: var(--r-pill); background: var(--x-glass-2); font: var(--type-caption); color: var(--x-muted); }
+      .x-browser__body { display: grid; grid-template-columns: 1fr 3fr; min-height: 300px; }
+      .x-side { border-right: 1px solid var(--x-line); padding: 18px 14px; display: grid; gap: 10px; align-content: start; }
+      .x-side b { display: block; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, 0.12); }
+      .x-side b:first-child { background: var(--x-gold); width: 70%; }
+      .x-rows { padding: 18px; display: grid; gap: 10px; align-content: start; }
+      .x-row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; padding: 12px; border-radius: var(--r-s); background: rgba(255, 255, 255, 0.04); }
+      .x-row b { height: 9px; border-radius: 5px; background: rgba(255, 255, 255, 0.16); }
+      .x-row b:nth-child(2) { background: rgba(231, 194, 106, 0.55); }
+      .x-phone {
+        position: absolute; right: -10px; bottom: 0; width: 22%; min-width: 96px; aspect-ratio: 9 / 18;
+        border-radius: 22px; border: 2px solid rgba(231, 194, 106, 0.55); background: linear-gradient(180deg, #16245a, #0c1538);
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6); padding: 18px 10px; display: grid; gap: 8px; align-content: start;
+      }
+      .x-phone b { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.16); }
+      .x-phone b:first-child { background: var(--x-gold); width: 60%; }
+      .x-sync { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: inline-flex; gap: 8px; align-items: center; padding: 8px 14px; border-radius: var(--r-pill); background: rgba(10, 18, 48, 0.85); border: 1px solid rgba(231, 194, 106, 0.4); font: var(--type-caption); color: #f6dc95; white-space: nowrap; }
+      .x-sync::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--x-gold); animation: x-pulse 1.6s ease-in-out infinite; }
+
+      /* contact */
+      .x-contact { max-width: 980px; margin: 0 auto; text-align: center; }
+      .x-contact .x-h { font-size: clamp(34px, 4.4vw, 68px); }
+      .x-ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 44px; text-align: left; }
+      .x-way {
+        display: block; padding: 24px; border-radius: var(--r-l); text-decoration: none;
+        background: var(--x-glass); border: 1px solid var(--x-line);
+        transition: border-color var(--dur-quick), transform var(--dur-quick) var(--ease-out);
+      }
+      .x-way:hover { border-color: rgba(231, 194, 106, 0.5); transform: translateY(-3px); }
+      .x-way small { display: block; font: var(--type-tag); text-transform: uppercase; letter-spacing: 0.12em; color: var(--x-gold); }
+      .x-way span { display: block; margin-top: 10px; font: var(--type-heading); word-break: break-word; }
+      .x-play {
+        display: inline-flex; align-items: center; gap: 12px; margin-top: 36px; padding: 10px 20px 10px 16px;
+        border-radius: var(--r-s); border: 1px solid var(--x-line); background: var(--x-glass); color: var(--x-muted);
+      }
+      .x-play svg { width: 24px; height: 24px; opacity: 0.6; }
+      .x-play small { display: block; font: var(--type-caption); }
+      .x-play b { display: block; font: var(--type-label); color: var(--x-white); font-weight: var(--weight-medium); }
+
+      /* footer */
+      .x-foot { border-top: 1px solid var(--x-line); padding-block: 40px 56px; font: var(--type-small); color: var(--x-muted); }
+      .x-foot__in { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; }
+      .x-foot p + p { margin-top: 8px; }
+      .x-foot__links { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: flex-end; align-content: start; }
+      .x-foot__links a { text-underline-offset: 3px; min-height: var(--tap); display: inline-flex; align-items: center; }
+      .x-foot__links a.x-gold-link { color: var(--x-gold); }
+
+      @media (max-width: 1100px) {
+        .x-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 900px) {
+        .x-desk { grid-template-columns: minmax(0, 1fr); }
+        .x-browser { transform: none; }
+        .x-ways { grid-template-columns: minmax(0, 1fr); }
+        .x-foot__in { grid-template-columns: minmax(0, 1fr); }
+        .x-foot__links { justify-content: flex-start; }
+        .x-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .x-particles i:nth-child(n + 9) { display: none; }
+      }
+      @media (max-width: 560px) {
+        .x-plans { grid-template-columns: minmax(0, 1fr); }
+        .x-counters { grid-template-columns: minmax(0, 1fr); text-align: left; }
+        .x-plan, .x-trial { backdrop-filter: none; -webkit-backdrop-filter: none; }
+        .x-browser__body { min-height: 220px; }
+      }
+
+      /* desktop-first: very wide screens */
+      @media (min-width: 1600px) { :root { --x-wide: 1520px; } }
+
+      /* tablets and phones: no pinning, lighter motion */
+      @media (max-width: 900px) {
+        .x-scene { height: auto; }
+        .x-scene__stick { position: relative; height: auto; min-height: 100svh; padding-block: 96px 56px; }
+        .x-scene__in { opacity: 1 !important; transform: none !important; }
+        .x-grid, .x-grid--flip { grid-template-columns: minmax(0, 1fr); padding-top: 0; gap: 36px; }
+        .x-grid--flip .x-copy { order: 0; }
+        .x-card3d { transform: rotateX(calc((0.5 - var(--p)) * 8deg)); border-radius: var(--r-l); }
+        .x-card3d img { transform: scale(calc(1.02 + var(--p) * 0.06)); }
+        .x-bar__links { display: none; }
+        .x-bar__cta { margin-left: auto; }
+        .x-dots { display: none; }
+      }
+      @media (max-width: 520px) {
+        .x-bar__in { gap: 10px; }
+        .x-mark span.x-mark__t { font-size: 15px; }
+        .x-bar__cta .x-btn { padding: 0 14px; font-size: 13px; }
+        .x-points li { backdrop-filter: none; -webkit-backdrop-filter: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .x-scene { height: auto; }
+        .x-scene__stick { position: relative; height: auto; min-height: 100vh; padding-block: 96px 56px; }
+        .x-scene__in { opacity: 1 !important; transform: none !important; }
+        .x-card3d, .x-card3d img, .x-scene__glow { transform: none !important; }
+        .x-float, .x-goldtext, .x-badge::before, .x-particles i, .x-gold-bg { animation: none !important; }
+        .x-w, .x-hindi, .x-sub, .x-points, .x-actions, .x-reveal { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+      }
+    </style>
+  </head>
+  <body class="x-body">
+    <div class="page" id="top">
+      <header class="x-bar">
+        <div class="x-wrap x-bar__in">
+          <a class="x-mark" href="#scene-1" aria-label="Advocate AI, home">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 4v23M10 27h12M6 9h20" />
+              <circle cx="16" cy="4.5" r="1.3" fill="currentColor" />
+              <path d="M8 9l-4 9h8zM24 9l-4 9h8z" />
+              <path d="M4 18a4 2.4 0 0 0 8 0M20 18a4 2.4 0 0 0 8 0" />
+            </svg>
+            <span class="x-mark__t">Advocate <b>AI</b></span>
+          </a>
+          <nav class="x-bar__links" aria-label="Main">
+            <a href="#scene-2">Features</a>
+            <a href="#scene-5">Pricing</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <div class="x-bar__cta">
+            <a class="x-btn x-btn--ghost" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Login</a>
+            <a class="x-btn x-btn--gold" href="#contact">Get Early Access</a>
+          </div>
+        </div>
+      </header>
+
+      <nav class="x-dots" aria-label="Scenes">
+        <button type="button" data-go="scene-1" aria-label="Scene 1: Home"><span>Home</span></button>
+        <button type="button" data-go="scene-2" aria-label="Scene 2: CNR fetch"><span>CNR fetch</span></button>
+        <button type="button" data-go="scene-3" aria-label="Scene 3: Cause list"><span>Cause list</span></button>
+        <button type="button" data-go="scene-4" aria-label="Scene 4: Voice &amp; fees"><span>Voice &amp; fees</span></button>
+        <button type="button" data-go="scene-5" aria-label="Scene 5: Pricing"><span>Pricing</span></button>
+      </nav>
+
+      <main class="main">
+        <!-- Scene 1 -->
+        <section class="x-scene" id="scene-1" data-scene="1" data-first>
+          <div class="x-scene__stick">
+            <div class="x-scene__glow"></div>
+            <div class="x-scene__in">
+              <div class="x-wrap x-grid">
+                <div class="x-copy">
+                  <p class="x-badge">Launching in Beawar &amp; Ajmer</p>
+                  <h1 class="x-h x-h1" data-words>Your entire legal practice. <em class="x-goldtext" style="font-style:normal">In your pocket.</em></h1>
+                  <p class="x-hindi" lang="hi">पूरी वकालत, एक ऐप में।</p>
+                  <p class="x-sub">Case diary, CNR case fetch, cause list, fees and voice notes, built for advocates of Rajasthan.</p>
+                  <div class="x-actions">
+                    <a class="x-btn x-btn--gold" href="#contact">Get Early Access</a>
+                    <a class="x-btn x-btn--line" href="#scene-2">See Features</a>
+                  </div>
+                  <p class="x-already x-reveal">Already registered? <a href="https://app.advocateai.co.in" target="_blank" rel="noopener">Login</a></p>
+                </div>
+                <div class="x-stage x-float">
+                  <div class="x-card3d" id="x-hero-card">
+                    <img src="hero.jpg" alt="The Advocate AI app on a phone, floating before an Indian court building" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Scene 2 -->
+        <section class="x-scene" id="scene-2" data-scene="2">
+          <div class="x-scene__stick">
+            <div class="x-scene__glow" style="--gx: 30%"></div>
+            <div class="x-scene__in">
+              <div class="x-wrap x-grid x-grid--flip">
+                <div class="x-copy">
+                  <p class="x-eyebrow">CNR case fetch</p>
+                  <h2 class="x-h" data-words>Enter a CNR. <em class="x-goldtext" style="font-style:normal">Get the whole case.</em></h2>
+                  <p class="x-hindi" lang="hi">CNR डालो, पूरा केस हाज़िर।</p>
+                  <ul class="x-points">
+                    <li>Fetch case details from eCourts by CNR number</li>
+                    <li>Next hearing date, auto-updated</li>
+                    <li>All your cases in one clean diary</li>
+                  </ul>
+                </div>
+                <div class="x-stage">
+                  <div class="x-card3d">
+                    <img src="cnr-fetch.jpg" alt="Case files flowing as data into a phone" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Scene 3 -->
+        <section class="x-scene" id="scene-3" data-scene="3">
+          <div class="x-scene__stick">
+            <div class="x-scene__glow"></div>
+            <div class="x-scene__in">
+              <div class="x-wrap x-grid">
+                <div class="x-copy">
+                  <p class="x-eyebrow">Cause list &amp; dates</p>
+                  <h2 class="x-h" data-words>Never miss <em class="x-goldtext" style="font-style:normal">a date</em> again.</h2>
+                  <p class="x-hindi" lang="hi">अब कोई तारीख़ नहीं छूटेगी।</p>
+                  <ul class="x-points">
+                    <li>Daily cause list view</li>
+                    <li>Next-date reminders on your phone</li>
+                    <li>Today's hearings at a glance</li>
+                  </ul>
+                </div>
+                <div class="x-stage">
+                  <div class="x-card3d">
+                    <img src="cause-list.jpg" alt="Glass calendar cards orbiting the scales of justice" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Scene 4 -->
+        <section class="x-scene" id="scene-4" data-scene="4">
+          <div class="x-scene__stick">
+            <div class="x-scene__glow" style="--gx: 30%"></div>
+            <div class="x-scene__in">
+              <div class="x-wrap x-grid x-grid--flip">
+                <div class="x-copy">
+                  <p class="x-eyebrow">Voice notes, fees &amp; documents</p>
+                  <h2 class="x-h" data-words>Speak in Hindi. <em class="x-goldtext" style="font-style:normal">Track every rupee.</em></h2>
+                  <p class="x-hindi" lang="hi">हिंदी में बोलो, हर फ़ीस का हिसाब।</p>
+                  <ul class="x-points">
+                    <li>Hindi voice notes turn into case notes</li>
+                    <li>Fees received and baaki (pending), tracked per client</li>
+                    <li>Scan documents with the camera</li>
+                    <li>AI help for drafting and research</li>
+                  </ul>
+                </div>
+                <div class="x-stage">
+                  <div class="x-card3d">
+                    <img src="voice-fees.jpg" alt="A phone with a sound-wave hologram and a fee receipt card" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Scene 5 -->
+        <section class="x-pricing" id="scene-5" data-scene="5">
+          <div class="x-gold-bg" aria-hidden="true"></div>
+          <div class="x-particles" aria-hidden="true">
+            <i style="--l:6%;--z:3px;--d:14s;--dl:0s"></i><i style="--l:14%;--z:2px;--d:18s;--dl:3s"></i>
+            <i style="--l:23%;--z:4px;--d:16s;--dl:6s"></i><i style="--l:31%;--z:2px;--d:20s;--dl:1s"></i>
+            <i style="--l:42%;--z:3px;--d:15s;--dl:8s"></i><i style="--l:50%;--z:2px;--d:19s;--dl:4s"></i>
+            <i style="--l:58%;--z:4px;--d:17s;--dl:10s"></i><i style="--l:66%;--z:2px;--d:21s;--dl:2s"></i>
+            <i style="--l:74%;--z:3px;--d:14s;--dl:7s"></i><i style="--l:82%;--z:2px;--d:18s;--dl:5s"></i>
+            <i style="--l:89%;--z:4px;--d:16s;--dl:11s"></i><i style="--l:95%;--z:2px;--d:20s;--dl:9s"></i>
+          </div>
+          <div class="x-wrap x-center">
+            <p class="x-eyebrow">Pricing</p>
+            <h2 class="x-h" data-words>Start free. <em class="x-goldtext" style="font-style:normal">Grow when you're ready.</em></h2>
+            <p class="x-hindi" lang="hi">फ्री शुरू करें।</p>
+
+            <div class="x-trial x-reveal">
+              <p class="x-trial__head">Free trial, no card needed</p>
+              <div class="x-counters">
+                <div><span class="x-num x-goldtext" data-count="2">2</span><small>cases</small></div>
+                <div><span class="x-num x-goldtext" data-count="2">2</span><small>CNR fetches</small></div>
+                <div><span class="x-num x-goldtext" data-count="30">30</span><small>AI uses</small></div>
+              </div>
+            </div>
+
+            <div class="x-plans">
+              <article class="x-plan x-plan--pick x-reveal" style="--i:1">
+                <span class="x-tag">Most popular start</span>
+                <h3>Basic</h3>
+                <p class="x-plan__price"><span class="x-goldtext">₹99</span></p>
+                <p>Everything you need to move your diary onto your phone.</p>
+                <div class="x-meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+              </article>
+              <article class="x-plan x-reveal" style="--i:2">
+                <h3>Pro</h3>
+                <p class="x-plan__price">₹499</p>
+                <p>More cases, more CNR fetches, more AI.</p>
+                <div class="x-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+              </article>
+              <article class="x-plan x-reveal" style="--i:3">
+                <h3>Practice</h3>
+                <p class="x-plan__price">₹999</p>
+                <p>Even more cases, CNR fetches and AI, for a busier practice.</p>
+                <div class="x-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+              </article>
+              <article class="x-plan x-plan--unl x-reveal" style="--i:4">
+                <span class="x-tag x-tag--unl">Unlimited</span>
+                <h3>Chamber</h3>
+                <p class="x-plan__price"><span class="x-goldtext">₹1,999</span></p>
+                <p>Unlimited access to everything: unlimited cases, unlimited CNR fetches, unlimited AI, all features.</p>
+                <div class="x-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+              </article>
+            </div>
+            <p class="x-fine x-reveal">Advocate-only app. Android first.</p>
+          </div>
+        </section>
+
+        <!-- Desktop -->
+        <section class="x-band x-band--alt" id="desktop">
+          <div class="x-wrap x-desk">
+            <div class="x-copy x-reveal">
+              <p class="x-eyebrow">Desktop web app</p>
+              <h2 class="x-h">Works on your desktop too.</h2>
+              <p class="x-hindi" lang="hi" style="opacity:1;transform:none">चैंबर के कंप्यूटर पर भी</p>
+              <ul class="x-points">
+                <li>One account on your Android phone and your desktop browser</li>
+                <li>A big-screen case diary for the chamber</li>
+                <li>Data synced live between them</li>
+              </ul>
+              <div class="x-actions" style="opacity:1;transform:none">
+                <a class="x-btn x-btn--gold" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Login on Desktop</a>
+                <span class="x-already" style="margin:0">Desktop web app coming soon.</span>
+              </div>
+            </div>
+            <div class="x-devices x-reveal" style="--i:2" aria-hidden="true">
+              <div class="x-browser">
+                <div class="x-browser__bar"><i></i><i></i><i></i><span>app.advocateai.co.in</span></div>
+                <div class="x-browser__body">
+                  <div class="x-side"><b></b><b></b><b></b><b></b><b></b></div>
+                  <div class="x-rows">
+                    <div class="x-row"><b></b><b></b><b></b></div>
+                    <div class="x-row"><b></b><b></b><b></b></div>
+                    <div class="x-row"><b></b><b></b><b></b></div>
+                    <div class="x-row"><b></b><b></b><b></b></div>
+                    <div class="x-row"><b></b><b></b><b></b></div>
+                  </div>
+                </div>
+              </div>
+              <div class="x-phone"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+              <span class="x-sync">Synced live</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="x-band" id="contact">
+          <div class="x-wrap x-contact">
+            <p class="x-eyebrow" style="justify-content:center">Early access</p>
+            <h2 class="x-h" data-words>Be among the first advocates on <em class="x-goldtext" style="font-style:normal">Advocate AI.</em></h2>
+            <div class="x-ways">
+              <a class="x-way x-reveal" style="--i:1" href="https://wa.me/919587733334" target="_blank" rel="noopener"><small>WhatsApp</small><span>+91 95877 33334</span></a>
+              <a class="x-way x-reveal" style="--i:2" href="tel:+919587733334"><small>Call</small><span>+91 95877 33334</span></a>
+              <a class="x-way x-reveal" style="--i:3" href="mailto:GGPVT@gggroup.info"><small>Email</small><span>GGPVT@gggroup.info</span></a>
+            </div>
+            <div class="x-play x-reveal" style="--i:4" aria-label="Coming soon on Google Play">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19l10-9.5zM15.3 13.2l2.7 2.6-11 6.2zM15.3 10.8 7 2l11 6.2zM19.2 9l2.3 1.3c.8.5.8 1.9 0 2.4L19.2 15l-2.9-3z" /></svg>
+              <span><small>Coming soon on</small><b>Google Play</b></span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="x-foot">
+        <div class="x-wrap x-foot__in">
+          <div>
+            <p>© 2026 Advocate AI · A product of Gopala and Gahlot Group, Vidhya Sagar Nilay, Diggi Mohalla, Beawar, Rajasthan 305901.</p>
+            <p>Grievance Officer: Yogendra Gahlot, <a href="tel:+919587733334">+91 95877 33334</a>, <a href="mailto:GGPVT@gggroup.info">GGPVT@gggroup.info</a></p>
+          </div>
+          <nav class="x-foot__links" aria-label="Footer">
+            <a class="x-gold-link" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Login to Advocate AI</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms</a>
+          </nav>
+        </div>
+      </footer>
+    </div>
+    <script src="site.js"></script>
+    <script>
+      (function () {
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+        var small = window.matchMedia("(max-width: 900px)");
+
+        // Split headlines into words for the reveal.
+        document.querySelectorAll("[data-words]").forEach(function (h) {
+          var i = 0;
+          (function walk(node, gold) {
+            Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+              if (n.nodeType === 3) {
+                var frag = document.createDocumentFragment();
+                n.textContent.split(/(\s+)/).forEach(function (part) {
+                  if (!part) return;
+                  if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+                  var s = document.createElement("span");
+                  s.className = "x-w" + (gold ? " x-goldtext" : "");
+                  s.style.setProperty("--i", i++);
+                  s.textContent = part;
+                  frag.appendChild(s);
+                });
+                node.replaceChild(frag, n);
+              } else if (n.nodeType === 1) {
+                var g = gold || n.classList.contains("x-goldtext");
+                if (n.classList.contains("x-goldtext")) n.classList.remove("x-goldtext");
+                walk(n, g);
+              }
+            });
+          })(h, false);
+        });
+
+        // Reveal on view.
+        var revealTargets = document.querySelectorAll(".x-scene__in, .x-pricing, #desktop, #contact, .x-reveal");
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+          }, { threshold: 0.15 });
+          revealTargets.forEach(function (el) { io.observe(el); });
+        } else {
+          revealTargets.forEach(function (el) { el.classList.add("is-in"); });
+        }
+        document.querySelector("#scene-1 .x-scene__in").classList.add("is-in");
+
+        // Counters.
+        function runCounter(el) {
+          var end = +el.getAttribute("data-count");
+          if (reduce.matches) { el.textContent = end; return; }
+          var t0 = null;
+          function step(t) {
+            if (!t0) t0 = t;
+            var k = Math.min(1, (t - t0) / 1400);
+            el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+            if (k < 1) requestAnimationFrame(step);
+          }
+          el.textContent = "0";
+          requestAnimationFrame(step);
+        }
+        if ("IntersectionObserver" in window) {
+          var co = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) { runCounter(e.target); co.unobserve(e.target); } });
+          }, { threshold: 0.6 });
+          document.querySelectorAll("[data-count]").forEach(function (el) { co.observe(el); });
+        }
+
+        // Scroll-driven scenes.
+        var scenes = Array.prototype.slice.call(document.querySelectorAll(".x-scene"));
+        var all = Array.prototype.slice.call(document.querySelectorAll("[data-scene]"));
+        var dots = Array.prototype.slice.call(document.querySelectorAll(".x-dots button"));
+        var ticking = false;
+        function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+        function update() {
+          ticking = false;
+          var vh = window.innerHeight;
+          scenes.forEach(function (s) {
+            var r = s.getBoundingClientRect();
+            var p;
+            if (small.matches || reduce.matches) {
+              p = clamp((vh - r.top) / (vh + r.height));
+              s.style.setProperty("--p", p.toFixed(4));
+              return;
+            }
+            p = clamp(-r.top / Math.max(1, r.height - vh));
+            var first = s.hasAttribute("data-first");
+            var o = 1, sc = 1;
+            if (!first && p < 0.12) { o = p / 0.12; sc = 1.06 - p * 0.5; }
+            if (p > 0.8) { var k = (p - 0.8) / 0.2; o = 1 - k; sc = 1 - k * 0.08; }
+            s.style.setProperty("--p", p.toFixed(4));
+            s.style.setProperty("--o", o.toFixed(3));
+            s.style.setProperty("--s", sc.toFixed(4));
+          });
+          var active = 0;
+          all.forEach(function (s, i) { if (s.getBoundingClientRect().top < vh * 0.5) active = i; });
+          dots.forEach(function (d, i) { d.classList.toggle("is-on", i === active); if (i === active) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current"); });
+        }
+        function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+        update();
+
+        // Dots: smooth scroll to a scene (pinned scenes land a little in, once the words are shown).
+        dots.forEach(function (d) {
+          d.addEventListener("click", function () {
+            var s = document.getElementById(d.getAttribute("data-go"));
+            var y = s.getBoundingClientRect().top + window.scrollY;
+            if (s.classList.contains("x-scene") && !small.matches && !reduce.matches && !s.hasAttribute("data-first")) {
+              y += (s.offsetHeight - window.innerHeight) * 0.2;
+            }
+            window.scrollTo({ top: y, behavior: reduce.matches ? "auto" : "smooth" });
+            dots.forEach(function (o) { o.classList.toggle("is-on", o === d); });
+            var h = s.querySelector("h1, h2");
+            if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+          });
+        });
+
+        // Hero tilt toward the pointer.
+        var card = document.getElementById("x-hero-card");
+        var hero = document.getElementById("scene-1");
+        var fine = window.matchMedia("(pointer: fine)");
+        var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
+        function tiltLoop() {
+          cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+          card.style.setProperty("--mx", cx.toFixed(4));
+          card.style.setProperty("--my", cy.toFixed(4));
+          raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.001 ? requestAnimationFrame(tiltLoop) : null;
+        }
+        hero.addEventListener("pointermove", function (e) {
+          if (reduce.matches || !fine.matches) return;
+          tx = (e.clientX / window.innerWidth - 0.5) * 2;
+          ty = (e.clientY / window.innerHeight - 0.5) * 2;
+          if (!raf) raf = requestAnimationFrame(tiltLoop);
+        });
+        hero.addEventListener("pointerleave", function () { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(tiltLoop); });
+      })();
+    </script>
+  </body>
+</html>
