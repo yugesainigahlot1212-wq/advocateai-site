@@ -1,4 +1,4 @@
-/* Page behaviors for AAI's component library: the nav, the theme toggle, tables and images. style-gates: data */
+/* Page behaviors for Aai's component library: the nav, the theme toggle, tables and images. style-gates: data */
 (function () {
   "use strict";
   var doc = document, root = doc.documentElement;

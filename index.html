@@ -1,368 +1,309 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-MFP48NPD7R"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MFP48NPD7R');</script>
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Advocate AI · Your legal practice in your pocket</title>
-    <meta name="description" content="Advocate AI: case diary, CNR case fetch, cause list, fees and Hindi voice notes for advocates of Rajasthan. Android first." />
-    <meta name="theme-color" content="#0a1230" />
+    <title>Advocate AI — Case diary, eCourts CNR tracking &amp; AI legal drafting for Indian advocates</title>
+    <meta
+      name="description"
+      content="Advocate AI is a case diary and AI drafting app for Indian advocates: add cases by CNR and the diary auto-updates from eCourts, draft bail applications, adjournment arzi, legal notice and vakalatnama in Hindi or English with real Indian Kanoon citations, and get reminders before every date. वकीलों के लिए केस डायरी, eCourts CNR ट्रैकिंग और AI ड्राफ्टिंग ऐप।"
+    />
+    <meta name="theme-color" content="#0B1B3A" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Advocate AI" />
+    <meta property="og:url" content="https://advocateai.co.in/" />
+    <meta property="og:title" content="Advocate AI — Your entire legal practice, one smart app" />
+    <meta
+      property="og:description"
+      content="Case diary that auto-updates from eCourts by CNR, AI drafting with real citations, legal research and reminders before every date. आपकी पूरी वकालत, एक स्मार्ट ऐप में।"
+    />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale:alternate" content="hi_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Advocate AI — Case diary and AI drafting for Indian advocates" />
+    <meta name="twitter:description" content="eCourts CNR case tracking, AI legal drafting in Hindi and English, legal research with citations, morning hearing reminders." />
+    <meta
+      name="keywords"
+      content="case diary app for advocates, eCourts CNR case tracker, AI legal drafting Hindi, bail application draft, legal notice format, vakalatnama format, cause list app, advocate fees tracker, वकील ऐप, केस डायरी, स्थगन अर्जी"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Noto+Sans+Devanagari:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Sans+Devanagari:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="site.css" />
-    <link rel="stylesheet" href="hero.css" />
     <style>
       :root {
-        --x-navy: #0a1230;
-        --x-navy-2: #101b44;
-        --x-gold: #e7c26a;
-        --x-gold-2: #c9973a;
-        --x-gold-soft: rgba(231, 194, 106, 0.16);
-        --x-white: #ffffff;
-        --x-muted: rgba(235, 239, 255, 0.72);
-        --x-line: rgba(255, 255, 255, 0.12);
-        --x-glass: #151f48;
-        --x-glass-2: #1c2858;
-        --x-gold-tint: #2a2a3c;
-        --x-hindi: "Noto Sans Devanagari", var(--sans);
-        --x-wide: 1360px;
+        --x-navy: #0b1b3a;
+        --x-navy-2: #11295a;
+        --x-ink: #0b1b3a;
+        --x-muted: #5a6887;
+        --x-gold: #b8903e;
+        --x-gold-2: #d8b25e;
+        --x-gold-soft: #faf3e2;
+        --x-gold-text: #7a5c1e;
+        --x-line: #e4e8f0;
+        --x-line-2: #eef1f6;
+        --x-bg: #ffffff;
+        --x-soft: #f7f8fb;
+        --x-serif: "Source Serif 4", Georgia, serif;
+        --x-dev: "Noto Sans Devanagari", var(--sans);
+        --x-shadow: 0 1px 2px rgba(11, 27, 58, 0.04), 0 10px 30px rgba(11, 27, 58, 0.06);
+        --x-shadow-lg: 0 20px 60px rgba(11, 27, 58, 0.12);
+        --x-max: 1180px;
       }
-      body.x-body {
-        background: var(--x-navy);
-        color: var(--x-white);
-        font-family: var(--sans);
-      }
+      html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+      body.x-body { background: var(--x-bg); color: var(--x-ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
       .x-body .page { max-width: none; padding: 0; gap: 0; }
+      .x-body .main { gap: 0; }
       .x-body a { color: inherit; }
-      .x-body :focus-visible { outline-color: var(--x-gold); }
-      .x-bleed { position: relative; width: 100%; }
-      .x-wrap { max-width: var(--x-wide); margin: 0 auto; padding-inline: clamp(20px, 4vw, 56px); }
+      .x-body :focus-visible { outline: 2px solid var(--x-gold); outline-offset: 2px; }
+      .x-wrap { max-width: var(--x-max); margin: 0 auto; padding-inline: clamp(18px, 4vw, 40px); }
+      .x-sec { padding-block: clamp(64px, 8vw, 110px); }
+      .x-sec--soft { background: var(--x-soft); border-block: 1px solid var(--x-line-2); }
 
-      /* top bar */
-      .x-bar {
-        position: fixed; inset: 0 0 auto 0; z-index: 50;
-        background: rgba(10, 18, 48, 0.62);
-        backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
-        border-bottom: 1px solid var(--x-line);
-      }
-      .x-bar__in { display: flex; align-items: center; gap: 24px; height: 64px; }
-      .x-mark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: var(--weight-medium); font-size: 17px; letter-spacing: -0.01em; }
-      .x-mark svg { width: 28px; height: 28px; color: var(--x-gold); filter: drop-shadow(0 0 8px rgba(231, 194, 106, 0.45)); }
-      .x-mark b { color: var(--x-gold); font-weight: var(--weight-medium); }
-      .x-bar__links { display: flex; gap: 28px; margin-left: auto; }
-      .x-bar__links a { text-decoration: none; color: var(--x-muted); font: var(--type-label); transition: color var(--dur-quick) var(--ease-out); }
-      .x-bar__links a:hover { color: var(--x-white); }
-      .x-bar__cta { display: flex; gap: 10px; }
+      /* type */
+      .x-h1, .x-h2, .x-h3 { font-family: var(--x-serif); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; margin: 0; }
+      .x-h1 { font-size: clamp(34px, 4.6vw, 58px); }
+      .x-h2 { font-size: clamp(27px, 3.1vw, 40px); }
+      .x-h3 { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.25; }
+      .x-hi { font-family: var(--x-dev); color: var(--x-gold-text); font-size: clamp(15px, 1.3vw, 18px); margin: 10px 0 0; }
+      .x-eyebrow { font: var(--type-tag); letter-spacing: 0.16em; text-transform: uppercase; color: var(--x-gold-text); margin: 0 0 14px; font-weight: var(--weight-medium); }
+      .x-sub { color: var(--x-muted); font-size: clamp(15px, 1.15vw, 17px); line-height: 1.6; margin: 16px 0 0; max-width: 60ch; }
+      .x-head { max-width: 760px; }
+      .x-head--c { margin-inline: auto; text-align: center; }
+      .x-head--c .x-sub { margin-inline: auto; }
+      .x-fine { font: var(--type-small); color: var(--x-muted); }
 
+      /* buttons */
       .x-btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-        min-height: var(--tap); padding: 0 20px; border-radius: var(--r-pill);
+        min-height: var(--tap); padding: 0 22px; border-radius: var(--r-pill);
         font: var(--type-label); font-weight: var(--weight-medium); text-decoration: none; white-space: nowrap;
-        transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out), background var(--dur-quick) var(--ease-out);
+        border: 1px solid transparent; cursor: pointer;
+        transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out), background var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out);
       }
-      .x-btn--gold {
-        background-color: var(--x-gold);
-        background-image: linear-gradient(135deg, #f6dc95, var(--x-gold) 45%, var(--x-gold-2));
-        color: #1a1405 !important; box-shadow: 0 6px 24px rgba(231, 194, 106, 0.3);
-      }
-      .x-btn--gold:hover { transform: translateY(-1px); box-shadow: 0 10px 32px rgba(231, 194, 106, 0.45); }
-      .x-btn--ghost { border: 1px solid rgba(231, 194, 106, 0.55); color: var(--x-gold) !important; background: transparent; }
-      .x-btn--ghost:hover { background: var(--x-gold-tint); }
-      .x-btn--line { border: 1px solid var(--x-line); background: var(--x-glass); color: var(--x-white); }
-      .x-btn--line:hover { background: var(--x-glass-2); }
+      .x-body .x-btn--gold { background: var(--x-gold-2); color: var(--x-navy); box-shadow: 0 6px 18px rgba(184, 144, 62, 0.28); }
+      .x-body .x-btn--gold:hover { background: #e2bf70; transform: translateY(-1px); box-shadow: 0 10px 26px rgba(184, 144, 62, 0.34); }
+      .x-body .x-btn--out { border-color: var(--x-line); background: #fff; color: var(--x-navy); }
+      .x-body .x-btn--out:hover { border-color: var(--x-gold); color: var(--x-gold-text); }
+      .x-body .x-btn--navy { background: var(--x-navy); color: #fff; }
+      .x-btn--navy:hover { background: var(--x-navy-2); transform: translateY(-1px); }
+      .x-body .x-btn--onnavy { border-color: rgba(255, 255, 255, 0.35); color: #fff; background: transparent; }
+      .x-btn--onnavy:hover { background: rgba(255, 255, 255, 0.1); }
+      .x-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
-      /* scene dots */
-      .x-dots { position: fixed; right: clamp(12px, 2vw, 28px); top: 50%; transform: translateY(-50%); z-index: 40; display: flex; flex-direction: column; gap: 6px; }
-      .x-dots button {
-        width: var(--tap); height: 32px; border: 0; background: none; cursor: pointer; padding: 0;
-        display: grid; place-items: center; position: relative;
-      }
-      .x-dots button::before {
-        content: ""; width: 8px; height: 8px; border-radius: 50%;
-        background: rgba(255, 255, 255, 0.3); transition: all var(--dur-quick) var(--ease-out);
-      }
-      .x-dots button.is-on::before { background: var(--x-gold); height: 22px; border-radius: 6px; box-shadow: 0 0 12px rgba(231, 194, 106, 0.7); }
-      .x-dots span { position: absolute; right: 40px; font: var(--type-caption); color: var(--x-muted); opacity: 0; white-space: nowrap; transition: opacity var(--dur-quick); }
-      .x-dots button:hover span, .x-dots button:focus-visible span { opacity: 1; }
+      /* chips / tags */
+      .x-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; padding: 0; list-style: none; }
+      .x-chips li { font: var(--type-caption); color: var(--x-muted); border: 1px solid var(--x-line); border-radius: var(--r-pill); padding: 7px 14px; background: #fff; }
+      .x-soon { display: inline-flex; align-items: center; gap: 6px; font: var(--type-tag); font-weight: var(--weight-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--x-gold-text); background: var(--x-gold-soft); border-radius: var(--r-pill); padding: 5px 11px; }
+      .x-beta { display: inline-flex; align-items: center; gap: 9px; font: var(--type-tag); letter-spacing: 0.08em; text-transform: uppercase; color: var(--x-gold-text); background: var(--x-gold-soft); border: 1px solid #efe1c2; border-radius: var(--r-pill); padding: 7px 14px; }
+      .x-beta::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--x-gold); }
 
-      /* scenes */
-      .x-scene { --p: 0; --o: 1; --s: 1; position: relative; height: 240vh; }
-      .x-scene__stick {
-        position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
-        display: flex; align-items: center;
-      }
-      .x-scene__glow {
-        position: absolute; inset: -20%; pointer-events: none;
-        background:
-          radial-gradient(40% 40% at var(--gx, 70%) 40%, rgba(231, 194, 106, 0.14), transparent 70%),
-          radial-gradient(50% 50% at 20% 80%, rgba(60, 90, 200, 0.22), transparent 70%);
-        transform: translateY(calc(var(--p) * -8%));
-      }
-      .x-scene__in {
-        position: relative; width: 100%;
-        opacity: var(--o); transform: scale(var(--s)); transition: opacity 0.1s linear;
-        will-change: opacity, transform;
-      }
-      .x-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 88px); align-items: center; padding-top: 64px; }
-      .x-grid--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-      .x-grid--flip .x-copy { order: 2; }
+      /* top bar */
+      .x-bar { position: sticky; top: 0; z-index: 60; background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--x-line-2); }
+      .x-bar__in { display: flex; align-items: center; gap: 20px; height: 72px; }
+      .x-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-height: var(--tap); font-family: var(--x-serif); font-weight: 600; font-size: 20px; letter-spacing: -0.015em; color: var(--x-navy); }
+      .x-logo svg { width: 26px; height: 26px; color: var(--x-gold); flex: none; }
+      .x-nav { display: flex; gap: 26px; margin-left: auto; }
+      .x-nav a { text-decoration: none; color: var(--x-muted); font: var(--type-label); transition: color var(--dur-quick) var(--ease-out); }
+      .x-nav a:hover { color: var(--x-navy); }
+      .x-bar__cta { display: flex; gap: 10px; }
+      .x-burger { display: none; width: var(--tap); height: var(--tap); border: 1px solid var(--x-line); border-radius: var(--r-s); background: #fff; margin-left: auto; align-items: center; justify-content: center; cursor: pointer; }
+      .x-burger span { display: block; width: 18px; height: 1.5px; background: var(--x-navy); box-shadow: 0 -5px 0 var(--x-navy), 0 5px 0 var(--x-navy); }
+      .x-drawer { display: none; border-top: 1px solid var(--x-line-2); background: #fff; }
+      .x-drawer.is-open { display: block; }
+      .x-drawer nav { display: grid; padding-block: 8px 16px; }
+      .x-drawer a { display: flex; align-items: center; min-height: 48px; text-decoration: none; color: var(--x-navy); font: var(--type-label); padding: 0; border-bottom: 1px solid var(--x-line-2); }
 
-      .x-eyebrow { font: var(--type-tag); letter-spacing: 0.14em; text-transform: uppercase; color: var(--x-gold); margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
-      .x-eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
-      .x-h {
-        font-family: var(--sans); font-weight: var(--weight-medium);
-        font-size: clamp(36px, 4.6vw, 76px); line-height: 1.04; letter-spacing: -0.035em;
-      }
-      .x-h1 { font-size: clamp(40px, 5.4vw, 92px); }
-      .x-w { display: inline-block; opacity: 0; transform: translateY(0.5em); filter: blur(8px); transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out), filter 0.7s var(--ease-out); transition-delay: calc(var(--i) * 85ms); }
-      .is-in .x-w { opacity: 1; transform: none; filter: none; }
-      .x-goldtext {
-        background: linear-gradient(100deg, #fff2c9, var(--x-gold) 30%, var(--x-gold-2) 55%, #fff2c9 80%);
-        background-size: 220% 100%; -webkit-background-clip: text; background-clip: text;
-        color: var(--x-gold); -webkit-text-fill-color: transparent;
-        animation: x-sheen 6s linear infinite; text-shadow: 0 0 40px rgba(231, 194, 106, 0.25);
-      }
-      @keyframes x-sheen { to { background-position: -220% 0; } }
-      .x-hindi { font-family: var(--x-hindi); font-size: clamp(18px, 1.7vw, 26px); color: var(--x-gold); margin-top: 16px; opacity: 0; transform: translateY(10px); transition: all 0.8s var(--ease-out) 0.5s; }
-      .x-sub { font-size: clamp(15px, 1.2vw, 19px); line-height: 1.55; color: var(--x-muted); margin-top: 20px; max-width: 34em; opacity: 0; transition: opacity 0.8s var(--ease-out) 0.7s; }
-      .is-in .x-hindi, .is-in .x-sub, .is-in .x-points, .is-in .x-actions { opacity: 1; transform: none; }
-      .x-points { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 10px; opacity: 0; transform: translateY(14px); transition: all 0.8s var(--ease-out) 0.85s; }
-      .x-points li {
-        display: flex; gap: 14px; align-items: flex-start; padding: 14px 18px; border-radius: var(--r-m);
-        background: var(--x-glass); border: 1px solid var(--x-line);
-        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-        font-size: 15px; line-height: 1.45;
-      }
-      .x-points li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--x-gold); box-shadow: 0 0 10px var(--x-gold); }
-      .x-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 32px; opacity: 0; transform: translateY(14px); transition: all 0.8s var(--ease-out) 0.85s; }
-      .x-already { margin-top: 18px; font: var(--type-small); color: var(--x-muted); }
-      .x-already a { color: var(--x-gold); text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); padding-inline: 4px; }
-      .x-mark { min-height: var(--tap); }
-      .x-foot p a { display: inline-flex; align-items: center; min-height: var(--tap); }
-      .x-foot__links a { min-width: var(--tap); justify-content: center; }
-      .x-badge {
-        display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: var(--r-pill);
-        background: var(--x-gold-tint); border: 1px solid rgba(231, 194, 106, 0.35); color: #f6dc95;
-        font: var(--type-tag); margin-bottom: 22px;
-      }
-      .x-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--x-gold); animation: x-pulse 2s ease-in-out infinite; }
-      @keyframes x-pulse { 50% { box-shadow: 0 0 0 6px rgba(231, 194, 106, 0); opacity: 0.5; } 0%, 100% { box-shadow: 0 0 0 0 rgba(231, 194, 106, 0.5); } }
+      /* hero */
+      .x-hero { padding-block: clamp(44px, 6vw, 84px) clamp(56px, 7vw, 96px); position: relative; overflow: hidden; }
+      .x-hero::before { content: ""; position: absolute; inset: -40% -10% auto -30%; height: 90%; background: radial-gradient(45% 50% at 30% 40%, rgba(184, 144, 62, 0.1), transparent 70%), radial-gradient(40% 50% at 80% 30%, rgba(17, 41, 90, 0.07), transparent 70%); pointer-events: none; }
+      .x-hero__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
 
-      /* 3D image stage */
-      .x-stage { perspective: 1400px; }
-      .x-card3d {
-        --mx: 0; --my: 0;
-        position: relative; border-radius: var(--r-xl); overflow: hidden;
-        aspect-ratio: 1376 / 768;
-        box-shadow: 0 40px 120px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(231, 194, 106, 0.22), 0 0 80px rgba(231, 194, 106, 0.1);
-        transform:
-          rotateY(calc((0.5 - var(--p)) * var(--x-ry, 22deg) + var(--mx) * 10deg))
-          rotateX(calc((var(--p) - 0.5) * 10deg - var(--my) * 8deg))
-          translateZ(calc(var(--p) * 60px - 30px));
-        transform-style: preserve-3d; will-change: transform;
-      }
-      .x-grid--flip .x-card3d { --x-ry: -22deg; }
-      .x-card3d img {
-        width: 100%; height: 100%; object-fit: cover;
-        transform: scale(calc(1.04 + var(--p) * 0.12)) translate(calc(var(--mx) * -10px), calc(var(--p) * -2% + var(--my) * -8px));
-      }
-      .x-card3d::after {
-        content: ""; position: absolute; inset: 0; pointer-events: none;
-        background: linear-gradient(115deg, rgba(255, 255, 255, 0.16), transparent 35%, transparent 70%, rgba(231, 194, 106, 0.12));
-      }
-      .x-float { animation: x-float 7s ease-in-out infinite; }
-      @keyframes x-float { 50% { transform: translateY(-14px); } }
+      /* mock previews */
+      .x-mock { position: relative; border: 1px solid var(--x-line); border-radius: var(--r-l); background: #fff; box-shadow: var(--x-shadow-lg); overflow: hidden; }
+      .x-mock__bar { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--x-line-2); background: var(--x-soft); }
+      .x-mock__bar b { font: var(--type-label); font-weight: var(--weight-medium); }
+      .x-mock__bar .x-sample { margin-left: auto; }
+      .x-sample { font: var(--type-tag); letter-spacing: 0.06em; text-transform: uppercase; color: var(--x-muted); background: #fff; border: 1px solid var(--x-line); border-radius: var(--r-pill); padding: 4px 10px; white-space: nowrap; }
+      .x-mock__body { padding: 16px; display: grid; gap: 10px; }
+      .x-mock__sect { font: var(--type-tag); letter-spacing: 0.1em; text-transform: uppercase; color: var(--x-muted); margin: 4px 0 0; }
+      .x-case { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 14px; border: 1px solid var(--x-line-2); border-radius: var(--r-s); background: #fff; }
+      .x-case b { font-size: 14px; font-weight: var(--weight-medium); }
+      .x-case small { font-size: 12px; color: var(--x-muted); grid-column: 1 / -1; }
+      .x-case .x-when { font: var(--type-caption); color: var(--x-gold-text); font-weight: var(--weight-medium); white-space: nowrap; }
+      .x-tomorrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: var(--r-s); background: var(--x-soft); font-size: 14px; color: var(--x-muted); }
+      .x-tomorrow b { color: var(--x-navy); font-size: 18px; font-family: var(--x-serif); }
+      .x-ai { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: var(--r-pill); background: var(--x-navy); color: #fff; font-size: 13px; }
+      .x-ai svg { width: 15px; height: 15px; color: var(--x-gold-2); flex: none; }
+      .x-type { white-space: nowrap; min-width: 0; animation: x-typing 5.5s steps(31) infinite; }
+      @keyframes x-typing { 0% { clip-path: inset(0 100% 0 0); } 45%, 90% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
+      .x-line { height: 9px; border-radius: 5px; background: var(--x-line); }
+      .x-line--g { background: rgba(184, 144, 62, 0.45); }
+      .x-doc { border: 1px solid var(--x-line-2); border-radius: var(--r-s); padding: 14px; display: grid; gap: 9px; }
+      .x-cite { font: var(--type-caption); color: var(--x-navy); background: var(--x-gold-soft); border-radius: 6px; padding: 8px 10px; }
+      .x-field { border: 1px solid var(--x-line); border-radius: var(--r-pill); padding: 10px 14px; font-size: 13px; color: var(--x-muted); background: #fff; }
+      .x-mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .x-tile { border: 1px solid var(--x-line-2); border-radius: var(--r-s); padding: 12px 14px; background: #fff; }
+      .x-tile small { display: block; font: var(--type-caption); color: var(--x-muted); }
+      .x-tile b { display: block; margin-top: 4px; font-family: var(--x-serif); font-size: 19px; }
+      .x-wave { display: flex; align-items: flex-end; gap: 3px; height: 34px; }
+      .x-wave i { flex: 1; background: rgba(184, 144, 62, 0.55); border-radius: 2px; animation: x-bounce 1.4s ease-in-out infinite; }
+      @keyframes x-bounce { 0%, 100% { height: 20%; } 50% { height: 100%; } }
 
-      /* scene 5: pricing on a gold particle field */
-      .x-pricing { position: relative; min-height: 100vh; overflow: hidden; padding-block: 140px 110px; isolation: isolate; }
-      .x-gold-bg {
-        position: absolute; inset: -30%; z-index: -2;
-        background:
-          radial-gradient(35% 30% at 30% 30%, rgba(231, 194, 106, 0.22), transparent 70%),
-          radial-gradient(30% 35% at 75% 65%, rgba(201, 151, 58, 0.2), transparent 70%),
-          conic-gradient(from 0deg at 50% 50%, transparent, rgba(231, 194, 106, 0.07), transparent 40%);
-        animation: x-drift 22s ease-in-out infinite alternate;
-      }
-      @keyframes x-drift { to { transform: rotate(14deg) scale(1.1); } }
-      .x-particles { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-      .x-particles i {
-        position: absolute; bottom: -10px; left: var(--l); width: var(--z); height: var(--z); border-radius: 50%;
-        background: var(--x-gold); box-shadow: 0 0 10px var(--x-gold); opacity: 0;
-        animation: x-rise var(--d) linear infinite; animation-delay: var(--dl);
-      }
-      @keyframes x-rise { 10% { opacity: 0.8; } 90% { opacity: 0.5; } to { transform: translateY(-110vh); opacity: 0; } }
-      .x-center { text-align: center; }
-      .x-center .x-eyebrow { justify-content: center; }
-      .x-center .x-eyebrow::after { content: ""; width: 28px; height: 1px; background: currentColor; }
-      .x-center .x-sub { margin-inline: auto; }
-      .x-reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms + 300ms); }
-      .is-in .x-reveal, .x-reveal.is-in { opacity: 1; transform: none; }
+      /* cards */
+      .x-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 40px; }
+      .x-card { border: 1px solid var(--x-line); border-radius: var(--r-l); background: #fff; padding: 24px; box-shadow: var(--x-shadow); transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out); }
+      .x-card:hover { transform: translateY(-3px); box-shadow: var(--x-shadow-lg); border-color: #d9dfea; }
+      .x-card h3 { margin: 12px 0 0; }
+      .x-card p { margin: 10px 0 0; color: var(--x-muted); font-size: 14.5px; line-height: 1.55; }
+      .x-card .x-hi { font-size: 14px; margin-top: 8px; }
+      .x-card ul { margin: 12px 0 0; padding-left: 18px; color: var(--x-muted); font-size: 14px; line-height: 1.7; }
 
-      .x-trial {
-        margin: 48px auto 0; max-width: 900px; padding: 28px clamp(20px, 3vw, 40px); border-radius: var(--r-xl);
-        background-color: var(--x-gold-tint);
-        background-image: linear-gradient(135deg, #2e2d3c, #161f45);
-        border: 1px solid rgba(231, 194, 106, 0.35);
-        backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      }
-      .x-trial__head { font: var(--type-heading); margin-bottom: 18px; }
-      .x-counters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-      .x-num { display: block; font-size: clamp(44px, 5vw, 72px); font-weight: var(--weight-medium); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-      .x-counters small { display: block; color: var(--x-muted); font: var(--type-label); margin-top: 8px; }
-      .x-trial__note { margin-top: 18px; font: var(--type-small); color: #f6dc95; }
+      /* reveal */
+      .x-up { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
+      .x-up.is-in { opacity: 1; transform: none; }
 
-      .x-plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
-      .x-plan {
-        position: relative; text-align: left; padding: 26px 22px; border-radius: var(--r-l);
-        background: var(--x-glass); border: 1px solid var(--x-line);
-        backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-        transition: transform var(--dur-quick) var(--ease-out), border-color var(--dur-quick);
-      }
-      .x-plan:hover { transform: translateY(-4px); border-color: rgba(231, 194, 106, 0.45); }
-      .x-plan h3 { font: var(--type-label); color: var(--x-muted); text-transform: uppercase; letter-spacing: 0.1em; }
-      .x-plan__price { font-size: clamp(30px, 2.6vw, 42px); font-weight: var(--weight-medium); letter-spacing: -0.03em; margin-top: 10px; }
-      .x-plan__price small { font-size: 14px; color: var(--x-muted); font-weight: var(--weight-regular); letter-spacing: 0; }
-      .x-plan p { margin-top: 12px; font: var(--type-small); color: var(--x-muted); }
-      .x-meter { display: flex; gap: 4px; margin-top: 16px; }
-      .x-meter i { flex: 1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.14); }
-      .x-meter i.on { background: var(--x-gold); }
-      .x-plan--pick {
-        background-color: var(--x-gold-tint);
-        background-image: linear-gradient(160deg, #3a3538, #161f45);
-        border-color: rgba(231, 194, 106, 0.7); box-shadow: 0 20px 60px rgba(231, 194, 106, 0.18);
-      }
-      .x-plan--pick h3 { color: var(--x-gold); }
-      .x-tag { position: absolute; top: -12px; left: 18px; padding: 4px 10px; border-radius: var(--r-pill); background: var(--x-gold); color: #1a1405; font: var(--type-tag); font-weight: var(--weight-medium); }
-      .x-plan--unl {
-        background-color: #2b2516;
-        background-image: linear-gradient(160deg, #4a3c1c, #1c1a2c 55%, #161f45);
-        border-color: var(--x-gold); box-shadow: 0 0 0 1px rgba(231, 194, 106, 0.35), 0 24px 70px rgba(231, 194, 106, 0.28);
-      }
-      .x-plan--unl h3 { color: var(--x-gold); }
-      .x-plan--unl p { color: #f6dc95; }
-      .x-plan--unl .x-meter i { background: linear-gradient(90deg, #f6dc95, var(--x-gold), var(--x-gold-2)); box-shadow: 0 0 8px rgba(231, 194, 106, 0.6); }
-      .x-tag--unl {
-        background-image: linear-gradient(135deg, #fff2c9, var(--x-gold) 45%, var(--x-gold-2));
-        box-shadow: 0 4px 16px rgba(231, 194, 106, 0.5); letter-spacing: 0.08em; text-transform: uppercase;
-      }
-      .x-fine { margin-top: 28px; font: var(--type-small); color: var(--x-muted); }
+      /* feature tabs */
+      .x-tabs { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 4vw, 56px); margin-top: 44px; align-items: start; }
+      .x-tablist { display: grid; gap: 10px; }
+      .x-tab { text-align: left; width: 100%; border: 1px solid var(--x-line); border-radius: var(--r-m); background: #fff; padding: 16px 18px; cursor: pointer; font: inherit; color: var(--x-ink); transition: border-color var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out), background var(--dur-quick) var(--ease-out); }
+      .x-tab:hover { border-color: #d3dae7; }
+      .x-tab[aria-selected="true"] { border-color: var(--x-gold); box-shadow: var(--x-shadow); background: #fff; }
+      .x-tab strong { display: block; font-family: var(--x-serif); font-size: 18px; font-weight: 600; }
+      .x-tab .x-hi { display: block; font-size: 13.5px; margin-top: 4px; }
+      .x-panel__list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
+      .x-panel__list li { display: grid; grid-template-columns: 16px 1fr; gap: 10px; font-size: 15px; line-height: 1.5; color: var(--x-ink); }
+      .x-panel__list li::before { content: ""; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--x-gold); }
+      .x-panels { position: sticky; top: 100px; }
+      .x-panel[hidden] { display: none; }
+      .x-panel { animation: x-fade 0.45s var(--ease-out); }
+      @keyframes x-fade { from { opacity: 0; transform: translateY(8px); } }
 
-      /* desktop section */
-      .x-band { padding-block: clamp(90px, 12vw, 160px); position: relative; overflow: hidden; }
-      .x-band--alt { background: linear-gradient(180deg, var(--x-navy), var(--x-navy-2) 50%, var(--x-navy)); }
-      .x-desk { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 88px); align-items: center; }
-      .x-desk .x-h { font-size: clamp(34px, 4vw, 64px); }
-      .x-desk .x-points { opacity: 1; transform: none; }
-      .x-devices { position: relative; perspective: 1400px; padding-bottom: 40px; }
-      .x-browser {
-        border-radius: var(--r-l); overflow: hidden; border: 1px solid rgba(231, 194, 106, 0.3);
-        background: linear-gradient(180deg, #121e4d, #0c1538);
-        box-shadow: 0 40px 120px rgba(0, 0, 0, 0.5), 0 0 60px rgba(231, 194, 106, 0.08);
-        transform: rotateY(-10deg) rotateX(4deg);
-      }
-      .x-browser__bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--x-line); }
-      .x-browser__bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); }
-      .x-browser__bar span { margin-left: 14px; padding: 4px 14px; border-radius: var(--r-pill); background: var(--x-glass-2); font: var(--type-caption); color: var(--x-muted); }
-      .x-browser__body { display: grid; grid-template-columns: 1fr 3fr; min-height: 300px; }
-      .x-side { border-right: 1px solid var(--x-line); padding: 18px 14px; display: grid; gap: 10px; align-content: start; }
-      .x-side b { display: block; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, 0.12); }
-      .x-side b:first-child { background: var(--x-gold); width: 70%; }
-      .x-rows { padding: 18px; display: grid; gap: 10px; align-content: start; }
-      .x-row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; padding: 12px; border-radius: var(--r-s); background: rgba(255, 255, 255, 0.04); }
-      .x-row b { height: 9px; border-radius: 5px; background: rgba(255, 255, 255, 0.16); }
-      .x-row b:nth-child(2) { background: rgba(231, 194, 106, 0.55); }
-      .x-phone {
-        position: absolute; right: -10px; bottom: 0; width: 22%; min-width: 96px; aspect-ratio: 9 / 18;
-        border-radius: 22px; border: 2px solid rgba(231, 194, 106, 0.55); background: linear-gradient(180deg, #16245a, #0c1538);
-        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6); padding: 18px 10px; display: grid; gap: 8px; align-content: start;
-      }
-      .x-phone b { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.16); }
-      .x-phone b:first-child { background: var(--x-gold); width: 60%; }
-      .x-sync { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: inline-flex; gap: 8px; align-items: center; padding: 8px 14px; border-radius: var(--r-pill); background: rgba(10, 18, 48, 0.85); border: 1px solid rgba(231, 194, 106, 0.4); font: var(--type-caption); color: #f6dc95; white-space: nowrap; }
-      .x-sync::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--x-gold); animation: x-pulse 1.6s ease-in-out infinite; }
+      /* steps */
+      .x-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 44px; counter-reset: s; }
+      .x-step { position: relative; }
+      .x-card .x-step__n { margin: 0; color: var(--x-gold-2); }
+      .x-step__n { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--x-navy); color: var(--x-gold-2); font-family: var(--x-serif); font-size: 19px; font-weight: 600; }
 
-      /* contact */
-      .x-contact { max-width: 980px; margin: 0 auto; text-align: center; }
-      .x-contact .x-h { font-size: clamp(34px, 4.4vw, 68px); }
-      .x-ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 44px; text-align: left; }
-      .x-way {
-        display: block; padding: 24px; border-radius: var(--r-l); text-decoration: none;
-        background: var(--x-glass); border: 1px solid var(--x-line);
-        transition: border-color var(--dur-quick), transform var(--dur-quick) var(--ease-out);
-      }
-      .x-way:hover { border-color: rgba(231, 194, 106, 0.5); transform: translateY(-3px); }
-      .x-way small { display: block; font: var(--type-tag); text-transform: uppercase; letter-spacing: 0.12em; color: var(--x-gold); }
-      .x-way span { display: block; margin-top: 10px; font: var(--type-heading); word-break: break-word; }
-      .x-play {
-        display: inline-flex; align-items: center; gap: 12px; margin-top: 36px; padding: 10px 20px 10px 16px;
-        border-radius: var(--r-s); border: 1px solid var(--x-line); background: var(--x-glass); color: var(--x-muted);
-      }
-      .x-play svg { width: 24px; height: 24px; opacity: 0.6; }
-      .x-play small { display: block; font: var(--type-caption); }
-      .x-play b { display: block; font: var(--type-label); color: var(--x-white); font-weight: var(--weight-medium); }
+      /* security */
+      .x-sec-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+      .x-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+      .x-checks li { display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start; padding: 18px; border: 1px solid var(--x-line); border-radius: var(--r-m); background: #fff; }
+      .x-checks svg { width: 36px; height: 36px; padding: 8px; border-radius: 10px; background: var(--x-gold-soft); color: var(--x-gold); }
+      .x-checks b { display: block; font-weight: var(--weight-medium); font-size: 15.5px; }
+      .x-checks span { display: block; color: var(--x-muted); font-size: 14px; margin-top: 3px; line-height: 1.5; }
+
+      /* directory */
+      .x-search { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 10px; padding: 12px; border: 1px solid var(--x-line); border-radius: var(--r-l); background: #fff; box-shadow: var(--x-shadow); margin-top: 32px; }
+      .x-search label { display: grid; gap: 4px; padding: 6px 12px; border-right: 1px solid var(--x-line-2); }
+      .x-search label span { font: var(--type-tag); letter-spacing: 0.08em; text-transform: uppercase; color: var(--x-muted); }
+      .x-search input { border: 0; font: var(--type-body); color: var(--x-ink); background: transparent; min-height: 28px; width: 100%; }
+      .x-search input:focus { outline: none; }
+      .x-search label:focus-within { box-shadow: inset 0 -2px 0 var(--x-gold); }
+      .x-profiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+      .x-profile { display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: start; }
+      .x-avatar { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--x-navy); color: var(--x-gold-2); font-family: var(--x-serif); font-size: 20px; font-weight: 600; }
+      .x-profile h3 { margin: 0; }
+      .x-profile .x-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+      .x-profile .x-tags span { font: var(--type-caption); padding: 4px 10px; border-radius: var(--r-pill); background: var(--x-soft); border: 1px solid var(--x-line-2); color: var(--x-muted); }
+      .x-verified { display: inline-flex; align-items: center; gap: 5px; font: var(--type-caption); color: #2f7a4f; margin-top: 4px; }
+      .x-sample-row { grid-column: 1 / -1; margin-bottom: 4px; }
+
+      /* pricing */
+      .x-toggle { display: inline-flex; padding: 4px; border: 1px solid var(--x-line); border-radius: var(--r-pill); background: #fff; margin-top: 26px; }
+      .x-toggle button { min-height: 44px; padding: 0 20px; border: 0; border-radius: var(--r-pill); background: transparent; font: var(--type-label); font-weight: var(--weight-medium); color: var(--x-muted); cursor: pointer; }
+      .x-toggle button[aria-pressed="true"] { background: var(--x-navy); color: #fff; }
+      .x-toggle small { color: var(--x-gold-text); font-size: 12px; margin-left: 4px; }
+      .x-toggle button[aria-pressed="true"] small { color: var(--x-gold-2); }
+      .x-trialbar { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 10px 18px; border-radius: var(--r-pill); background: var(--x-gold-soft); color: #7a5d22; font: var(--type-label); }
+      .x-plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 40px; text-align: left; align-items: stretch; }
+      .x-plan { position: relative; display: flex; flex-direction: column; border: 1px solid var(--x-line); border-radius: var(--r-l); background: #fff; padding: 28px 22px 22px; box-shadow: var(--x-shadow); transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out); }
+      .x-plan:hover { transform: translateY(-3px); box-shadow: var(--x-shadow-lg); }
+      .x-plan h3 { font-family: var(--x-serif); font-size: 22px; font-weight: 600; margin: 0; }
+      .x-price { font-family: var(--x-serif); font-size: 38px; font-weight: 600; letter-spacing: -0.02em; margin: 14px 0 0; }
+      .x-price small { font-family: var(--sans); font-size: 14px; font-weight: 400; color: var(--x-muted); letter-spacing: 0; }
+      .x-plan__alt { font: var(--type-caption); color: var(--x-muted); margin: 4px 0 0; min-height: 1.4em; }
+      .x-plan ul { list-style: none; margin: 18px 0 22px; padding: 0; display: grid; gap: 9px; font-size: 14px; color: var(--x-muted); flex: 1; }
+      .x-plan li { display: grid; grid-template-columns: 16px 1fr; gap: 8px; line-height: 1.45; }
+      .x-plan li::before { content: ""; width: 14px; height: 14px; margin-top: 3px; border-radius: 50%; background: var(--x-gold-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='%23b8903e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat; }
+      .x-plan .x-btn { width: 100%; }
+      .x-plan--pop { border: 2px solid var(--x-navy); }
+      .x-plan--unl { background: var(--x-navy); color: #fff; border-color: var(--x-navy); }
+      .x-plan--unl ul, .x-plan--unl .x-plan__alt, .x-plan--unl .x-price small { color: rgba(255, 255, 255, 0.75); }
+      .x-plan--unl li::before { background-color: rgba(216, 178, 94, 0.18); }
+      .x-ribbon { position: absolute; top: -13px; left: 22px; padding: 5px 12px; border-radius: var(--r-pill); font: var(--type-tag); font-weight: var(--weight-medium); letter-spacing: 0.06em; text-transform: uppercase; background: var(--x-navy); color: #fff; }
+      .x-ribbon--gold { background: var(--x-gold-2); color: var(--x-navy); }
+
+      /* faq */
+      .x-faq { max-width: 820px; margin: 40px auto 0; border-top: 1px solid var(--x-line); }
+      .x-faq details { border-bottom: 1px solid var(--x-line); }
+      .x-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; padding: 14px 0; font-size: 16.5px; font-weight: var(--weight-medium); }
+      .x-faq summary::-webkit-details-marker { display: none; }
+      .x-faq summary::after { content: "+"; flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--x-line); display: grid; place-items: center; color: var(--x-gold-text); font-size: 18px; transition: transform var(--dur-quick) var(--ease-out); }
+      .x-faq details[open] summary::after { transform: rotate(45deg); }
+      .x-faq details p { margin: 0 0 20px; color: var(--x-muted); line-height: 1.6; max-width: 68ch; }
+
+      /* cta */
+      .x-cta { background: var(--x-navy); color: #fff; border-radius: var(--r-xl); padding: clamp(40px, 6vw, 72px) clamp(24px, 5vw, 64px); text-align: center; position: relative; overflow: hidden; }
+      .x-cta::before { content: ""; position: absolute; inset: auto -20% -60% -20%; height: 120%; background: radial-gradient(40% 50% at 50% 50%, rgba(216, 178, 94, 0.22), transparent 70%); pointer-events: none; }
+      .x-cta > * { position: relative; }
+      .x-cta .x-hi { color: var(--x-gold-2); }
+      .x-cta .x-sub { color: rgba(255, 255, 255, 0.75); margin-inline: auto; }
+      .x-cta .x-actions { justify-content: center; }
+      .x-cta .x-sub a { display: inline-flex; align-items: center; min-height: var(--tap); color: #fff; }
 
       /* footer */
-      .x-foot { border-top: 1px solid var(--x-line); padding-block: 40px 56px; font: var(--type-small); color: var(--x-muted); }
-      .x-foot__in { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; }
-      .x-foot p + p { margin-top: 8px; }
-      .x-foot__links { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: flex-end; align-content: start; }
-      .x-foot__links a { text-underline-offset: 3px; min-height: var(--tap); display: inline-flex; align-items: center; }
-      .x-foot__links a.x-gold-link { color: var(--x-gold); }
+      .x-foot { background: var(--x-navy); color: rgba(255, 255, 255, 0.72); padding-block: 64px 36px; margin-top: clamp(64px, 8vw, 110px); font-size: 14px; }
+      .x-foot .x-logo { color: #fff; }
+      .x-foot__grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)); gap: 32px; }
+      .x-foot h3 { font: var(--type-tag); letter-spacing: 0.14em; text-transform: uppercase; color: var(--x-gold-2); margin: 0 0 10px; }
+      .x-foot ul { list-style: none; margin: 0; padding: 0; }
+      .x-foot__legal a { display: inline-flex; align-items: center; min-height: var(--tap); }
+      .x-foot li a { display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); text-decoration: none; color: rgba(255, 255, 255, 0.78); }
+      .x-foot li a:hover { color: #fff; }
+      .x-foot__brand p { margin: 14px 0 0; line-height: 1.6; max-width: 34ch; }
+      .x-play { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 8px 16px 8px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.22); color: #fff; }
+      .x-play svg { width: 22px; height: 22px; opacity: 0.8; }
+      .x-play small { display: block; font-size: 12px; color: var(--x-gold-2); }
+      .x-play b { display: block; font-size: 15px; font-weight: var(--weight-medium); }
+      .x-foot__legal { margin-top: 44px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12); display: grid; gap: 6px; font-size: 13px; line-height: 1.6; }
+      .x-foot__legal a { color: #fff; }
 
-      @media (max-width: 1100px) {
-        .x-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      @media (max-width: 1040px) {
+        .x-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+        .x-foot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .x-foot__brand { grid-column: 1 / -1; }
       }
-      @media (max-width: 900px) {
-        .x-desk { grid-template-columns: minmax(0, 1fr); }
-        .x-browser { transform: none; }
-        .x-ways { grid-template-columns: minmax(0, 1fr); }
-        .x-foot__in { grid-template-columns: minmax(0, 1fr); }
-        .x-foot__links { justify-content: flex-start; }
-        .x-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .x-particles i:nth-child(n + 9) { display: none; }
+      @media (max-width: 920px) {
+        .x-tabs, .x-sec-grid { grid-template-columns: minmax(0, 1fr); }
+        .x-panels { position: static; }
+        .x-steps { grid-template-columns: minmax(0, 1fr); }
+        .x-search { grid-template-columns: minmax(0, 1fr); }
+        .x-search label { border-right: 0; border-bottom: 1px solid var(--x-line-2); }
+        .x-profiles { grid-template-columns: minmax(0, 1fr); }
       }
       @media (max-width: 560px) {
         .x-plans { grid-template-columns: minmax(0, 1fr); }
-        .x-counters { grid-template-columns: minmax(0, 1fr); text-align: left; }
-        .x-plan, .x-trial { backdrop-filter: none; -webkit-backdrop-filter: none; }
-        .x-browser__body { min-height: 220px; }
+        .x-foot__grid { grid-template-columns: minmax(0, 1fr); }
+        .x-mock__body { padding: 12px; }
+        .x-type { animation: none; }
       }
-
-      /* desktop-first: very wide screens */
-      @media (min-width: 1600px) { :root { --x-wide: 1520px; } }
-
-      /* tablets and phones: no pinning, lighter motion */
-      @media (max-width: 900px) {
-        .x-scene { height: auto; }
-        .x-scene__stick { position: relative; height: auto; min-height: 100svh; padding-block: 96px 56px; }
-        .x-scene__in { opacity: 1 !important; transform: none !important; }
-        .x-grid, .x-grid--flip { grid-template-columns: minmax(0, 1fr); padding-top: 0; gap: 36px; }
-        .x-grid--flip .x-copy { order: 0; }
-        .x-card3d { transform: rotateX(calc((0.5 - var(--p)) * 8deg)); border-radius: var(--r-l); }
-        .x-card3d img { transform: scale(calc(1.02 + var(--p) * 0.06)); }
-        .x-bar__links { display: none; }
-        .x-bar__cta { margin-left: auto; }
-        .x-dots { display: none; }
-      }
-      @media (max-width: 520px) {
-        .x-bar__in { gap: 10px; }
-        .x-mark span.x-mark__t { font-size: 15px; }
-        .x-bar__cta .x-btn { padding: 0 14px; font-size: 13px; }
-        .x-points li { backdrop-filter: none; -webkit-backdrop-filter: none; }
+      @media (max-width: 920px) {
+        .x-hero__grid { grid-template-columns: minmax(0, 1fr); }
+        .x-nav, .x-bar__cta { display: none; }
+        .x-burger { display: inline-flex; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .x-scene { height: auto; }
-        .x-scene__stick { position: relative; height: auto; min-height: 100vh; padding-block: 96px 56px; }
-        .x-scene__in { opacity: 1 !important; transform: none !important; }
-        .x-card3d, .x-card3d img, .x-scene__glow { transform: none !important; }
-        .x-float, .x-goldtext, .x-badge::before, .x-particles i, .x-gold-bg { animation: none !important; }
-        .x-w, .x-hindi, .x-sub, .x-points, .x-actions, .x-reveal { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+        html { scroll-behavior: auto; }
+        .x-up { opacity: 1 !important; transform: none !important; transition: none !important; }
+        .x-type, .x-wave i { animation: none !important; }
+        .x-type { border-right: 0; }
       }
     </style>
   </head>
@@ -370,401 +311,611 @@
     <div class="page" id="top">
       <header class="x-bar">
         <div class="x-wrap x-bar__in">
-          <a class="x-mark" href="#scene-1" aria-label="Advocate AI, home">
+          <a class="x-logo" href="#top" aria-label="Advocate AI, home">
             <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M16 4v23M10 27h12M6 9h20" />
-              <circle cx="16" cy="4.5" r="1.3" fill="currentColor" />
-              <path d="M8 9l-4 9h8zM24 9l-4 9h8z" />
+              <path d="M16 5v22M10.5 27h11M6 9.5h20" />
+              <circle cx="16" cy="5" r="1.4" fill="currentColor" />
+              <path d="M8 9.5l-4 8.5h8zM24 9.5l-4 8.5h8z" />
               <path d="M4 18a4 2.4 0 0 0 8 0M20 18a4 2.4 0 0 0 8 0" />
             </svg>
-            <span class="x-mark__t">Advocate <b>AI</b></span>
+            <span>Advocate AI</span>
           </a>
-          <nav class="x-bar__links" aria-label="Main">
-            <a href="#scene-2">Features</a>
-            <a href="#scene-5">Pricing</a>
-            <a href="#contact">Contact</a>
+          <nav class="x-nav" aria-label="Main">
+            <a href="#features">Features</a>
+            <a href="#how">How it works</a>
+            <a href="#tools">Free tools</a>
+            <a href="#security">Security</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
           </nav>
           <div class="x-bar__cta">
-            <a class="x-btn x-btn--ghost" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Login</a>
-            <a class="x-btn x-btn--gold" href="#contact">Get Early Access</a>
+            <a class="x-btn x-btn--out" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Login</a>
+            <a class="x-btn x-btn--gold" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Start free trial</a>
           </div>
+          <button class="x-burger" type="button" aria-expanded="false" aria-controls="x-drawer" aria-label="Menu"><span></span></button>
+        </div>
+        <div class="x-drawer" id="x-drawer">
+          <nav class="x-wrap" aria-label="Mobile">
+            <a href="#features">Features</a>
+            <a href="#how">How it works</a>
+            <a href="#tools">Free tools</a>
+            <a href="#directory">Find an advocate</a>
+            <a href="#security">Security</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
+            <a href="https://app.advocateai.co.in" target="_blank" rel="noopener">Login</a>
+            <a href="https://app.advocateai.co.in" target="_blank" rel="noopener">Start free trial</a>
+          </nav>
         </div>
       </header>
 
-      <nav class="x-dots" aria-label="Scenes">
-        <button type="button" data-go="scene-1" aria-label="Scene 1: Home"><span>Home</span></button>
-        <button type="button" data-go="scene-2" aria-label="Scene 2: CNR fetch"><span>CNR fetch</span></button>
-        <button type="button" data-go="scene-3" aria-label="Scene 3: Cause list"><span>Cause list</span></button>
-        <button type="button" data-go="scene-4" aria-label="Scene 4: Voice &amp; fees"><span>Voice &amp; fees</span></button>
-        <button type="button" data-go="scene-5" aria-label="Scene 5: Pricing"><span>Pricing</span></button>
-      </nav>
-
       <main class="main">
-        <!-- Scene 1 -->
-        <section class="x-scene" id="scene-1" data-scene="1" data-first>
-          <div class="x-scene__stick">
-            <div class="x-scene__glow"></div>
-            <div class="x-scene__in">
-              <div class="x-wrap x-grid">
-                <div class="x-copy">
-                  <p class="x-badge">Launching in Beawar &amp; Ajmer</p>
-                  <h1 class="x-h x-h1" data-words>Your entire legal practice. <em class="x-goldtext" style="font-style:normal">In your pocket.</em></h1>
-                  <p class="x-hindi" lang="hi">पूरी वकालत, एक ऐप में।</p>
-                  <p class="x-sub">Case diary, CNR case fetch, cause list, fees and voice notes, built for advocates of Rajasthan.</p>
-                  <div class="x-actions">
-                    <a class="x-btn x-btn--gold" href="#contact">Get Early Access</a>
-                    <a class="x-btn x-btn--line" href="#scene-2">See Features</a>
-                  </div>
-                  <p class="x-already x-reveal">Already registered? <a href="https://app.advocateai.co.in" target="_blank" rel="noopener">Login</a></p>
-                </div>
-                <div class="x-stage x-float">
-                  <div class="x-card3d" id="x-hero-card">
-                    <img src="hero.jpg" alt="The Advocate AI app on a phone, floating before an Indian court building" />
-                  </div>
-                </div>
+        <section class="x-hero">
+          <div class="x-wrap x-hero__grid">
+            <div class="x-up is-in">
+              <p class="x-beta">Beta · Made for Indian advocates</p>
+              <h1 class="x-h1" style="margin-top: 20px">Your entire legal practice, one smart app</h1>
+              <p class="x-hi" lang="hi">आपकी पूरी वकालत, एक स्मार्ट ऐप में</p>
+              <p class="x-sub">A case diary that auto-updates from eCourts, AI drafting with real citations, and reminders before every date — in Hindi or English.</p>
+              <div class="x-actions">
+                <a class="x-btn x-btn--gold" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Start free trial</a>
+                <a class="x-btn x-btn--out" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Login</a>
               </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Scene 2 -->
-        <section class="x-scene" id="scene-2" data-scene="2">
-          <div class="x-scene__stick">
-            <div class="x-scene__glow" style="--gx: 30%"></div>
-            <div class="x-scene__in">
-              <div class="x-wrap x-grid x-grid--flip">
-                <div class="x-copy">
-                  <p class="x-eyebrow">CNR case fetch</p>
-                  <h2 class="x-h" data-words>Enter a CNR. <em class="x-goldtext" style="font-style:normal">Get the whole case.</em></h2>
-                  <p class="x-hindi" lang="hi">CNR डालो, पूरा केस हाज़िर।</p>
-                  <ul class="x-points">
-                    <li>Fetch case details from eCourts by CNR number</li>
-                    <li>Next hearing date, auto-updated</li>
-                    <li>All your cases in one clean diary</li>
-                  </ul>
-                </div>
-                <div class="x-stage">
-                  <div class="x-card3d">
-                    <img src="cnr-fetch.jpg" alt="Case files flowing as data into a phone" loading="lazy" />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Scene 3 -->
-        <section class="x-scene" id="scene-3" data-scene="3">
-          <div class="x-scene__stick">
-            <div class="x-scene__glow"></div>
-            <div class="x-scene__in">
-              <div class="x-wrap x-grid">
-                <div class="x-copy">
-                  <p class="x-eyebrow">Cause list &amp; dates</p>
-                  <h2 class="x-h" data-words>Never miss <em class="x-goldtext" style="font-style:normal">a date</em> again.</h2>
-                  <p class="x-hindi" lang="hi">अब कोई तारीख़ नहीं छूटेगी।</p>
-                  <ul class="x-points">
-                    <li>Daily cause list view</li>
-                    <li>Next-date reminders on your phone</li>
-                    <li>Today's hearings at a glance</li>
-                  </ul>
-                </div>
-                <div class="x-stage">
-                  <div class="x-card3d">
-                    <img src="cause-list.jpg" alt="Glass calendar cards orbiting the scales of justice" loading="lazy" />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Scene 4 -->
-        <section class="x-scene" id="scene-4" data-scene="4">
-          <div class="x-scene__stick">
-            <div class="x-scene__glow" style="--gx: 30%"></div>
-            <div class="x-scene__in">
-              <div class="x-wrap x-grid x-grid--flip">
-                <div class="x-copy">
-                  <p class="x-eyebrow">Voice notes, fees &amp; documents</p>
-                  <h2 class="x-h" data-words>Speak in Hindi. <em class="x-goldtext" style="font-style:normal">Track every rupee.</em></h2>
-                  <p class="x-hindi" lang="hi">हिंदी में बोलो, हर फ़ीस का हिसाब।</p>
-                  <ul class="x-points">
-                    <li>Hindi voice notes turn into case notes</li>
-                    <li>Fees received and baaki (pending), tracked per client</li>
-                    <li>Scan documents with the camera</li>
-                    <li>AI help for drafting and research</li>
-                  </ul>
-                </div>
-                <div class="x-stage">
-                  <div class="x-card3d">
-                    <img src="voice-fees.jpg" alt="A phone with a sound-wave hologram and a fee receipt card" loading="lazy" />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Scene 5 -->
-        <section class="x-pricing" id="scene-5" data-scene="5">
-          <div class="x-gold-bg" aria-hidden="true"></div>
-          <div class="x-particles" aria-hidden="true">
-            <i style="--l:6%;--z:3px;--d:14s;--dl:0s"></i><i style="--l:14%;--z:2px;--d:18s;--dl:3s"></i>
-            <i style="--l:23%;--z:4px;--d:16s;--dl:6s"></i><i style="--l:31%;--z:2px;--d:20s;--dl:1s"></i>
-            <i style="--l:42%;--z:3px;--d:15s;--dl:8s"></i><i style="--l:50%;--z:2px;--d:19s;--dl:4s"></i>
-            <i style="--l:58%;--z:4px;--d:17s;--dl:10s"></i><i style="--l:66%;--z:2px;--d:21s;--dl:2s"></i>
-            <i style="--l:74%;--z:3px;--d:14s;--dl:7s"></i><i style="--l:82%;--z:2px;--d:18s;--dl:5s"></i>
-            <i style="--l:89%;--z:4px;--d:16s;--dl:11s"></i><i style="--l:95%;--z:2px;--d:20s;--dl:9s"></i>
-          </div>
-          <div class="x-wrap x-center">
-            <p class="x-eyebrow">Pricing</p>
-            <h2 class="x-h" data-words>Start free. <em class="x-goldtext" style="font-style:normal">Grow when you're ready.</em></h2>
-            <p class="x-hindi" lang="hi">फ्री शुरू करें।</p>
-
-            <div class="x-trial x-reveal">
-              <p class="x-trial__head">Free trial, no card needed</p>
-              <div class="x-counters">
-                <div><span class="x-num x-goldtext" data-count="2">2</span><small>cases</small></div>
-                <div><span class="x-num x-goldtext" data-count="2">2</span><small>CNR fetches</small></div>
-                <div><span class="x-num x-goldtext" data-count="30">30</span><small>AI uses</small></div>
-              </div>
-            </div>
-
-            <div class="x-plans">
-              <article class="x-plan x-plan--pick x-reveal" style="--i:1">
-                <span class="x-tag">Most popular start</span>
-                <h3>Basic</h3>
-                <p class="x-plan__price"><span class="x-goldtext">₹99</span></p>
-                <p>Everything you need to move your diary onto your phone.</p>
-                <div class="x-meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
-              </article>
-              <article class="x-plan x-reveal" style="--i:2">
-                <h3>Pro</h3>
-                <p class="x-plan__price">₹499</p>
-                <p>More cases, more CNR fetches, more AI.</p>
-                <div class="x-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></div>
-              </article>
-              <article class="x-plan x-reveal" style="--i:3">
-                <h3>Practice</h3>
-                <p class="x-plan__price">₹999</p>
-                <p>Even more cases, CNR fetches and AI, for a busier practice.</p>
-                <div class="x-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
-              </article>
-              <article class="x-plan x-plan--unl x-reveal" style="--i:4">
-                <span class="x-tag x-tag--unl">Unlimited</span>
-                <h3>Chamber</h3>
-                <p class="x-plan__price"><span class="x-goldtext">₹1,999</span></p>
-                <p>Unlimited access to everything: unlimited cases, unlimited CNR fetches, unlimited AI, all features.</p>
-                <div class="x-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-              </article>
-            </div>
-            <p class="x-fine x-reveal">Advocate-only app. Android first.</p>
-          </div>
-        </section>
-
-        <!-- Desktop -->
-        <section class="x-band x-band--alt" id="desktop">
-          <div class="x-wrap x-desk">
-            <div class="x-copy x-reveal">
-              <p class="x-eyebrow">Desktop web app</p>
-              <h2 class="x-h">Works on your desktop too.</h2>
-              <p class="x-hindi" lang="hi" style="opacity:1;transform:none">चैंबर के कंप्यूटर पर भी</p>
-              <ul class="x-points">
-                <li>One account on your Android phone and your desktop browser</li>
-                <li>A big-screen case diary for the chamber</li>
-                <li>Data synced live between them</li>
+              <p class="x-fine" style="margin-top: 14px">Free trial: 2 cases for 7 days. No card needed.</p>
+              <ul class="x-chips">
+                <li>Web app</li>
+                <li>Android · Play Store coming soon</li>
+                <li>22 Indian languages</li>
+                <li>Works offline</li>
               </ul>
-              <div class="x-actions" style="opacity:1;transform:none">
-                <a class="x-btn x-btn--gold" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Login on Desktop</a>
-                <span class="x-already" style="margin:0">Desktop web app coming soon.</span>
-              </div>
             </div>
-            <div class="x-devices x-reveal" style="--i:2" aria-hidden="true">
-              <div class="x-browser">
-                <div class="x-browser__bar"><i></i><i></i><i></i><span>app.advocateai.co.in</span></div>
-                <div class="x-browser__body">
-                  <div class="x-side"><b></b><b></b><b></b><b></b><b></b></div>
-                  <div class="x-rows">
-                    <div class="x-row"><b></b><b></b><b></b></div>
-                    <div class="x-row"><b></b><b></b><b></b></div>
-                    <div class="x-row"><b></b><b></b><b></b></div>
-                    <div class="x-row"><b></b><b></b><b></b></div>
-                    <div class="x-row"><b></b><b></b><b></b></div>
+            <div class="x-up is-in" style="--i: 2">
+              <div class="x-mock">
+                <div class="x-mock__bar">
+                  <b>Case diary</b>
+                  <span class="x-sample">Sample preview</span>
+                </div>
+                <div class="x-mock__body">
+                  <p class="x-mock__sect">Aaj ke case (Today)</p>
+                  <div class="x-case">
+                    <b>State vs. Ramesh Kumar</b><span class="x-when">10:30 AM</span>
+                    <small>Dist. &amp; Sessions Court, Ajmer · 142/2024 · Charge framing</small>
                   </div>
+                  <div class="x-case">
+                    <b>Sunita Devi vs. Mahesh Lal</b><span class="x-when">11:15 AM</span>
+                    <small>Family Court, Beawar · 87/2025 · Evidence</small>
+                  </div>
+                  <div class="x-case">
+                    <b>Gopal Traders vs. Union Bank</b><span class="x-when">2:00 PM</span>
+                    <small>High Court, Jaipur Bench · CW 5521/2024 · Arguments</small>
+                  </div>
+                  <div class="x-tomorrow"><span>Kal ke case (Tomorrow)</span><b>4 hearings</b></div>
+                  <p class="x-ai">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1z" /></svg>
+                    <span class="x-type">Bail application draft ready…</span>
+                  </p>
                 </div>
               </div>
-              <div class="x-phone"><b></b><b></b><b></b><b></b><b></b><b></b></div>
-              <span class="x-sync">Synced live</span>
             </div>
           </div>
         </section>
 
-        <!-- Contact -->
-        <section class="x-band" id="contact">
-          <div class="x-wrap x-contact">
-            <p class="x-eyebrow" style="justify-content:center">Early access</p>
-            <h2 class="x-h" data-words>Be among the first advocates on <em class="x-goldtext" style="font-style:normal">Advocate AI.</em></h2>
-            <div class="x-ways">
-              <a class="x-way x-reveal" style="--i:1" href="https://wa.me/919587733334" target="_blank" rel="noopener"><small>WhatsApp</small><span>+91 95877 33334</span></a>
-              <a class="x-way x-reveal" style="--i:2" href="tel:+919587733334"><small>Call</small><span>+91 95877 33334</span></a>
-              <a class="x-way x-reveal" style="--i:3" href="mailto:GGPVT@gggroup.info"><small>Email</small><span>GGPVT@gggroup.info</span></a>
+        <section class="x-sec x-sec--soft" id="features">
+          <div class="x-wrap">
+            <div class="x-head x-up">
+              <p class="x-eyebrow">Features</p>
+              <h2 class="x-h2">Everything your chamber runs on, in one place</h2>
+              <p class="x-hi" lang="hi">चैंबर का हर काम, एक ही जगह</p>
             </div>
-            <div class="x-play x-reveal" style="--i:4" aria-label="Coming soon on Google Play">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19l10-9.5zM15.3 13.2l2.7 2.6-11 6.2zM15.3 10.8 7 2l11 6.2zM19.2 9l2.3 1.3c.8.5.8 1.9 0 2.4L19.2 15l-2.9-3z" /></svg>
-              <span><small>Coming soon on</small><b>Google Play</b></span>
+            <div class="x-tabs">
+              <div class="x-tablist x-up" role="tablist" aria-label="Features" aria-orientation="vertical">
+                <button class="x-tab" role="tab" id="t-diary" aria-controls="p-diary" aria-selected="true">
+                  <strong>Case Diary + eCourts</strong>
+                  <span class="x-hi" lang="hi">CNR डालो, डायरी अपने आप भरेगी</span>
+                </button>
+                <button class="x-tab" role="tab" id="t-draft" aria-controls="p-draft" aria-selected="false" tabindex="-1">
+                  <strong>AI Draft</strong>
+                  <span class="x-hi" lang="hi">हिंदी या अंग्रेज़ी में ड्राफ्ट</span>
+                </button>
+                <button class="x-tab" role="tab" id="t-research" aria-controls="p-research" aria-selected="false" tabindex="-1">
+                  <strong>AI Legal Research</strong>
+                  <span class="x-hi" lang="hi">सवाल पूछें, नज़ीर के साथ जवाब</span>
+                </button>
+                <button class="x-tab" role="tab" id="t-voice" aria-controls="p-voice" aria-selected="false" tabindex="-1">
+                  <strong>Voice &amp; Scan</strong>
+                  <span class="x-hi" lang="hi">हिंदी में बोलें, कागज़ स्कैन करें</span>
+                </button>
+                <button class="x-tab" role="tab" id="t-tools" aria-controls="p-tools" aria-selected="false" tabindex="-1">
+                  <strong>Practice tools</strong>
+                  <span class="x-hi" lang="hi">फ़ीस, बाकी और काम का पूरा हिसाब</span>
+                </button>
+              </div>
+
+              <div class="x-panels x-up" style="--i: 2">
+                <div class="x-panel" role="tabpanel" id="p-diary" aria-labelledby="t-diary">
+                  <ul class="x-panel__list">
+                    <li>Add a case by CNR number</li>
+                    <li>Hearing dates and orders auto-update from eCourts</li>
+                    <li>Next-date reminders</li>
+                    <li>07:00 AM morning push: aaj aur kal ke case</li>
+                  </ul>
+                  <div class="x-mock">
+                    <div class="x-mock__bar"><b>Add case by CNR</b><span class="x-sample">Sample preview</span></div>
+                    <div class="x-mock__body">
+                      <p class="x-field">CNR · RJAJ010012342024</p>
+                      <div class="x-case"><b>State vs. Ramesh Kumar</b><span class="x-when">Fetched from eCourts</span><small>Dist. &amp; Sessions Court, Ajmer · Sessions Case 142/2024</small></div>
+                      <div class="x-mini">
+                        <div class="x-tile"><small>Next date</small><b>18 Jul</b></div>
+                        <div class="x-tile"><small>Stage</small><b>Charge</b></div>
+                      </div>
+                      <div class="x-tile"><small>Latest order · auto-updated</small><div class="x-line" style="margin-top: 10px"></div><div class="x-line" style="width: 70%; margin-top: 8px"></div></div>
+                      <p class="x-ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0" /></svg>07:00 AM · Aaj 3 case, kal 4 case</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="x-panel" role="tabpanel" id="p-draft" aria-labelledby="t-draft" hidden>
+                  <ul class="x-panel__list">
+                    <li>Bail application, sthagan (adjournment) arzi, legal notice, jawab (reply), vakalatnama</li>
+                    <li>Draft in Hindi or English</li>
+                    <li>Only real Indian Kanoon citations, never invented</li>
+                    <li>Export to Word or PDF</li>
+                  </ul>
+                  <div class="x-mock">
+                    <div class="x-mock__bar"><b>AI Draft · Bail application</b><span class="x-sample">Sample preview</span></div>
+                    <div class="x-mock__body">
+                      <div class="x-mini">
+                        <p class="x-field">Language: Hindi</p>
+                        <p class="x-field">Court: Sessions, Ajmer</p>
+                      </div>
+                      <div class="x-doc">
+                        <p style="margin: 0; font-family: var(--x-dev); font-size: 14px" lang="hi">न्यायालय श्रीमान सत्र न्यायाधीश, अजमेर</p>
+                        <div class="x-line"></div><div class="x-line" style="width: 90%"></div><div class="x-line" style="width: 75%"></div>
+                        <p class="x-cite">Citation verified · Indian Kanoon</p>
+                        <div class="x-line" style="width: 85%"></div><div class="x-line" style="width: 60%"></div>
+                      </div>
+                      <div class="x-mini">
+                        <span class="x-btn x-btn--out" aria-hidden="true">Export Word</span>
+                        <span class="x-btn x-btn--navy" aria-hidden="true">Export PDF</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="x-panel" role="tabpanel" id="p-research" aria-labelledby="t-research" hidden>
+                  <ul class="x-panel__list">
+                    <li>Ask a question, get answers with case-law citations</li>
+                    <li>Summaries of long judgments</li>
+                  </ul>
+                  <div class="x-mock">
+                    <div class="x-mock__bar"><b>AI Legal Research</b><span class="x-sample">Sample preview</span></div>
+                    <div class="x-mock__body">
+                      <p class="x-field">When can anticipatory bail be granted in a dowry case?</p>
+                      <div class="x-doc">
+                        <div class="x-line"></div><div class="x-line" style="width: 92%"></div><div class="x-line" style="width: 80%"></div>
+                        <p class="x-cite">Case-law citation · Indian Kanoon</p>
+                        <p class="x-cite">Case-law citation · Indian Kanoon</p>
+                      </div>
+                      <div class="x-tile"><small>Judgment summary · 64 pages → 1 page</small><div class="x-line x-line--g" style="margin-top: 10px; width: 80%"></div><div class="x-line" style="margin-top: 8px; width: 65%"></div></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="x-panel" role="tabpanel" id="p-voice" aria-labelledby="t-voice" hidden>
+                  <ul class="x-panel__list">
+                    <li>Speak in Hindi to add notes and drafts</li>
+                    <li>Scan documents by photo with OCR</li>
+                  </ul>
+                  <div class="x-mock">
+                    <div class="x-mock__bar"><b>Voice note &amp; scan</b><span class="x-sample">Sample preview</span></div>
+                    <div class="x-mock__body">
+                      <div class="x-tile">
+                        <small>Listening in Hindi…</small>
+                        <div class="x-wave" aria-hidden="true" style="margin-top: 10px">
+                          <i style="animation-delay: 0s"></i><i style="animation-delay: 0.1s"></i><i style="animation-delay: 0.2s"></i><i style="animation-delay: 0.3s"></i><i style="animation-delay: 0.4s"></i><i style="animation-delay: 0.5s"></i><i style="animation-delay: 0.6s"></i><i style="animation-delay: 0.3s"></i><i style="animation-delay: 0.1s"></i><i style="animation-delay: 0.45s"></i><i style="animation-delay: 0.2s"></i><i style="animation-delay: 0.35s"></i>
+                        </div>
+                      </div>
+                      <p class="x-cite" lang="hi" style="font-family: var(--x-dev)">"गवाह अगली तारीख़ पर पेश होगा, नोट जोड़ें"</p>
+                      <div class="x-tile"><small>Scanned · OCR text ready</small><div class="x-line" style="margin-top: 10px"></div><div class="x-line" style="margin-top: 8px; width: 85%"></div><div class="x-line" style="margin-top: 8px; width: 55%"></div></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="x-panel" role="tabpanel" id="p-tools" aria-labelledby="t-tools" hidden>
+                  <ul class="x-panel__list">
+                    <li>Cause list</li>
+                    <li>Fees and baaki (dues) tracking</li>
+                    <li>Tasks</li>
+                    <li>Documents vault</li>
+                  </ul>
+                  <div class="x-mock">
+                    <div class="x-mock__bar"><b>Practice</b><span class="x-sample">Sample preview</span></div>
+                    <div class="x-mock__body">
+                      <div class="x-mini">
+                        <div class="x-tile"><small>Fees received</small><b>₹42,500</b></div>
+                        <div class="x-tile"><small>Baaki (dues)</small><b style="color: var(--x-gold-text)">₹18,000</b></div>
+                      </div>
+                      <p class="x-mock__sect">Cause list · today</p>
+                      <div class="x-case"><b>Court No. 3 · Item 14</b><span class="x-when">11:00 AM</span></div>
+                      <p class="x-mock__sect">Tasks</p>
+                      <div class="x-case"><b>File reply in 87/2025</b><span class="x-when">Fri</span></div>
+                      <div class="x-tile"><small>Documents vault</small><b>126 files</b></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="soon">
+          <div class="x-wrap">
+            <div class="x-head x-up">
+              <p class="x-eyebrow">On the roadmap</p>
+              <h2 class="x-h2">Coming soon to the app</h2>
+              <p class="x-hi" lang="hi">जल्द ही ऐप में</p>
+            </div>
+            <div class="x-cards">
+              <article class="x-card x-up" style="--i: 1"><span class="x-soon">Coming soon</span><h3 class="x-h3">Document review report</h3><p>Upload a document and get a structured review.</p></article>
+              <article class="x-card x-up" style="--i: 2"><span class="x-soon">Coming soon</span><h3 class="x-h3">Ask across all your case files</h3><p>One question, answered from every file you hold.</p></article>
+              <article class="x-card x-up" style="--i: 3"><span class="x-soon">Coming soon</span><h3 class="x-h3">IPC → BNS conversion table</h3><p>Old sections matched to the new code, inside the app.</p></article>
+              <article class="x-card x-up" style="--i: 4"><span class="x-soon">Coming soon</span><h3 class="x-h3">High Court VC links</h3><p>Video-conferencing links a tap away on hearing day.</p></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec x-sec--soft" id="how">
+          <div class="x-wrap">
+            <div class="x-head x-head--c x-up">
+              <p class="x-eyebrow">How it works</p>
+              <h2 class="x-h2">Up and running in three steps</h2>
+              <p class="x-hi" lang="hi">तीन आसान कदम</p>
+            </div>
+            <div class="x-steps">
+              <article class="x-card x-step x-up" style="--i: 1">
+                <p class="x-step__n">1</p>
+                <h3 class="x-h3">Sign up with your mobile number</h3>
+                <p class="x-hi" lang="hi">मोबाइल नंबर से साइन अप करें</p>
+                <p>Free 7-day trial with 2 cases.</p>
+              </article>
+              <article class="x-card x-step x-up" style="--i: 2">
+                <p class="x-step__n">2</p>
+                <h3 class="x-h3">Add cases by CNR</h3>
+                <p class="x-hi" lang="hi">CNR डालें, डायरी खुद भरेगी</p>
+                <p>Your diary fills itself from eCourts.</p>
+              </article>
+              <article class="x-card x-step x-up" style="--i: 3">
+                <p class="x-step__n">3</p>
+                <h3 class="x-h3">Draft, research, get reminded</h3>
+                <p class="x-hi" lang="hi">ड्राफ्ट, रिसर्च और हर सुबह रिमाइंडर</p>
+                <p>Reminders arrive every morning at 07:00 AM.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="tools">
+          <div class="x-wrap">
+            <div class="x-head x-up">
+              <p class="x-eyebrow">Free legal tools</p>
+              <h2 class="x-h2">Free tools for every advocate</h2>
+              <p class="x-hi" lang="hi">हर वकील के लिए मुफ़्त टूल</p>
+              <p class="x-sub">We publish only verified official data, so each tool goes live once its data is checked.</p>
+            </div>
+            <div class="x-cards">
+              <article class="x-card x-up" style="--i: 1" id="ipc-bns"><span class="x-soon">Coming soon</span><h3 class="x-h3">IPC → BNS conversion table</h3><p class="x-hi" lang="hi">IPC से BNS धारा तालिका</p><p>Find the BNS section for any IPC section.</p></article>
+              <article class="x-card x-up" style="--i: 2" id="hc-vc"><span class="x-soon">Coming soon</span><h3 class="x-h3">High Court VC links</h3><p class="x-hi" lang="hi">हाई कोर्ट वीडियो कॉन्फ्रेंसिंग लिंक</p><p>Video-conferencing links for High Court benches.</p></article>
+              <article class="x-card x-up" style="--i: 3" id="hc-sites"><span class="x-soon">Coming soon</span><h3 class="x-h3">High Court websites directory</h3><p class="x-hi" lang="hi">सभी हाई कोर्ट वेबसाइट</p><p>Official websites of every High Court in one list.</p></article>
+              <article class="x-card x-up" style="--i: 4" id="formats"><span class="x-soon">Coming soon</span><h3 class="x-h3">Legal format guides</h3><p class="x-hi" lang="hi">हिंदी और अंग्रेज़ी में फ़ॉर्मेट</p><p>In Hindi and English:</p><ul><li>Legal notice</li><li>Rental agreement</li><li>NDA</li><li>Affidavit</li><li>Vakalatnama</li><li>Adjournment application</li></ul></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec x-sec--soft" id="directory">
+          <div class="x-wrap">
+            <div class="x-head x-up">
+              <p class="x-eyebrow">Find an advocate</p>
+              <h2 class="x-h2">A public directory of verified advocates</h2>
+              <p class="x-hi" lang="hi">अपने शहर और कोर्ट के वकील खोजें</p>
+              <p class="x-sub">Search by city, court and practice area. It is opt-in: advocates choose to list their profile from the app.</p>
+            </div>
+            <form class="x-search x-up" aria-label="Sample advocate search" onsubmit="return false">
+              <label><span>City</span><input type="text" placeholder="Beawar" disabled /></label>
+              <label><span>Court</span><input type="text" placeholder="District Court" disabled /></label>
+              <label><span>Practice area</span><input type="text" placeholder="Criminal" disabled /></label>
+              <span class="x-btn x-btn--navy" aria-disabled="true">Search</span>
+            </form>
+            <div class="x-profiles">
+              <p class="x-sample-row"><span class="x-sample">Sample — directory coming soon</span></p>
+              <article class="x-card x-profile x-up" style="--i: 1">
+                <span class="x-avatar" aria-hidden="true">AS</span>
+                <div>
+                  <h3 class="x-h3">Adv. A. Sharma</h3>
+                  <p class="x-verified">✓ Verified advocate · sample</p>
+                  <p>Beawar · District &amp; Sessions Court</p>
+                  <p class="x-tags"><span>Criminal</span><span>Bail</span><span>Hindi, English</span></p>
+                </div>
+              </article>
+              <article class="x-card x-profile x-up" style="--i: 2">
+                <span class="x-avatar" aria-hidden="true">PM</span>
+                <div>
+                  <h3 class="x-h3">Adv. P. Mehta</h3>
+                  <p class="x-verified">✓ Verified advocate · sample</p>
+                  <p>Jaipur · High Court</p>
+                  <p class="x-tags"><span>Civil</span><span>Property</span><span>Writs</span></p>
+                </div>
+              </article>
+            </div>
+            <div class="x-actions">
+              <a class="x-btn x-btn--gold" href="https://app.advocateai.co.in" target="_blank" rel="noopener">List your profile</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="security">
+          <div class="x-wrap x-sec-grid">
+            <div class="x-head x-up">
+              <p class="x-eyebrow">Security &amp; privacy</p>
+              <h2 class="x-h2">Your clients' trust stays with you</h2>
+              <p class="x-hi" lang="hi">आपका डेटा, सिर्फ़ आपका</p>
+            </div>
+            <ul class="x-checks">
+              <li class="x-up" style="--i: 1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg><div><b>Private to your account</b><span>Your case data is visible only to you.</span></div></li>
+              <li class="x-up" style="--i: 2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /></svg><div><b>Encrypted in transit and at rest</b><span>HTTPS on every connection; stored data encrypted.</span></div></li>
+              <li class="x-up" style="--i: 3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M5.6 5.6l12.8 12.8" /></svg><div><b>No sharing of client data</b><span>We never share your clients' information.</span></div></li>
+              <li class="x-up" style="--i: 4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6" /></svg><div><b>AI never invents citations</b><span>Only verified Indian Kanoon sources.</span></div></li>
+              <li class="x-up" style="--i: 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg><div><b>Export anytime</b><span>Your data stays in your account; take it with you whenever you like.</span></div></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="x-sec x-sec--soft" id="who">
+          <div class="x-wrap">
+            <div class="x-head x-head--c x-up">
+              <p class="x-eyebrow">Who it's for</p>
+              <h2 class="x-h2">Built for every desk in the courtroom</h2>
+              <p class="x-hi" lang="hi">हर वकील के लिए</p>
+            </div>
+            <div class="x-cards">
+              <article class="x-card x-up" style="--i: 1"><h3 class="x-h3">Solo advocates</h3><p>Run your whole practice without a clerk.</p></article>
+              <article class="x-card x-up" style="--i: 2"><h3 class="x-h3">Junior advocates</h3><p>Track every date and draft faster from day one.</p></article>
+              <article class="x-card x-up" style="--i: 3"><h3 class="x-h3">Chambers &amp; small firms</h3><p>One diary, fees and documents for the whole chamber.</p></article>
+              <article class="x-card x-up" style="--i: 4"><h3 class="x-h3">Law students &amp; interns</h3><p>Practise research and drafting with real citations.</p></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="pricing">
+          <div class="x-wrap" style="text-align: center">
+            <div class="x-head x-head--c x-up">
+              <p class="x-eyebrow">Pricing</p>
+              <h2 class="x-h2">Simple plans, prices include GST</h2>
+              <p class="x-hi" lang="hi">सरल प्लान, GST सहित</p>
+            </div>
+            <div class="x-toggle" role="group" aria-label="Billing period">
+              <button type="button" data-bill="m" aria-pressed="true">Monthly</button>
+              <button type="button" data-bill="y" aria-pressed="false">Yearly <small>2 months free</small></button>
+            </div>
+            <div><p class="x-trialbar">Free trial: 2 cases for 7 days</p></div>
+            <div class="x-plans">
+              <article class="x-plan x-up" style="--i: 1">
+                <h3>Basic</h3>
+                <p class="x-price" data-m="₹99" data-y="₹990"><span>₹99</span> <small data-m="/month" data-y="/year">/month</small></p>
+                <p class="x-plan__alt" data-m="or ₹990/year" data-y="₹99/month if paid monthly">or ₹990/year</p>
+                <ul>
+                  <li>Your diary on phone and web</li>
+                  <li>CNR fetch from eCourts</li>
+                  <li>Next-date reminders and cause list</li>
+                  <li>AI help for drafting and research</li>
+                </ul>
+                <a class="x-btn x-btn--out" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Get started</a>
+              </article>
+              <article class="x-plan x-up" style="--i: 2">
+                <h3>Premium</h3>
+                <p class="x-price" data-m="₹499" data-y="₹4,990"><span>₹499</span> <small data-m="/month" data-y="/year">/month</small></p>
+                <p class="x-plan__alt" data-m="or ₹4,990/year" data-y="₹499/month if paid monthly">or ₹4,990/year</p>
+                <ul>
+                  <li>Everything in Basic</li>
+                  <li>More cases</li>
+                  <li>More CNR fetches</li>
+                  <li>More AI</li>
+                </ul>
+                <a class="x-btn x-btn--out" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Get started</a>
+              </article>
+              <article class="x-plan x-plan--pop x-up" style="--i: 3">
+                <span class="x-ribbon">Most popular</span>
+                <h3>Pro</h3>
+                <p class="x-price" data-m="₹999" data-y="₹9,990"><span>₹999</span> <small data-m="/month" data-y="/year">/month</small></p>
+                <p class="x-plan__alt" data-m="or ₹9,990/year" data-y="₹999/month if paid monthly">or ₹9,990/year</p>
+                <ul>
+                  <li>Everything in Premium</li>
+                  <li>Even more cases, CNR fetches and AI</li>
+                  <li>For a busier practice</li>
+                </ul>
+                <a class="x-btn x-btn--navy" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Get started</a>
+              </article>
+              <article class="x-plan x-plan--unl x-up" style="--i: 4">
+                <span class="x-ribbon x-ribbon--gold">Unlimited everything</span>
+                <h3>Unlimited</h3>
+                <p class="x-price" data-m="₹1,999" data-y="₹19,990"><span>₹1,999</span> <small data-m="/month" data-y="/year">/month</small></p>
+                <p class="x-plan__alt" data-m="or ₹19,990/year" data-y="₹1,999/month if paid monthly">or ₹19,990/year</p>
+                <ul>
+                  <li>Unlimited access to everything</li>
+                  <li>Unlimited cases</li>
+                  <li>Unlimited CNR fetches</li>
+                  <li>Unlimited AI, all features</li>
+                </ul>
+                <a class="x-btn x-btn--gold" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Get started</a>
+              </article>
+            </div>
+            <p class="x-fine" style="margin-top: 22px">Yearly = 10× monthly (2 months free). Monthly plans can be cancelled anytime. For practicing advocates.</p>
+          </div>
+        </section>
+
+        <section class="x-sec x-sec--soft" id="faq">
+          <div class="x-wrap">
+            <div class="x-head x-head--c x-up">
+              <p class="x-eyebrow">FAQ</p>
+              <h2 class="x-h2">Questions advocates ask</h2>
+              <p class="x-hi" lang="hi">अक्सर पूछे जाने वाले सवाल</p>
+            </div>
+            <div class="x-faq">
+              <details><summary>Is it only for advocates?</summary><p>Yes. Advocate AI is built for practicing advocates. Law students and interns can use it to practise research and drafting.</p></details>
+              <details><summary>How does eCourts auto-update work?</summary><p>Add a case by its CNR number and we fetch its details, hearing dates and orders from eCourts, then keep them updated in your diary.</p></details>
+              <details><summary>Are AI citations real?</summary><p>Yes. The AI cites only real judgments from Indian Kanoon and never invents citations. Always verify a citation before filing.</p></details>
+              <details><summary>Which languages does it support?</summary><p>The app works in 22 Indian languages, and drafting is in Hindi or English. You can also speak in Hindi to add notes and drafts.</p></details>
+              <details><summary>Does it work offline?</summary><p>Yes. Your diary and documents are available offline and sync when you are back online.</p></details>
+              <details><summary>Is there an Android app?</summary><p>The web app is available now. The Android app on the Play Store is coming soon.</p></details>
+              <details><summary>Is my data safe?</summary><p>Your case data is private to your account, encrypted in transit (HTTPS) and at rest, and never shared. You can export it anytime.</p></details>
+              <details><summary>Can I cancel anytime?</summary><p>Yes. Monthly plans can be cancelled anytime.</p></details>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="contact" style="padding-bottom: 0">
+          <div class="x-wrap">
+            <div class="x-cta x-up">
+              <h2 class="x-h2">Your next hearing, already in your diary</h2>
+              <p class="x-hi" lang="hi">आज ही मुफ़्त शुरू करें</p>
+              <p class="x-sub">7 days free with 2 cases. Questions? WhatsApp <a href="https://wa.me/919587733334" target="_blank" rel="noopener">+91 95877 33334</a>.</p>
+              <div class="x-actions">
+                <a class="x-btn x-btn--gold" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Start your free trial</a>
+                <a class="x-btn x-btn--onnavy" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Login</a>
+              </div>
             </div>
           </div>
         </section>
       </main>
 
       <footer class="x-foot">
-        <div class="x-wrap x-foot__in">
-          <div>
-            <p>© 2026 Advocate AI · A product of Gopala and Gahlot Group, Vidhya Sagar Nilay, Diggi Mohalla, Beawar, Rajasthan 305901.</p>
-            <p>Grievance Officer: Yogendra Gahlot, <a href="tel:+919587733334">+91 95877 33334</a>, <a href="mailto:GGPVT@gggroup.info">GGPVT@gggroup.info</a></p>
+        <div class="x-wrap">
+          <div class="x-foot__grid">
+            <div class="x-foot__brand">
+              <a class="x-logo" href="#top" aria-label="Advocate AI, back to top">
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--x-gold-2)">
+                  <path d="M16 5v22M10.5 27h11M6 9.5h20" />
+                  <circle cx="16" cy="5" r="1.4" fill="currentColor" />
+                  <path d="M8 9.5l-4 8.5h8zM24 9.5l-4 8.5h8z" />
+                  <path d="M4 18a4 2.4 0 0 0 8 0M20 18a4 2.4 0 0 0 8 0" />
+                </svg>
+                <span>Advocate AI</span>
+              </a>
+              <p>Case diary, eCourts tracking and AI drafting for Indian advocates.</p>
+              <p lang="hi" style="font-family: var(--x-dev)">भारतीय वकीलों के लिए स्मार्ट ऐप</p>
+              <div class="x-play" aria-label="Google Play, coming soon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19l10-9.5zM15.3 13.2l2.7 2.6-11 6.2zM15.3 10.8 7 2l11 6.2zM19.2 9l2.3 1.3c.8.5.8 1.9 0 2.4L19.2 15l-2.9-3z" /></svg>
+                <span><small>Coming soon</small><b>Google Play</b></span>
+              </div>
+            </div>
+            <div>
+              <h3>Solutions</h3>
+              <ul>
+                <li><a href="#features">Case diary app for advocates</a></li>
+                <li><a href="#features">eCourts CNR case tracker</a></li>
+                <li><a href="#features">AI legal drafting in Hindi</a></li>
+                <li><a href="#features">Bail application draft</a></li>
+                <li><a href="#features">Legal notice draft</a></li>
+                <li><a href="#features">Vakalatnama format</a></li>
+                <li><a href="#features">Cause list app</a></li>
+                <li><a href="#features">Advocate fees tracker</a></li>
+                <li><a href="#directory">Find an advocate</a></li>
+                <li><a href="#directory">List your advocate profile</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Guides</h3>
+              <ul>
+                <li><a href="#how">How to track case by CNR</a></li>
+                <li><a href="#formats">Adjournment application format</a></li>
+                <li><a href="#ipc-bns">IPC to BNS guide – coming soon</a></li>
+                <li><a href="#features">Legal research with AI</a></li>
+                <li><a href="#tools">Free legal tools</a></li>
+                <li><a href="#hc-vc">High Court VC links</a></li>
+                <li><a href="#hc-sites">High Court websites directory</a></li>
+                <li><a href="#formats">Legal formats in Hindi &amp; English</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Company</h3>
+              <ul>
+                <li><a href="#top">About</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Contact</h3>
+              <ul>
+                <li><a href="https://wa.me/919587733334" target="_blank" rel="noopener">WhatsApp +91 95877 33334</a></li>
+                <li><a href="mailto:GGPVT@gggroup.info">GGPVT@gggroup.info</a></li>
+                <li><a href="https://app.advocateai.co.in" target="_blank" rel="noopener">Login</a></li>
+              </ul>
+            </div>
           </div>
-          <nav class="x-foot__links" aria-label="Footer">
-            <a class="x-gold-link" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Login to Advocate AI</a>
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms</a>
-          </nav>
+          <div class="x-foot__legal">
+            <p>© 2026 Advocate AI · A product of Gopala and Gahlot Group, Vidhya Sagar Nilay, Diggi Mohalla, Beawar, Rajasthan 305901.</p>
+            <p>Grievance Officer: Yogendra Gahlot, <a href="https://wa.me/919587733334" target="_blank" rel="noopener">+91 95877 33334</a>, <a href="mailto:GGPVT@gggroup.info">GGPVT@gggroup.info</a></p>
+          </div>
         </div>
       </footer>
     </div>
     <script src="site.js"></script>
     <script>
       (function () {
-        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-        var small = window.matchMedia("(max-width: 900px)");
+        // Mobile menu.
+        var burger = document.querySelector(".x-burger");
+        var drawer = document.getElementById("x-drawer");
+        burger.addEventListener("click", function () {
+          var open = drawer.classList.toggle("is-open");
+          burger.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        drawer.addEventListener("click", function (e) {
+          if (e.target.tagName === "A") { drawer.classList.remove("is-open"); burger.setAttribute("aria-expanded", "false"); }
+        });
 
-        // Split headlines into words for the reveal.
-        document.querySelectorAll("[data-words]").forEach(function (h) {
-          var i = 0;
-          (function walk(node, gold) {
-            Array.prototype.slice.call(node.childNodes).forEach(function (n) {
-              if (n.nodeType === 3) {
-                var frag = document.createDocumentFragment();
-                n.textContent.split(/(\s+)/).forEach(function (part) {
-                  if (!part) return;
-                  if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
-                  var s = document.createElement("span");
-                  s.className = "x-w" + (gold ? " x-goldtext" : "");
-                  s.style.setProperty("--i", i++);
-                  s.textContent = part;
-                  frag.appendChild(s);
-                });
-                node.replaceChild(frag, n);
-              } else if (n.nodeType === 1) {
-                var g = gold || n.classList.contains("x-goldtext");
-                if (n.classList.contains("x-goldtext")) n.classList.remove("x-goldtext");
-                walk(n, g);
-              }
+        // Feature tabs.
+        var tabs = Array.prototype.slice.call(document.querySelectorAll(".x-tab"));
+        function select(tab, focus) {
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.setAttribute("aria-selected", on ? "true" : "false");
+            t.tabIndex = on ? 0 : -1;
+            document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+          });
+          if (focus) tab.focus();
+        }
+        tabs.forEach(function (t, i) {
+          t.addEventListener("click", function () { select(t); });
+          t.addEventListener("keydown", function (e) {
+            var k = e.key, n = null;
+            if (k === "ArrowDown" || k === "ArrowRight") n = tabs[(i + 1) % tabs.length];
+            if (k === "ArrowUp" || k === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
+            if (n) { e.preventDefault(); select(n, true); }
+          });
+        });
+
+        // Billing toggle.
+        var bills = document.querySelectorAll("[data-bill]");
+        bills.forEach(function (b) {
+          b.addEventListener("click", function () {
+            var mode = b.getAttribute("data-bill");
+            bills.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+            document.querySelectorAll(".x-price").forEach(function (p) {
+              p.querySelector("span").textContent = p.getAttribute("data-" + mode);
+              var s = p.querySelector("small");
+              s.textContent = s.getAttribute("data-" + mode);
             });
-          })(h, false);
+            document.querySelectorAll(".x-plan__alt").forEach(function (p) { p.textContent = p.getAttribute("data-" + mode); });
+          });
         });
 
-        // Reveal on view.
-        var revealTargets = document.querySelectorAll(".x-scene__in, .x-pricing, #desktop, #contact, .x-reveal");
+        // Reveal on scroll.
+        var ups = document.querySelectorAll(".x-up");
         if ("IntersectionObserver" in window) {
-          var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
-          }, { threshold: 0.15 });
-          revealTargets.forEach(function (el) { io.observe(el); });
+          var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+          }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+          ups.forEach(function (el) { io.observe(el); });
         } else {
-          revealTargets.forEach(function (el) { el.classList.add("is-in"); });
+          ups.forEach(function (el) { el.classList.add("is-in"); });
         }
-        document.querySelector("#scene-1 .x-scene__in").classList.add("is-in");
-
-        // Counters.
-        function runCounter(el) {
-          var end = +el.getAttribute("data-count");
-          if (reduce.matches) { el.textContent = end; return; }
-          var t0 = null;
-          function step(t) {
-            if (!t0) t0 = t;
-            var k = Math.min(1, (t - t0) / 1400);
-            el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
-            if (k < 1) requestAnimationFrame(step);
-          }
-          el.textContent = "0";
-          requestAnimationFrame(step);
-        }
-        if ("IntersectionObserver" in window) {
-          var co = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) { if (e.isIntersecting) { runCounter(e.target); co.unobserve(e.target); } });
-          }, { threshold: 0.6 });
-          document.querySelectorAll("[data-count]").forEach(function (el) { co.observe(el); });
-        }
-
-        // Scroll-driven scenes.
-        var scenes = Array.prototype.slice.call(document.querySelectorAll(".x-scene"));
-        var all = Array.prototype.slice.call(document.querySelectorAll("[data-scene]"));
-        var dots = Array.prototype.slice.call(document.querySelectorAll(".x-dots button"));
-        var ticking = false;
-        function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-        function update() {
-          ticking = false;
-          var vh = window.innerHeight;
-          scenes.forEach(function (s) {
-            var r = s.getBoundingClientRect();
-            var p;
-            if (small.matches || reduce.matches) {
-              p = clamp((vh - r.top) / (vh + r.height));
-              s.style.setProperty("--p", p.toFixed(4));
-              return;
-            }
-            p = clamp(-r.top / Math.max(1, r.height - vh));
-            var first = s.hasAttribute("data-first");
-            var o = 1, sc = 1;
-            if (!first && p < 0.12) { o = p / 0.12; sc = 1.06 - p * 0.5; }
-            if (p > 0.8) { var k = (p - 0.8) / 0.2; o = 1 - k; sc = 1 - k * 0.08; }
-            s.style.setProperty("--p", p.toFixed(4));
-            s.style.setProperty("--o", o.toFixed(3));
-            s.style.setProperty("--s", sc.toFixed(4));
-          });
-          var active = 0;
-          all.forEach(function (s, i) { if (s.getBoundingClientRect().top < vh * 0.5) active = i; });
-          dots.forEach(function (d, i) { d.classList.toggle("is-on", i === active); if (i === active) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current"); });
-        }
-        function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-        window.addEventListener("scroll", onScroll, { passive: true });
-        window.addEventListener("resize", onScroll);
-        update();
-
-        // Dots: smooth scroll to a scene (pinned scenes land a little in, once the words are shown).
-        dots.forEach(function (d) {
-          d.addEventListener("click", function () {
-            var s = document.getElementById(d.getAttribute("data-go"));
-            var y = s.getBoundingClientRect().top + window.scrollY;
-            if (s.classList.contains("x-scene") && !small.matches && !reduce.matches && !s.hasAttribute("data-first")) {
-              y += (s.offsetHeight - window.innerHeight) * 0.2;
-            }
-            window.scrollTo({ top: y, behavior: reduce.matches ? "auto" : "smooth" });
-            dots.forEach(function (o) { o.classList.toggle("is-on", o === d); });
-            var h = s.querySelector("h1, h2");
-            if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
-          });
-        });
-
-        // Hero tilt toward the pointer.
-        var card = document.getElementById("x-hero-card");
-        var hero = document.getElementById("scene-1");
-        var fine = window.matchMedia("(pointer: fine)");
-        var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
-        function tiltLoop() {
-          cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
-          card.style.setProperty("--mx", cx.toFixed(4));
-          card.style.setProperty("--my", cy.toFixed(4));
-          raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.001 ? requestAnimationFrame(tiltLoop) : null;
-        }
-        hero.addEventListener("pointermove", function (e) {
-          if (reduce.matches || !fine.matches) return;
-          tx = (e.clientX / window.innerWidth - 0.5) * 2;
-          ty = (e.clientY / window.innerHeight - 0.5) * 2;
-          if (!raf) raf = requestAnimationFrame(tiltLoop);
-        });
-        hero.addEventListener("pointerleave", function () { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(tiltLoop); });
       })();
     </script>
   </body>
