@@ -12,6 +12,9 @@
       content="Advocate AI is a case diary and AI drafting app for Indian advocates: add cases by CNR and the diary auto-updates from eCourts, draft bail applications, adjournment arzi, legal notice and vakalatnama in Hindi or English with real Indian Kanoon citations, and get reminders before every date. वकीलों के लिए केस डायरी, eCourts CNR ट्रैकिंग और AI ड्राफ्टिंग ऐप।"
     />
     <meta name="theme-color" content="#0B1B3A" />
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Advocate AI" />
     <meta property="og:url" content="https://advocateai.co.in/" />
@@ -110,6 +113,8 @@
       .x-bar__in { display: flex; align-items: center; gap: 20px; height: 72px; }
       .x-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-height: var(--tap); font-family: var(--x-serif); font-weight: 600; font-size: 20px; letter-spacing: -0.015em; color: var(--x-navy); }
       .x-logo svg { width: 26px; height: 26px; color: var(--x-gold); flex: none; }
+      .x-mark { width: 40px; height: 40px; border-radius: 10px; background: #fff; flex: none; object-fit: contain; }
+      .x-foot .x-mark { padding: 2px; }
       .x-nav { display: flex; gap: 26px; margin-left: auto; }
       .x-nav a { text-decoration: none; color: var(--x-muted); font: var(--type-label); transition: color var(--dur-quick) var(--ease-out); }
       .x-nav a:hover { color: var(--x-navy); }
@@ -313,12 +318,7 @@
       <header class="x-bar">
         <div class="x-wrap x-bar__in">
           <a class="x-logo" href="#top" aria-label="Advocate AI, home">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M16 5v22M10.5 27h11M6 9.5h20" />
-              <circle cx="16" cy="5" r="1.4" fill="currentColor" />
-              <path d="M8 9.5l-4 8.5h8zM24 9.5l-4 8.5h8z" />
-              <path d="M4 18a4 2.4 0 0 0 8 0M20 18a4 2.4 0 0 0 8 0" />
-            </svg>
+            <img class="x-mark" src="logo-mark.png" width="40" height="40" alt="" />
             <span>Advocate AI</span>
           </a>
           <nav class="x-nav" aria-label="Main">
@@ -789,12 +789,7 @@
           <div class="x-foot__grid">
             <div class="x-foot__brand">
               <a class="x-logo" href="#top" aria-label="Advocate AI, back to top">
-                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--x-gold-2)">
-                  <path d="M16 5v22M10.5 27h11M6 9.5h20" />
-                  <circle cx="16" cy="5" r="1.4" fill="currentColor" />
-                  <path d="M8 9.5l-4 8.5h8zM24 9.5l-4 8.5h8z" />
-                  <path d="M4 18a4 2.4 0 0 0 8 0M20 18a4 2.4 0 0 0 8 0" />
-                </svg>
+                <img class="x-mark" src="logo-mark.png" width="40" height="40" alt="" />
                 <span>Advocate AI</span>
               </a>
               <p>Case diary, eCourts tracking and AI drafting for Indian advocates.</p>
