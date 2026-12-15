@@ -100,6 +100,7 @@
       /* chips / tags */
       .x-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; padding: 0; list-style: none; }
       .x-chips li { font: var(--type-caption); color: var(--x-muted); border: 1px solid var(--x-line); border-radius: var(--r-pill); padding: 7px 14px; background: #fff; }
+      .x-live { color: #0f5132 !important; background: #d1f0dd !important; }
       .x-soon { display: inline-flex; align-items: center; gap: 6px; font: var(--type-tag); font-weight: var(--weight-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--x-gold-text); background: var(--x-gold-soft); border-radius: var(--r-pill); padding: 5px 11px; }
       .x-beta { display: inline-flex; align-items: center; gap: 9px; font: var(--type-tag); letter-spacing: 0.08em; text-transform: uppercase; color: var(--x-gold-text); background: var(--x-gold-soft); border: 1px solid #efe1c2; border-radius: var(--r-pill); padding: 7px 14px; }
       .x-beta::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--x-gold); }
@@ -547,14 +548,14 @@
         <section class="x-sec" id="soon">
           <div class="x-wrap">
             <div class="x-head x-up">
-              <p class="x-eyebrow">On the roadmap</p>
-              <h2 class="x-h2">Coming soon to the app</h2>
-              <p class="x-hi" lang="hi">जल्द ही ऐप में</p>
+              <p class="x-eyebrow">New in the app</p>
+              <h2 class="x-h2">Now live in the app</h2>
+              <p class="x-hi" lang="hi">अब ऐप में उपलब्ध</p>
             </div>
             <div class="x-cards">
-              <article class="x-card x-up" style="--i: 1"><span class="x-soon">Coming soon</span><h3 class="x-h3">Document review report</h3><p>Upload a document and get a structured review.</p></article>
-              <article class="x-card x-up" style="--i: 2"><span class="x-soon">Coming soon</span><h3 class="x-h3">Ask across all your case files</h3><p>One question, answered from every file you hold.</p></article>
-              <article class="x-card x-up" style="--i: 3"><span class="x-soon">Coming soon</span><h3 class="x-h3">IPC → BNS conversion table</h3><p>Old sections matched to the new code, inside the app.</p></article>
+              <article class="x-card x-up" style="--i: 1"><span class="x-soon x-live">Live in app</span><h3 class="x-h3">Document review report</h3><p>Upload a document and get a structured review.</p></article>
+              <article class="x-card x-up" style="--i: 2"><span class="x-soon x-live">Live in app</span><h3 class="x-h3">Ask across all your case files</h3><p>One question, answered from every file you hold.</p></article>
+              <article class="x-card x-up" style="--i: 3"><span class="x-soon x-live">Live in app</span><h3 class="x-h3">IPC → BNS, CrPC → BNSS, Evidence → BSA</h3><p>Old sections matched to the new codes, from official tables.</p></article>
               <article class="x-card x-up" style="--i: 4"><span class="x-soon">Coming soon</span><h3 class="x-h3">High Court VC links</h3><p>Video-conferencing links a tap away on hearing day.</p></article>
             </div>
           </div>
@@ -599,9 +600,9 @@
               <p class="x-sub">We publish only verified official data, so each tool goes live once its data is checked.</p>
             </div>
             <div class="x-cards">
-              <article class="x-card x-up" style="--i: 1" id="ipc-bns"><span class="x-soon">Coming soon</span><h3 class="x-h3">IPC → BNS conversion table</h3><p class="x-hi" lang="hi">IPC से BNS धारा तालिका</p><p>Find the BNS section for any IPC section.</p></article>
+              <article class="x-card x-up" style="--i: 1" id="ipc-bns"><span class="x-soon x-live">Live in app</span><h3 class="x-h3">IPC → BNS conversion table</h3><p class="x-hi" lang="hi">IPC से BNS धारा तालिका</p><p>Find the BNS section for any IPC section. CrPC → BNSS and Evidence → BSA too, from official tables.</p></article>
               <article class="x-card x-up" style="--i: 2" id="hc-vc"><span class="x-soon">Coming soon</span><h3 class="x-h3">High Court VC links</h3><p class="x-hi" lang="hi">हाई कोर्ट वीडियो कॉन्फ्रेंसिंग लिंक</p><p>Video-conferencing links for High Court benches.</p></article>
-              <article class="x-card x-up" style="--i: 3" id="hc-sites"><span class="x-soon">Coming soon</span><h3 class="x-h3">High Court websites directory</h3><p class="x-hi" lang="hi">सभी हाई कोर्ट वेबसाइट</p><p>Official websites of every High Court in one list.</p></article>
+              <article class="x-card x-up" style="--i: 3" id="hc-sites"><span class="x-soon x-live">Live in app</span><h3 class="x-h3">High Court websites directory</h3><p class="x-hi" lang="hi">सभी हाई कोर्ट वेबसाइट</p><p>Official websites of all High Courts in one list, from eCourts.</p></article>
               <article class="x-card x-up" style="--i: 4" id="formats"><span class="x-soon">Coming soon</span><h3 class="x-h3">Legal format guides</h3><p class="x-hi" lang="hi">हिंदी और अंग्रेज़ी में फ़ॉर्मेट</p><p>In Hindi and English:</p><ul><li>Legal notice</li><li>Rental agreement</li><li>NDA</li><li>Affidavit</li><li>Vakalatnama</li><li>Adjournment application</li></ul></article>
             </div>
           </div>
@@ -622,7 +623,7 @@
               <span class="x-btn x-btn--navy" aria-disabled="true">Search</span>
             </form>
             <div class="x-profiles">
-              <p class="x-sample-row"><span class="x-sample">Sample — directory coming soon</span></p>
+              <p class="x-sample-row"><span class="x-sample">Sample profiles · list yours free in the app</span></p>
               <article class="x-card x-profile x-up" style="--i: 1">
                 <span class="x-avatar" aria-hidden="true">AS</span>
                 <div>
@@ -823,7 +824,7 @@
               <ul>
                 <li><a href="#how">How to track case by CNR</a></li>
                 <li><a href="#formats">Adjournment application format</a></li>
-                <li><a href="#ipc-bns">IPC to BNS guide – coming soon</a></li>
+                <li><a href="#ipc-bns">IPC to BNS table</a></li>
                 <li><a href="#features">Legal research with AI</a></li>
                 <li><a href="#tools">Free legal tools</a></li>
                 <li><a href="#hc-vc">High Court VC links</a></li>
