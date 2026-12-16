@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://advocateai.co.in/sitemap.xml
