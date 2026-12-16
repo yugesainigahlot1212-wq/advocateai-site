@@ -43,7 +43,7 @@
         --x-dev: "Noto Sans Devanagari", var(--sans);
         --x-shadow: 0 1px 2px rgba(11, 27, 58, 0.04), 0 10px 30px rgba(11, 27, 58, 0.06);
         --x-shadow-lg: 0 20px 60px rgba(11, 27, 58, 0.12);
-        --x-max: 1180px;
+        --x-max: min(1440px, 90vw);
       }
       html { scroll-behavior: smooth; scroll-padding-top: 86px; }
       body.x-body { background: var(--x-bg); color: var(--x-ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
@@ -267,6 +267,7 @@
       .x-foot__legal { margin-top: 44px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.12); display: grid; gap: 6px; font-size: 13px; line-height: 1.6; }
       .x-foot__legal a { color: #fff; }
 
+      @media (min-width: 1500px) { html { font-size: 106%; } .x-body .x-h1, .x-body h1 { font-size: clamp(56px, 4.2vw, 84px); } }
       @media (max-width: 1040px) {
         .x-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
         .x-foot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
