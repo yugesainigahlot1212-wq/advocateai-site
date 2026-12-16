@@ -25,6 +25,9 @@
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Sans+Devanagari:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="lang.css" />
+    <script>try{if(localStorage.getItem("aai-lang")==="hi"){document.documentElement.classList.add("lang-hi");document.documentElement.lang="hi"}}catch(e){}</script>
+    <script src="lang.js" defer></script>
     <style>
       :root {
         --x-navy: #0b1b3a;
@@ -340,6 +343,7 @@
             <a class="x-btn x-btn--out" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Login</a>
             <a class="x-btn x-btn--gold" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Start free</a>
           </div>
+          <div class="x-lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">English</button><span class="x-lang__sep" aria-hidden="true"></span><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिंदी</button></div>
           <button class="x-burger" type="button" aria-expanded="false" aria-controls="x-drawer" aria-label="Menu"><span></span></button>
         </div>
         <div class="x-drawer" id="x-drawer">
@@ -362,10 +366,11 @@
           <div class="x-wrap">
             <div class="x-legal__head">
               <p class="x-eyebrow">Legal</p>
-              <h1 class="x-h1">Terms of Use</h1>
+              <h1 class="x-h1"><span class="i-en">Terms of Use</span><span class="i-hi" lang="hi">उपयोग की शर्तें</span></h1>
               <p class="x-legal__date">Last updated: 16 December 2026</p>
             </div>
-            <div class="x-legal__hi" lang="hi">
+            <div class="x-legal__hi i-hi" lang="hi">
+              <p class="x-legal__note">पूरा कानूनी पाठ नीचे अंग्रेज़ी में है; वही मान्य है।</p>
               <h2>संक्षेप में (हिंदी सारांश)</h2>
               <ul>
               <li>Advocate AI केवल भारत में नामांकित अधिवक्ताओं के उपयोग के लिए है।</li>
@@ -453,8 +458,8 @@
                 <img class="x-mark" src="logo-mark.png" width="40" height="40" alt="" />
                 <span>Advocate AI</span>
               </a>
-              <p>Case diary, eCourts tracking and AI drafting for Indian advocates.</p>
-              <p lang="hi" style="font-family: var(--x-dev)">भारतीय वकीलों के लिए स्मार्ट ऐप</p>
+              <p class="i-en">Case diary, eCourts tracking and AI drafting for Indian advocates.</p>
+              <p class="i-hi" lang="hi" style="font-family: var(--x-dev)">भारतीय वकीलों के लिए स्मार्ट ऐप</p>
               <div class="x-play" aria-label="Google Play, coming soon">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19l10-9.5zM15.3 13.2l2.7 2.6-11 6.2zM15.3 10.8 7 2l11 6.2zM19.2 9l2.3 1.3c.8.5.8 1.9 0 2.4L19.2 15l-2.9-3z" /></svg>
                 <span><small>Coming soon</small><b>Google Play</b></span>

@@ -25,6 +25,9 @@
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Sans+Devanagari:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="lang.css" />
+    <script>try{if(localStorage.getItem("aai-lang")==="hi"){document.documentElement.classList.add("lang-hi");document.documentElement.lang="hi"}}catch(e){}</script>
+    <script src="lang.js" defer></script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://advocateai.co.in/"}, {"@type": "ListItem", "position": 2, "name": "Legal formats", "item": "https://advocateai.co.in/legal-formats.html"}, {"@type": "ListItem", "position": 3, "name": "Reply to Legal Notice — Format", "item": "https://advocateai.co.in/reply-to-legal-notice-format.html"}]}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it necessary to reply to a legal notice?", "acceptedAnswer": {"@type": "Answer", "text": "There is generally no legal duty to reply, but an unanswered notice can be used to suggest the claims were not disputed. A short, factual reply protects your client's position."}}, {"@type": "Question", "name": "What is the time limit to reply to a legal notice?", "acceptedAnswer": {"@type": "Answer", "text": "Reply within the period mentioned in the notice where possible. If no period is given, reply within a reasonable time, usually two to four weeks."}}, {"@type": "Question", "name": "Should the reply be sent to the advocate or to the party?", "acceptedAnswer": {"@type": "Answer", "text": "Send it to the advocate who issued the notice. You can also send a copy to the party, so both have it on record."}}, {"@type": "Question", "name": "Can a reply contain a settlement offer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Make it clearly \"without prejudice\" so it cannot be treated as an admission of liability."}}]}</script>
     <style>
@@ -359,7 +362,7 @@
       .t-sec li { margin: 6px 0; }
       .t-warn { margin-top: 28px; max-width: 860px; border-left: 4px solid var(--x-gold); background: var(--x-soft); padding: 14px 18px; border-radius: 0 12px 12px 0; font-size: 15px; line-height: 1.6; color: #22304f; }
       .t-warn p { margin: 0; }
-      .t-warn p + p { margin-top: 6px; font-family: var(--x-dev); }
+      .t-warn p.i-hi { font-family: var(--x-dev); line-height: 1.8; }
       .fmt { margin-top: 18px; border: 1px solid var(--x-line); border-radius: 14px; background: #fff; overflow: hidden; }
       .fmt__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px 10px 18px; background: var(--x-soft); border-bottom: 1px solid var(--x-line); }
       .fmt__bar h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--x-navy); }
@@ -415,6 +418,7 @@
             <a class="x-btn x-btn--out" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Login</a>
             <a class="x-btn x-btn--gold" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Start free</a>
           </div>
+          <div class="x-lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">English</button><span class="x-lang__sep" aria-hidden="true"></span><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिंदी</button></div>
           <button class="x-burger" type="button" aria-expanded="false" aria-controls="x-drawer" aria-label="Menu"><span></span></button>
         </div>
         <div class="x-drawer" id="x-drawer">
@@ -438,18 +442,19 @@
             <div class="t-head">
               <nav class="t-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="legal-formats.html">Legal formats</a> / Reply to Legal Notice — Format</nav>
               <p class="x-eyebrow">Legal format guide</p>
-              <h1 class="x-h1">Reply to Legal Notice — Format</h1>
-              <p class="x-hi" lang="hi">विधिक नोटिस का जवाब — प्रारूप</p>
-              <p class="t-meta">Updated December 2026 · English and Hindi (हिंदी) formats with a copy button</p>
+              <h1 class="x-h1"><span class="i-en">Reply to Legal Notice — Format</span><span class="i-hi" lang="hi">विधिक नोटिस का जवाब — प्रारूप</span></h1>
+              <p class="t-meta">Updated December 2026 · English and Hindi formats with a copy button</p>
             </div>
-            <p class="t-intro">A reply to a legal notice puts your client&#x27;s version on record. It denies wrong claims, corrects facts, and can stop the other side from later saying the allegations went unanswered. A clear, measured reply is often enough to end the matter.</p>
-            <div class="t-box-hi" lang="hi">विधिक नोटिस का जवाब आपके पक्षकार का पक्ष रिकॉर्ड पर लाता है। इसमें गलत दावों का खंडन, तथ्यों का सुधार किया जाता है, ताकि बाद में दूसरा पक्ष यह न कह सके कि आरोपों का उत्तर नहीं दिया गया। स्पष्ट और संयमित जवाब से अक्सर मामला वहीं समाप्त हो जाता है।</div>
-            <section class="t-sec"><h2>When is it used? <span class="x-hi" lang="hi">कब उपयोग होता है?</span></h2><ul><li>Your client has received a legal notice making claims or demands they dispute.</li><li>Facts in the notice are wrong or incomplete and need to be corrected on record.</li><li>Your client wants to propose a settlement while reserving their rights.</li></ul></section>
-            <section class="t-sec"><h2>Key points <span class="x-hi" lang="hi">मुख्य बातें</span></h2><ul><li>Reply within the time given in the notice where possible, or within a reasonable time.</li><li>Answer para-wise: admit what is true, deny what is false, and give your client&#x27;s version.</li><li>Avoid unnecessary admissions; anything in the reply can be produced in court later.</li><li>Keep the tone formal and factual; do not make threats you do not intend to act on.</li><li>Send by Registered Post A.D. or Speed Post to the advocate who sent the notice and, if useful, to the party directly. Keep proof of dispatch.</li></ul></section>
-            <section class="t-sec"><h2>Stamp paper and notary <span class="x-hi" lang="hi">स्टाम्प पेपर एवं नोटरी</span></h2><p>A reply to a legal notice does not need stamp paper or notarisation. It is usually printed on the advocate&#x27;s letterhead.</p></section>
-            <div class="t-warn"><p><strong>Note:</strong> This is a general format for reference. Adapt to your facts and the applicable law and court rules before use.</p><p lang="hi">यह केवल संदर्भ हेतु सामान्य प्रारूप है। उपयोग से पहले इसे अपने तथ्यों, लागू विधि एवं न्यायालय के नियमों के अनुसार बदलें।</p></div>
-            <section class="t-sec" id="english"><h2>Format in English <span class="x-hi" lang="hi">अंग्रेज़ी में प्रारूप</span></h2>
-              <div class="fmt"><div class="fmt__bar"><h3>Reply to legal notice — English</h3><button class="fmt__copy" type="button" data-target="fmt-en" hidden>Copy</button></div><pre id="fmt-en" lang="en">REPLY TO LEGAL NOTICE
+            <p class="t-intro i-en">A reply to a legal notice puts your client&#x27;s version on record. It denies wrong claims, corrects facts, and can stop the other side from later saying the allegations went unanswered. A clear, measured reply is often enough to end the matter.</p>
+            <p class="t-intro i-hi" lang="hi">विधिक नोटिस का जवाब आपके पक्षकार का पक्ष रिकॉर्ड पर लाता है। इसमें गलत दावों का खंडन, तथ्यों का सुधार किया जाता है, ताकि बाद में दूसरा पक्ष यह न कह सके कि आरोपों का उत्तर नहीं दिया गया। स्पष्ट और संयमित जवाब से अक्सर मामला वहीं समाप्त हो जाता है।</p>
+            <section class="t-sec"><h2><span class="i-en">When is it used?</span><span class="i-hi" lang="hi">कब उपयोग होता है?</span></h2><ul><li>Your client has received a legal notice making claims or demands they dispute.</li><li>Facts in the notice are wrong or incomplete and need to be corrected on record.</li><li>Your client wants to propose a settlement while reserving their rights.</li></ul></section>
+            <section class="t-sec"><h2><span class="i-en">Key points</span><span class="i-hi" lang="hi">मुख्य बातें</span></h2><ul><li>Reply within the time given in the notice where possible, or within a reasonable time.</li><li>Answer para-wise: admit what is true, deny what is false, and give your client&#x27;s version.</li><li>Avoid unnecessary admissions; anything in the reply can be produced in court later.</li><li>Keep the tone formal and factual; do not make threats you do not intend to act on.</li><li>Send by Registered Post A.D. or Speed Post to the advocate who sent the notice and, if useful, to the party directly. Keep proof of dispatch.</li></ul></section>
+            <section class="t-sec"><h2><span class="i-en">Stamp paper and notary</span><span class="i-hi" lang="hi">स्टाम्प पेपर एवं नोटरी</span></h2><p>A reply to a legal notice does not need stamp paper or notarisation. It is usually printed on the advocate&#x27;s letterhead.</p></section>
+            <div class="t-warn"><p class="i-en"><strong>Note:</strong> This is a general format for reference. Adapt to your facts and the applicable law and court rules before use.</p><p class="i-hi" lang="hi"><strong>ध्यान दें:</strong> यह केवल संदर्भ हेतु सामान्य प्रारूप है। उपयोग से पहले इसे अपने तथ्यों, लागू विधि एवं न्यायालय के नियमों के अनुसार बदलें।</p></div>
+            <section class="t-sec fmt-tabs" id="format"><h2><span class="i-en">The format</span><span class="i-hi" lang="hi">प्रारूप</span></h2>
+              <div class="fmt-tabs__list" role="tablist" aria-label="Format language"><button type="button" role="tab" id="tab-en" data-tab="en" aria-controls="english" aria-selected="true">English format</button><button type="button" role="tab" id="tab-hi" data-tab="hi" lang="hi" aria-controls="hindi" aria-selected="false" tabindex="-1">हिंदी प्रारूप</button></div>
+              <div class="fmt-tabs__panel" id="english" data-panel="en" role="tabpanel" aria-labelledby="tab-en">
+                <div class="fmt"><div class="fmt__bar"><h3>Reply to legal notice — English</h3><button class="fmt__copy" type="button" data-target="fmt-en" hidden>Copy</button></div><pre id="fmt-en" lang="en">REPLY TO LEGAL NOTICE
 (By Registered Post A.D. / Speed Post / Email)
 
 Ref. No.: [Reference number]
@@ -487,9 +492,9 @@ A copy of this reply has been retained in my office for record.
 [Advocate&#x27;s name]
 Advocate, Enrolment No. [__]
 [Office address, phone, email]</pre></div>
-            </section>
-            <section class="t-sec" id="hindi"><h2>Format in Hindi <span class="x-hi" lang="hi">हिंदी में प्रारूप</span></h2>
-              <div class="fmt"><div class="fmt__bar"><h3 lang="hi">नोटिस का जवाब — हिंदी</h3><button class="fmt__copy" type="button" data-target="fmt-hi" hidden>कॉपी करें</button></div><pre id="fmt-hi" lang="hi">विधिक नोटिस का जवाब
+              </div>
+              <div class="fmt-tabs__panel" id="hindi" data-panel="hi" role="tabpanel" aria-labelledby="tab-hi">
+                <div class="fmt"><div class="fmt__bar"><h3 lang="hi">नोटिस का जवाब — हिंदी</h3><button class="fmt__copy" type="button" data-target="fmt-hi" lang="hi" hidden>कॉपी करें</button></div><pre id="fmt-hi" lang="hi">विधिक नोटिस का जवाब
 (रजिस्टर्ड डाक ए.डी. / स्पीड पोस्ट / ईमेल द्वारा)
 
 संदर्भ सं.: [संदर्भ संख्या]
@@ -527,11 +532,12 @@ Advocate, Enrolment No. [__]
 [अधिवक्ता का नाम]
 अधिवक्ता, नामांकन सं. [__]
 [कार्यालय का पता, फ़ोन, ईमेल]</pre></div>
+              </div>
             </section>
-            <div class="t-warn"><p>This is a general format for reference. Adapt to your facts and the applicable law and court rules before use.</p><p lang="hi">यह केवल संदर्भ हेतु सामान्य प्रारूप है। उपयोग से पहले इसे अपने तथ्यों, लागू विधि एवं न्यायालय के नियमों के अनुसार बदलें।</p></div>
-            <div class="t-cta"><div><h2>Draft this in 30 seconds with AI Draft — Start free</h2><p>Fill in your client&#x27;s facts and get a ready draft in English or Hindi, saved to your case diary.</p><p class="x-hi" lang="hi">AI ड्राफ्ट से 30 सेकंड में ड्राफ्ट बनाएं — मुफ़्त शुरू करें</p></div><a class="x-btn x-btn--gold" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Start free</a></div>
+            <div class="t-warn"><p class="i-en">This is a general format for reference. Adapt to your facts and the applicable law and court rules before use.</p><p class="i-hi" lang="hi">यह केवल संदर्भ हेतु सामान्य प्रारूप है। उपयोग से पहले इसे अपने तथ्यों, लागू विधि एवं न्यायालय के नियमों के अनुसार बदलें।</p></div>
+            <div class="t-cta"><div><h2>Draft this in 30 seconds with AI Draft — Start free</h2><p class="i-en">Fill in your client&#x27;s facts and get a ready draft in English or Hindi, saved to your case diary.</p><p class="x-hi i-hi" lang="hi">AI ड्राफ्ट से 30 सेकंड में ड्राफ्ट बनाएं — मुफ़्त शुरू करें</p></div><a class="x-btn x-btn--gold" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Start free</a></div>
 
-            <section class="t-sec"><h2>Frequently asked questions <span class="x-hi" lang="hi">अक्सर पूछे जाने वाले प्रश्न</span></h2><div class="t-faq"><details><summary>Is it necessary to reply to a legal notice?</summary><p>There is generally no legal duty to reply, but an unanswered notice can be used to suggest the claims were not disputed. A short, factual reply protects your client&#x27;s position.</p></details><details><summary>What is the time limit to reply to a legal notice?</summary><p>Reply within the period mentioned in the notice where possible. If no period is given, reply within a reasonable time, usually two to four weeks.</p></details><details><summary>Should the reply be sent to the advocate or to the party?</summary><p>Send it to the advocate who issued the notice. You can also send a copy to the party, so both have it on record.</p></details><details><summary>Can a reply contain a settlement offer?</summary><p>Yes. Make it clearly &quot;without prejudice&quot; so it cannot be treated as an admission of liability.</p></details></div></section>
+            <section class="t-sec"><h2><span class="i-en">Frequently asked questions</span><span class="i-hi" lang="hi">अक्सर पूछे जाने वाले प्रश्न</span></h2><div class="t-faq"><details><summary>Is it necessary to reply to a legal notice?</summary><p>There is generally no legal duty to reply, but an unanswered notice can be used to suggest the claims were not disputed. A short, factual reply protects your client&#x27;s position.</p></details><details><summary>What is the time limit to reply to a legal notice?</summary><p>Reply within the period mentioned in the notice where possible. If no period is given, reply within a reasonable time, usually two to four weeks.</p></details><details><summary>Should the reply be sent to the advocate or to the party?</summary><p>Send it to the advocate who issued the notice. You can also send a copy to the party, so both have it on record.</p></details><details><summary>Can a reply contain a settlement offer?</summary><p>Yes. Make it clearly &quot;without prejudice&quot; so it cannot be treated as an admission of liability.</p></details></div></section>
 
             <p class="t-related">More formats: <a href="legal-notice-format.html">Legal notice</a> · <a href="rental-agreement-format.html">Rental agreement</a> · <a href="nda-format.html">NDA</a> · <a href="affidavit-format.html">Affidavit</a> · <a href="vakalatnama-format.html">Vakalatnama</a> · <a href="adjournment-application-format.html">Adjournment application</a> · <a href="bail-application-format.html">Bail application</a> · <a href="legal-formats.html">All legal formats</a></p>
           </div>
@@ -546,8 +552,8 @@ Advocate, Enrolment No. [__]
                 <img class="x-mark" src="logo-mark.png" width="40" height="40" alt="" />
                 <span>Advocate AI</span>
               </a>
-              <p>Case diary, eCourts tracking and AI drafting for Indian advocates.</p>
-              <p lang="hi" style="font-family: var(--x-dev)">भारतीय वकीलों के लिए स्मार्ट ऐप</p>
+              <p class="i-en">Case diary, eCourts tracking and AI drafting for Indian advocates.</p>
+              <p class="i-hi" lang="hi" style="font-family: var(--x-dev)">भारतीय वकीलों के लिए स्मार्ट ऐप</p>
               <div class="x-play" aria-label="Google Play, coming soon">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19l10-9.5zM15.3 13.2l2.7 2.6-11 6.2zM15.3 10.8 7 2l11 6.2zM19.2 9l2.3 1.3c.8.5.8 1.9 0 2.4L19.2 15l-2.9-3z" /></svg>
                 <span><small>Coming soon</small><b>Google Play</b></span>

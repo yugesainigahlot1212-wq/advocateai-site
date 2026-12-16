@@ -25,6 +25,9 @@
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Sans+Devanagari:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="lang.css" />
+    <script>try{if(localStorage.getItem("aai-lang")==="hi"){document.documentElement.classList.add("lang-hi");document.documentElement.lang="hi"}}catch(e){}</script>
+    <script src="lang.js" defer></script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://advocateai.co.in/"}, {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "https://advocateai.co.in/index.html#tools"}, {"@type": "ListItem", "position": 3, "name": "CrPC to BNSS Conversion Table", "item": "https://advocateai.co.in/crpc-to-bnss.html"}]}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the BNSS section for CrPC 437 (bail)?", "acceptedAnswer": {"@type": "Answer", "text": "As per the official comparative table, CrPC Section 437 (bail in non-bailable offences) corresponds to Section 480 BNSS, and CrPC Section 439 corresponds to Section 483 BNSS."}}, {"@type": "Question", "name": "When did BNSS replace CrPC?", "acceptedAnswer": {"@type": "Answer", "text": "The Bharatiya Nagarik Suraksha Sanhita, 2023 replaced the Code of Criminal Procedure, 1973 with effect from 1 July 2024. Check the transitional provisions for proceedings pending on that date."}}, {"@type": "Question", "name": "Where does this table come from?", "acceptedAnswer": {"@type": "Answer", "text": "It reproduces the corresponding-section table published by the National Crime Records Bureau (Ministry of Home Affairs) on its Sankalan portal. The source marks it for reference only, so verify with the Gazette text."}}, {"@type": "Question", "name": "What does '(Change)' mean in a row?", "acceptedAnswer": {"@type": "Answer", "text": "The official table marks a BNSS section with '(Change)' where its text differs from the old CrPC provision. Read the new section in full before relying on it."}}]}</script>
     <style>
@@ -359,7 +362,7 @@
       .t-sec li { margin: 6px 0; }
       .t-warn { margin-top: 28px; max-width: 860px; border-left: 4px solid var(--x-gold); background: var(--x-soft); padding: 14px 18px; border-radius: 0 12px 12px 0; font-size: 15px; line-height: 1.6; color: #22304f; }
       .t-warn p { margin: 0; }
-      .t-warn p + p { margin-top: 6px; font-family: var(--x-dev); }
+      .t-warn p.i-hi { font-family: var(--x-dev); line-height: 1.8; }
       .fmt { margin-top: 18px; border: 1px solid var(--x-line); border-radius: 14px; background: #fff; overflow: hidden; }
       .fmt__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px 10px 18px; background: var(--x-soft); border-bottom: 1px solid var(--x-line); }
       .fmt__bar h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--x-navy); }
@@ -415,6 +418,7 @@
             <a class="x-btn x-btn--out" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Login</a>
             <a class="x-btn x-btn--gold" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Start free</a>
           </div>
+          <div class="x-lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">English</button><span class="x-lang__sep" aria-hidden="true"></span><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिंदी</button></div>
           <button class="x-burger" type="button" aria-expanded="false" aria-controls="x-drawer" aria-label="Menu"><span></span></button>
         </div>
         <div class="x-drawer" id="x-drawer">
@@ -438,12 +442,11 @@
             <div class="t-head">
               <nav class="t-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="index.html#tools">Free tools</a> / CrPC to BNSS Conversion Table</nav>
               <p class="x-eyebrow">Free legal tool</p>
-              <h1 class="x-h1">CrPC to BNSS Conversion Table</h1>
-              <p class="x-hi" lang="hi">CrPC से BNSS धारा तालिका</p>
+              <h1 class="x-h1"><span class="i-en">CrPC to BNSS Conversion Table</span><span class="i-hi" lang="hi">CrPC से BNSS धारा तालिका</span></h1>
               <p class="t-meta">Updated December 2026 · 598 sections · Source: NCRB Sankalan comparative tables (<a href="https://www.ncrb.mha.gov.in/uploads/SankalanPortal/SectionTableBNSS.html" target="_blank" rel="noopener">official table</a>); verify with the official Gazette.</p>
             </div>
-            <p class="t-intro">Find the corresponding Bharatiya Nagarik Suraksha Sanhita, 2023 (BNSS) section for any Code of Criminal Procedure, 1973 (CrPC) section. Search by section number (for example 437 or 154) or by words (for example bail). The table shows the official comparative table exactly as published.</p>
-            <div class="t-box-hi" lang="hi">दंड प्रक्रिया संहिता, 1973 (CrPC) की किसी भी धारा के लिए भारतीय नागरिक सुरक्षा संहिता, 2023 (BNSS) की संबंधित धारा खोजें। धारा संख्या (जैसे 437 या 154) या शब्द (जैसे bail) से खोजें। तालिका आधिकारिक तुलनात्मक तालिका के अनुसार ही दी गई है।</div>
+            <p class="t-intro i-en">Find the corresponding Bharatiya Nagarik Suraksha Sanhita, 2023 (BNSS) section for any Code of Criminal Procedure, 1973 (CrPC) section. Search by section number (for example 437 or 154) or by words (for example bail). The table shows the official comparative table exactly as published.</p>
+            <p class="t-intro i-hi" lang="hi">दंड प्रक्रिया संहिता, 1973 (CrPC) की किसी भी धारा के लिए भारतीय नागरिक सुरक्षा संहिता, 2023 (BNSS) की संबंधित धारा खोजें। धारा संख्या (जैसे 437 या 154) या शब्द (जैसे bail) से खोजें। तालिका आधिकारिक तुलनात्मक तालिका के अनुसार ही दी गई है।</p>
             <div class="t-tools" id="t-tools" hidden>
               <label class="t-search"><span class="x-sr" style="position:absolute;left:-9999px">Search sections</span><input id="t-q" type="search" placeholder="Search CrPC or BNSS section, e.g. 437, 154, bail" autocomplete="off" /></label>
               <span class="t-count" id="t-count" aria-live="polite"></span>
@@ -1094,9 +1097,9 @@
               <p class="t-empty" id="t-empty" hidden>No matching section. Try a different number or word.</p>
             </div>
             <p class="t-note">Rows are reproduced as published by the National Crime Records Bureau, Ministry of Home Affairs (Sankalan: New Criminal Laws, Corresponding Section Table), fetched 2026-12-15. The source marks itself "For reference only". Always verify with the Gazette text of the Bharatiya Nagarik Suraksha Sanhita, 2023 before relying on a mapping.</p>
-            <div class="t-cta"><div><h2>Get this inside your case diary — Start free</h2><p>Look up new sections while you work on a case, along with eCourts tracking, hearing reminders and AI drafting.</p><p class="x-hi" lang="hi">केस डायरी के साथ नई धाराएं ऐप में देखें — मुफ़्त शुरू करें</p></div><a class="x-btn x-btn--gold" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Start free</a></div>
+            <div class="t-cta"><div><h2>Get this inside your case diary — Start free</h2><p class="i-en">Look up new sections while you work on a case, along with eCourts tracking, hearing reminders and AI drafting.</p><p class="x-hi i-hi" lang="hi">केस डायरी के साथ नई धाराएं ऐप में देखें — मुफ़्त शुरू करें</p></div><a class="x-btn x-btn--gold" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Start free</a></div>
 
-            <section class="t-sec"><h2>Frequently asked questions <span class="x-hi" lang="hi">अक्सर पूछे जाने वाले प्रश्न</span></h2><div class="t-faq"><details><summary>What is the BNSS section for CrPC 437 (bail)?</summary><p>As per the official comparative table, CrPC Section 437 (bail in non-bailable offences) corresponds to Section 480 BNSS, and CrPC Section 439 corresponds to Section 483 BNSS.</p></details><details><summary>When did BNSS replace CrPC?</summary><p>The Bharatiya Nagarik Suraksha Sanhita, 2023 replaced the Code of Criminal Procedure, 1973 with effect from 1 July 2024. Check the transitional provisions for proceedings pending on that date.</p></details><details><summary>Where does this table come from?</summary><p>It reproduces the corresponding-section table published by the National Crime Records Bureau (Ministry of Home Affairs) on its Sankalan portal. The source marks it for reference only, so verify with the Gazette text.</p></details><details><summary>What does &#x27;(Change)&#x27; mean in a row?</summary><p>The official table marks a BNSS section with &#x27;(Change)&#x27; where its text differs from the old CrPC provision. Read the new section in full before relying on it.</p></details></div></section>
+            <section class="t-sec"><h2><span class="i-en">Frequently asked questions</span><span class="i-hi" lang="hi">अक्सर पूछे जाने वाले प्रश्न</span></h2><div class="t-faq"><details><summary>What is the BNSS section for CrPC 437 (bail)?</summary><p>As per the official comparative table, CrPC Section 437 (bail in non-bailable offences) corresponds to Section 480 BNSS, and CrPC Section 439 corresponds to Section 483 BNSS.</p></details><details><summary>When did BNSS replace CrPC?</summary><p>The Bharatiya Nagarik Suraksha Sanhita, 2023 replaced the Code of Criminal Procedure, 1973 with effect from 1 July 2024. Check the transitional provisions for proceedings pending on that date.</p></details><details><summary>Where does this table come from?</summary><p>It reproduces the corresponding-section table published by the National Crime Records Bureau (Ministry of Home Affairs) on its Sankalan portal. The source marks it for reference only, so verify with the Gazette text.</p></details><details><summary>What does &#x27;(Change)&#x27; mean in a row?</summary><p>The official table marks a BNSS section with &#x27;(Change)&#x27; where its text differs from the old CrPC provision. Read the new section in full before relying on it.</p></details></div></section>
 
             <p class="t-related">More free tools: <a href="ipc-to-bns.html">IPC to BNS</a> · <a href="evidence-act-to-bsa.html">Evidence Act to BSA</a> · <a href="high-court-websites.html">High Court websites</a> · <a href="legal-formats.html">Legal formats</a></p>
 
@@ -1112,8 +1115,8 @@
                 <img class="x-mark" src="logo-mark.png" width="40" height="40" alt="" />
                 <span>Advocate AI</span>
               </a>
-              <p>Case diary, eCourts tracking and AI drafting for Indian advocates.</p>
-              <p lang="hi" style="font-family: var(--x-dev)">भारतीय वकीलों के लिए स्मार्ट ऐप</p>
+              <p class="i-en">Case diary, eCourts tracking and AI drafting for Indian advocates.</p>
+              <p class="i-hi" lang="hi" style="font-family: var(--x-dev)">भारतीय वकीलों के लिए स्मार्ट ऐप</p>
               <div class="x-play" aria-label="Google Play, coming soon">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19l10-9.5zM15.3 13.2l2.7 2.6-11 6.2zM15.3 10.8 7 2l11 6.2zM19.2 9l2.3 1.3c.8.5.8 1.9 0 2.4L19.2 15l-2.9-3z" /></svg>
                 <span><small>Coming soon</small><b>Google Play</b></span>

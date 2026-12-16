@@ -25,6 +25,9 @@
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Sans+Devanagari:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="lang.css" />
+    <script>try{if(localStorage.getItem("aai-lang")==="hi"){document.documentElement.classList.add("lang-hi");document.documentElement.lang="hi"}}catch(e){}</script>
+    <script src="lang.js" defer></script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://advocateai.co.in/"}, {"@type": "ListItem", "position": 2, "name": "Legal formats", "item": "https://advocateai.co.in/legal-formats.html"}, {"@type": "ListItem", "position": 3, "name": "Regular Bail Application Format (BNSS)", "item": "https://advocateai.co.in/bail-application-format.html"}]}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which section of BNSS deals with regular bail?", "acceptedAnswer": {"@type": "Answer", "text": "Section 480 BNSS deals with bail in non-bailable offences by a Magistrate's court (earlier Section 437 CrPC). Section 483 BNSS gives special bail powers to the Court of Session and the High Court (earlier Section 439 CrPC). For bailable offences, Section 478 BNSS applies."}}, {"@type": "Question", "name": "What is the difference between regular bail and anticipatory bail?", "acceptedAnswer": {"@type": "Answer", "text": "Regular bail is sought after arrest, for release from custody. Anticipatory bail is sought before arrest by a person who fears arrest, under Section 482 BNSS (earlier Section 438 CrPC)."}}, {"@type": "Question", "name": "Must earlier bail applications be disclosed?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Courts expect the applicant to state whether any earlier bail application was filed and what happened to it. Hiding this can lead to rejection."}}, {"@type": "Question", "name": "What documents are attached to a bail application?", "acceptedAnswer": {"@type": "Answer", "text": "Usually a copy of the FIR, details of arrest or custody, any earlier bail order, and an affidavit if the court's rules require one."}}]}</script>
     <style>
@@ -359,7 +362,7 @@
       .t-sec li { margin: 6px 0; }
       .t-warn { margin-top: 28px; max-width: 860px; border-left: 4px solid var(--x-gold); background: var(--x-soft); padding: 14px 18px; border-radius: 0 12px 12px 0; font-size: 15px; line-height: 1.6; color: #22304f; }
       .t-warn p { margin: 0; }
-      .t-warn p + p { margin-top: 6px; font-family: var(--x-dev); }
+      .t-warn p.i-hi { font-family: var(--x-dev); line-height: 1.8; }
       .fmt { margin-top: 18px; border: 1px solid var(--x-line); border-radius: 14px; background: #fff; overflow: hidden; }
       .fmt__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px 10px 18px; background: var(--x-soft); border-bottom: 1px solid var(--x-line); }
       .fmt__bar h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--x-navy); }
@@ -415,6 +418,7 @@
             <a class="x-btn x-btn--out" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Login</a>
             <a class="x-btn x-btn--gold" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Start free</a>
           </div>
+          <div class="x-lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">English</button><span class="x-lang__sep" aria-hidden="true"></span><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिंदी</button></div>
           <button class="x-burger" type="button" aria-expanded="false" aria-controls="x-drawer" aria-label="Menu"><span></span></button>
         </div>
         <div class="x-drawer" id="x-drawer">
@@ -438,18 +442,19 @@
             <div class="t-head">
               <nav class="t-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="legal-formats.html">Legal formats</a> / Regular Bail Application Format (BNSS)</nav>
               <p class="x-eyebrow">Legal format guide</p>
-              <h1 class="x-h1">Regular Bail Application Format (BNSS)</h1>
-              <p class="x-hi" lang="hi">नियमित जमानत प्रार्थना पत्र का प्रारूप (BNSS)</p>
-              <p class="t-meta">Updated December 2026 · English and Hindi (हिंदी) formats with a copy button</p>
+              <h1 class="x-h1"><span class="i-en">Regular Bail Application Format (BNSS)</span><span class="i-hi" lang="hi">नियमित जमानत प्रार्थना पत्र का प्रारूप (BNSS)</span></h1>
+              <p class="t-meta">Updated December 2026 · English and Hindi formats with a copy button</p>
             </div>
-            <p class="t-intro">A regular bail application asks the court to release an accused person who is in custody, on conditions, until the case is decided. Under the Bharatiya Nagarik Suraksha Sanhita, 2023 (BNSS), Section 480 deals with bail by a Magistrate&#x27;s court in non-bailable offences (earlier Section 437 CrPC), and Section 483 gives special powers to the Court of Session and the High Court (earlier Section 439 CrPC). The format below is a draft for a regular bail application.</p>
-            <div class="t-box-hi" lang="hi">नियमित जमानत प्रार्थना पत्र द्वारा अभिरक्षा में बंद अभियुक्त को मामले के निर्णय तक शर्तों पर रिहा करने की प्रार्थना की जाती है। भारतीय नागरिक सुरक्षा संहिता, 2023 (BNSS) की धारा 480 अजमानतीय अपराधों में मजिस्ट्रेट न्यायालय द्वारा जमानत (पूर्व में CrPC धारा 437) तथा धारा 483 सत्र न्यायालय एवं उच्च न्यायालय की विशेष शक्तियों (पूर्व में CrPC धारा 439) से संबंधित है। नीचे नियमित जमानत प्रार्थना पत्र का ड्राफ्ट प्रारूप दिया गया है।</div>
-            <section class="t-sec"><h2>When is it used? <span class="x-hi" lang="hi">कब उपयोग होता है?</span></h2><ul><li>The accused has been arrested and is in police or judicial custody in a non-bailable offence.</li><li>Before the Magistrate&#x27;s court under Section 480 BNSS, or before the Court of Session or High Court under Section 483 BNSS (for example, after bail is refused by the Magistrate or where the offence is triable by the Court of Session).</li><li>In bailable offences, bail is a matter of right under Section 478 BNSS. Anticipatory bail, before arrest, is a separate application under Section 482 BNSS.</li></ul></section>
-            <section class="t-sec"><h2>Key points <span class="x-hi" lang="hi">मुख्य बातें</span></h2><ul><li>Give the FIR number, police station, date of arrest and the sections applied (under BNS or other Acts) exactly as in the record.</li><li>State the grounds briefly and truthfully: role alleged, period in custody, stage of investigation or whether the charge-sheet is filed, criminal antecedents (or their absence), and roots in the community.</li><li>Disclose whether any earlier bail application was filed and its result; courts expect this disclosure.</li><li>Offer to furnish sureties and to abide by any conditions the court imposes.</li><li>Attach the FIR copy, arrest memo or custody details, and the earlier bail order if any. Follow your court&#x27;s rules on affidavits and the number of copies.</li></ul></section>
-            <section class="t-sec"><h2>Stamp paper and notary <span class="x-hi" lang="hi">स्टाम्प पेपर एवं नोटरी</span></h2><p>No stamp paper is needed. Local rules may require a court-fee stamp on the application and an affidavit in support; follow the practice of the court where you file.</p></section>
-            <div class="t-warn"><p><strong>Note:</strong> This is a general format for reference. Adapt to your facts and the applicable law and court rules before use.</p><p lang="hi">यह केवल संदर्भ हेतु सामान्य प्रारूप है। उपयोग से पहले इसे अपने तथ्यों, लागू विधि एवं न्यायालय के नियमों के अनुसार बदलें।</p></div>
-            <section class="t-sec" id="english"><h2>Format in English <span class="x-hi" lang="hi">अंग्रेज़ी में प्रारूप</span></h2>
-              <div class="fmt"><div class="fmt__bar"><h3>Bail application — English</h3><button class="fmt__copy" type="button" data-target="fmt-en" hidden>Copy</button></div><pre id="fmt-en" lang="en">IN THE COURT OF [Judicial Magistrate First Class / Chief Judicial Magistrate / Sessions Judge], [PLACE]
+            <p class="t-intro i-en">A regular bail application asks the court to release an accused person who is in custody, on conditions, until the case is decided. Under the Bharatiya Nagarik Suraksha Sanhita, 2023 (BNSS), Section 480 deals with bail by a Magistrate&#x27;s court in non-bailable offences (earlier Section 437 CrPC), and Section 483 gives special powers to the Court of Session and the High Court (earlier Section 439 CrPC). The format below is a draft for a regular bail application.</p>
+            <p class="t-intro i-hi" lang="hi">नियमित जमानत प्रार्थना पत्र द्वारा अभिरक्षा में बंद अभियुक्त को मामले के निर्णय तक शर्तों पर रिहा करने की प्रार्थना की जाती है। भारतीय नागरिक सुरक्षा संहिता, 2023 (BNSS) की धारा 480 अजमानतीय अपराधों में मजिस्ट्रेट न्यायालय द्वारा जमानत (पूर्व में CrPC धारा 437) तथा धारा 483 सत्र न्यायालय एवं उच्च न्यायालय की विशेष शक्तियों (पूर्व में CrPC धारा 439) से संबंधित है। नीचे नियमित जमानत प्रार्थना पत्र का ड्राफ्ट प्रारूप दिया गया है।</p>
+            <section class="t-sec"><h2><span class="i-en">When is it used?</span><span class="i-hi" lang="hi">कब उपयोग होता है?</span></h2><ul><li>The accused has been arrested and is in police or judicial custody in a non-bailable offence.</li><li>Before the Magistrate&#x27;s court under Section 480 BNSS, or before the Court of Session or High Court under Section 483 BNSS (for example, after bail is refused by the Magistrate or where the offence is triable by the Court of Session).</li><li>In bailable offences, bail is a matter of right under Section 478 BNSS. Anticipatory bail, before arrest, is a separate application under Section 482 BNSS.</li></ul></section>
+            <section class="t-sec"><h2><span class="i-en">Key points</span><span class="i-hi" lang="hi">मुख्य बातें</span></h2><ul><li>Give the FIR number, police station, date of arrest and the sections applied (under BNS or other Acts) exactly as in the record.</li><li>State the grounds briefly and truthfully: role alleged, period in custody, stage of investigation or whether the charge-sheet is filed, criminal antecedents (or their absence), and roots in the community.</li><li>Disclose whether any earlier bail application was filed and its result; courts expect this disclosure.</li><li>Offer to furnish sureties and to abide by any conditions the court imposes.</li><li>Attach the FIR copy, arrest memo or custody details, and the earlier bail order if any. Follow your court&#x27;s rules on affidavits and the number of copies.</li></ul></section>
+            <section class="t-sec"><h2><span class="i-en">Stamp paper and notary</span><span class="i-hi" lang="hi">स्टाम्प पेपर एवं नोटरी</span></h2><p>No stamp paper is needed. Local rules may require a court-fee stamp on the application and an affidavit in support; follow the practice of the court where you file.</p></section>
+            <div class="t-warn"><p class="i-en"><strong>Note:</strong> This is a general format for reference. Adapt to your facts and the applicable law and court rules before use.</p><p class="i-hi" lang="hi"><strong>ध्यान दें:</strong> यह केवल संदर्भ हेतु सामान्य प्रारूप है। उपयोग से पहले इसे अपने तथ्यों, लागू विधि एवं न्यायालय के नियमों के अनुसार बदलें।</p></div>
+            <section class="t-sec fmt-tabs" id="format"><h2><span class="i-en">The format</span><span class="i-hi" lang="hi">प्रारूप</span></h2>
+              <div class="fmt-tabs__list" role="tablist" aria-label="Format language"><button type="button" role="tab" id="tab-en" data-tab="en" aria-controls="english" aria-selected="true">English format</button><button type="button" role="tab" id="tab-hi" data-tab="hi" lang="hi" aria-controls="hindi" aria-selected="false" tabindex="-1">हिंदी प्रारूप</button></div>
+              <div class="fmt-tabs__panel" id="english" data-panel="en" role="tabpanel" aria-labelledby="tab-en">
+                <div class="fmt"><div class="fmt__bar"><h3>Bail application — English</h3><button class="fmt__copy" type="button" data-target="fmt-en" hidden>Copy</button></div><pre id="fmt-en" lang="en">IN THE COURT OF [Judicial Magistrate First Class / Chief Judicial Magistrate / Sessions Judge], [PLACE]
 
 Bail Application No. [__] of [year]
 
@@ -501,9 +506,9 @@ Through Counsel
 [Name of Advocate]
 Advocate, Enrolment No. [__]
 [Address, phone]</pre></div>
-            </section>
-            <section class="t-sec" id="hindi"><h2>Format in Hindi <span class="x-hi" lang="hi">हिंदी में प्रारूप</span></h2>
-              <div class="fmt"><div class="fmt__bar"><h3 lang="hi">जमानत प्रार्थना पत्र — हिंदी</h3><button class="fmt__copy" type="button" data-target="fmt-hi" hidden>कॉपी करें</button></div><pre id="fmt-hi" lang="hi">न्यायालय [न्यायिक मजिस्ट्रेट प्रथम श्रेणी / मुख्य न्यायिक मजिस्ट्रेट / सत्र न्यायाधीश], [स्थान]
+              </div>
+              <div class="fmt-tabs__panel" id="hindi" data-panel="hi" role="tabpanel" aria-labelledby="tab-hi">
+                <div class="fmt"><div class="fmt__bar"><h3 lang="hi">जमानत प्रार्थना पत्र — हिंदी</h3><button class="fmt__copy" type="button" data-target="fmt-hi" lang="hi" hidden>कॉपी करें</button></div><pre id="fmt-hi" lang="hi">न्यायालय [न्यायिक मजिस्ट्रेट प्रथम श्रेणी / मुख्य न्यायिक मजिस्ट्रेट / सत्र न्यायाधीश], [स्थान]
 
 जमानत प्रार्थना पत्र सं. [__] वर्ष [वर्ष]
 
@@ -557,11 +562,12 @@ Advocate, Enrolment No. [__]
 [अधिवक्ता का नाम]
 अधिवक्ता, नामांकन सं. [__]
 [पता, फ़ोन]</pre></div>
+              </div>
             </section>
-            <div class="t-warn"><p>This is a general format for reference. Adapt to your facts and the applicable law and court rules before use.</p><p lang="hi">यह केवल संदर्भ हेतु सामान्य प्रारूप है। उपयोग से पहले इसे अपने तथ्यों, लागू विधि एवं न्यायालय के नियमों के अनुसार बदलें।</p></div>
-            <div class="t-cta"><div><h2>Draft this in 30 seconds with AI Draft — Start free</h2><p>Fill in your client&#x27;s facts and get a ready draft in English or Hindi, saved to your case diary.</p><p class="x-hi" lang="hi">AI ड्राफ्ट से 30 सेकंड में ड्राफ्ट बनाएं — मुफ़्त शुरू करें</p></div><a class="x-btn x-btn--gold" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Start free</a></div>
+            <div class="t-warn"><p class="i-en">This is a general format for reference. Adapt to your facts and the applicable law and court rules before use.</p><p class="i-hi" lang="hi">यह केवल संदर्भ हेतु सामान्य प्रारूप है। उपयोग से पहले इसे अपने तथ्यों, लागू विधि एवं न्यायालय के नियमों के अनुसार बदलें।</p></div>
+            <div class="t-cta"><div><h2>Draft this in 30 seconds with AI Draft — Start free</h2><p class="i-en">Fill in your client&#x27;s facts and get a ready draft in English or Hindi, saved to your case diary.</p><p class="x-hi i-hi" lang="hi">AI ड्राफ्ट से 30 सेकंड में ड्राफ्ट बनाएं — मुफ़्त शुरू करें</p></div><a class="x-btn x-btn--gold" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Start free</a></div>
 
-            <section class="t-sec"><h2>Frequently asked questions <span class="x-hi" lang="hi">अक्सर पूछे जाने वाले प्रश्न</span></h2><div class="t-faq"><details><summary>Which section of BNSS deals with regular bail?</summary><p>Section 480 BNSS deals with bail in non-bailable offences by a Magistrate&#x27;s court (earlier Section 437 CrPC). Section 483 BNSS gives special bail powers to the Court of Session and the High Court (earlier Section 439 CrPC). For bailable offences, Section 478 BNSS applies.</p></details><details><summary>What is the difference between regular bail and anticipatory bail?</summary><p>Regular bail is sought after arrest, for release from custody. Anticipatory bail is sought before arrest by a person who fears arrest, under Section 482 BNSS (earlier Section 438 CrPC).</p></details><details><summary>Must earlier bail applications be disclosed?</summary><p>Yes. Courts expect the applicant to state whether any earlier bail application was filed and what happened to it. Hiding this can lead to rejection.</p></details><details><summary>What documents are attached to a bail application?</summary><p>Usually a copy of the FIR, details of arrest or custody, any earlier bail order, and an affidavit if the court&#x27;s rules require one.</p></details></div></section>
+            <section class="t-sec"><h2><span class="i-en">Frequently asked questions</span><span class="i-hi" lang="hi">अक्सर पूछे जाने वाले प्रश्न</span></h2><div class="t-faq"><details><summary>Which section of BNSS deals with regular bail?</summary><p>Section 480 BNSS deals with bail in non-bailable offences by a Magistrate&#x27;s court (earlier Section 437 CrPC). Section 483 BNSS gives special bail powers to the Court of Session and the High Court (earlier Section 439 CrPC). For bailable offences, Section 478 BNSS applies.</p></details><details><summary>What is the difference between regular bail and anticipatory bail?</summary><p>Regular bail is sought after arrest, for release from custody. Anticipatory bail is sought before arrest by a person who fears arrest, under Section 482 BNSS (earlier Section 438 CrPC).</p></details><details><summary>Must earlier bail applications be disclosed?</summary><p>Yes. Courts expect the applicant to state whether any earlier bail application was filed and what happened to it. Hiding this can lead to rejection.</p></details><details><summary>What documents are attached to a bail application?</summary><p>Usually a copy of the FIR, details of arrest or custody, any earlier bail order, and an affidavit if the court&#x27;s rules require one.</p></details></div></section>
 
             <p class="t-related">More formats: <a href="legal-notice-format.html">Legal notice</a> · <a href="reply-to-legal-notice-format.html">Reply to legal notice</a> · <a href="rental-agreement-format.html">Rental agreement</a> · <a href="nda-format.html">NDA</a> · <a href="affidavit-format.html">Affidavit</a> · <a href="vakalatnama-format.html">Vakalatnama</a> · <a href="adjournment-application-format.html">Adjournment application</a> · <a href="legal-formats.html">All legal formats</a></p>
           </div>
@@ -576,8 +582,8 @@ Advocate, Enrolment No. [__]
                 <img class="x-mark" src="logo-mark.png" width="40" height="40" alt="" />
                 <span>Advocate AI</span>
               </a>
-              <p>Case diary, eCourts tracking and AI drafting for Indian advocates.</p>
-              <p lang="hi" style="font-family: var(--x-dev)">भारतीय वकीलों के लिए स्मार्ट ऐप</p>
+              <p class="i-en">Case diary, eCourts tracking and AI drafting for Indian advocates.</p>
+              <p class="i-hi" lang="hi" style="font-family: var(--x-dev)">भारतीय वकीलों के लिए स्मार्ट ऐप</p>
               <div class="x-play" aria-label="Google Play, coming soon">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19l10-9.5zM15.3 13.2l2.7 2.6-11 6.2zM15.3 10.8 7 2l11 6.2zM19.2 9l2.3 1.3c.8.5.8 1.9 0 2.4L19.2 15l-2.9-3z" /></svg>
                 <span><small>Coming soon</small><b>Google Play</b></span>

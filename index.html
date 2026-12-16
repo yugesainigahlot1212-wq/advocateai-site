@@ -39,6 +39,9 @@
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Sans+Devanagari:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="lang.css" />
+    <script>try{if(localStorage.getItem("aai-lang")==="hi"){document.documentElement.classList.add("lang-hi");document.documentElement.lang="hi"}}catch(e){}</script>
+    <script src="lang.js" defer></script>
     <style>
       :root {
         --x-navy: #0b1b3a;
@@ -337,6 +340,7 @@
             <a class="x-btn x-btn--out" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Login</a>
             <a class="x-btn x-btn--gold" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Start free</a>
           </div>
+          <div class="x-lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">English</button><span class="x-lang__sep" aria-hidden="true"></span><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिंदी</button></div>
           <button class="x-burger" type="button" aria-expanded="false" aria-controls="x-drawer" aria-label="Menu"><span></span></button>
         </div>
         <div class="x-drawer" id="x-drawer">
@@ -359,9 +363,9 @@
           <div class="x-wrap x-hero__grid">
             <div class="x-up is-in">
               <p class="x-beta">Beta · Made for Indian advocates</p>
-              <h1 class="x-h1" style="margin-top: 20px">Your entire legal practice, one smart app</h1>
-              <p class="x-hi" lang="hi">आपकी पूरी वकालत, एक स्मार्ट ऐप में</p>
-              <p class="x-sub">A case diary that auto-updates from eCourts, AI drafting with real citations, and reminders before every date — in Hindi or English.</p>
+              <h1 class="x-h1" style="margin-top: 20px"><span class="i-en">Your entire legal practice, one smart app</span><span class="i-hi" lang="hi">आपकी पूरी वकालत, एक स्मार्ट ऐप में</span></h1>
+              <p class="x-sub i-en">A case diary that auto-updates from eCourts, AI drafting with real citations, and reminders before every date — in Hindi or English.</p>
+              <p class="x-sub i-hi" lang="hi">eCourts से अपने आप अपडेट होने वाली केस डायरी, असली सिटेशन के साथ AI ड्राफ्टिंग, और हर तारीख से पहले रिमाइंडर — हिंदी या अंग्रेज़ी में।</p>
               <div class="x-actions">
                 <a class="x-btn x-btn--gold" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Start free</a>
                 <a class="x-btn x-btn--out" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Login</a>
@@ -409,30 +413,29 @@
           <div class="x-wrap">
             <div class="x-head x-up">
               <p class="x-eyebrow">Features</p>
-              <h2 class="x-h2">Everything your chamber runs on, in one place</h2>
-              <p class="x-hi" lang="hi">चैंबर का हर काम, एक ही जगह</p>
+              <h2 class="x-h2"><span class="i-en">Everything your chamber runs on, in one place</span><span class="i-hi" lang="hi">चैंबर का हर काम, एक ही जगह</span></h2>
             </div>
             <div class="x-tabs">
               <div class="x-tablist x-up" role="tablist" aria-label="Features" aria-orientation="vertical">
                 <button class="x-tab" role="tab" id="t-diary" aria-controls="p-diary" aria-selected="true">
                   <strong>Case Diary + eCourts</strong>
-                  <span class="x-hi" lang="hi">CNR डालो, डायरी अपने आप भरेगी</span>
+                  <span class="x-hi i-hi" lang="hi">CNR डालो, डायरी अपने आप भरेगी</span>
                 </button>
                 <button class="x-tab" role="tab" id="t-draft" aria-controls="p-draft" aria-selected="false" tabindex="-1">
                   <strong>AI Draft</strong>
-                  <span class="x-hi" lang="hi">हिंदी या अंग्रेज़ी में ड्राफ्ट</span>
+                  <span class="x-hi i-hi" lang="hi">हिंदी या अंग्रेज़ी में ड्राफ्ट</span>
                 </button>
                 <button class="x-tab" role="tab" id="t-research" aria-controls="p-research" aria-selected="false" tabindex="-1">
                   <strong>AI Legal Research</strong>
-                  <span class="x-hi" lang="hi">सवाल पूछें, नज़ीर के साथ जवाब</span>
+                  <span class="x-hi i-hi" lang="hi">सवाल पूछें, नज़ीर के साथ जवाब</span>
                 </button>
                 <button class="x-tab" role="tab" id="t-voice" aria-controls="p-voice" aria-selected="false" tabindex="-1">
                   <strong>Voice &amp; Scan</strong>
-                  <span class="x-hi" lang="hi">हिंदी में बोलें, कागज़ स्कैन करें</span>
+                  <span class="x-hi i-hi" lang="hi">हिंदी में बोलें, कागज़ स्कैन करें</span>
                 </button>
                 <button class="x-tab" role="tab" id="t-tools" aria-controls="p-tools" aria-selected="false" tabindex="-1">
                   <strong>Practice tools</strong>
-                  <span class="x-hi" lang="hi">फ़ीस, बाकी और काम का पूरा हिसाब</span>
+                  <span class="x-hi i-hi" lang="hi">फ़ीस, बाकी और काम का पूरा हिसाब</span>
                 </button>
               </div>
 
@@ -469,11 +472,11 @@
                     <div class="x-mock__bar"><b>AI Draft · Bail application</b><span class="x-sample">Sample preview</span></div>
                     <div class="x-mock__body">
                       <div class="x-mini">
-                        <p class="x-field">Language: Hindi</p>
+                        <p class="x-field"><span class="i-en">Language: English</span><span class="i-hi">Language: Hindi</span></p>
                         <p class="x-field">Court: Sessions, Ajmer</p>
                       </div>
                       <div class="x-doc">
-                        <p style="margin: 0; font-family: var(--x-dev); font-size: 14px" lang="hi">न्यायालय श्रीमान सत्र न्यायाधीश, अजमेर</p>
+                        <p class="i-en" style="margin: 0; font-family: var(--x-serif); font-size: 14px">In the Court of the Sessions Judge, Ajmer</p><p class="i-hi" style="margin: 0; font-family: var(--x-dev); font-size: 14px" lang="hi">न्यायालय श्रीमान सत्र न्यायाधीश, अजमेर</p>
                         <div class="x-line"></div><div class="x-line" style="width: 90%"></div><div class="x-line" style="width: 75%"></div>
                         <p class="x-cite">Citation verified · Indian Kanoon</p>
                         <div class="x-line" style="width: 85%"></div><div class="x-line" style="width: 60%"></div>
@@ -517,7 +520,7 @@
                           <i style="animation-delay: 0s"></i><i style="animation-delay: 0.1s"></i><i style="animation-delay: 0.2s"></i><i style="animation-delay: 0.3s"></i><i style="animation-delay: 0.4s"></i><i style="animation-delay: 0.5s"></i><i style="animation-delay: 0.6s"></i><i style="animation-delay: 0.3s"></i><i style="animation-delay: 0.1s"></i><i style="animation-delay: 0.45s"></i><i style="animation-delay: 0.2s"></i><i style="animation-delay: 0.35s"></i>
                         </div>
                       </div>
-                      <p class="x-cite" lang="hi" style="font-family: var(--x-dev)">"गवाह अगली तारीख़ पर पेश होगा, नोट जोड़ें"</p>
+                      <p class="x-cite i-en">"Witness will appear on the next date, add a note"</p><p class="x-cite i-hi" lang="hi" style="font-family: var(--x-dev)">"गवाह अगली तारीख़ पर पेश होगा, नोट जोड़ें"</p>
                       <div class="x-tile"><small>Scanned · OCR text ready</small><div class="x-line" style="margin-top: 10px"></div><div class="x-line" style="margin-top: 8px; width: 85%"></div><div class="x-line" style="margin-top: 8px; width: 55%"></div></div>
                     </div>
                   </div>
@@ -553,8 +556,7 @@
           <div class="x-wrap">
             <div class="x-head x-up">
               <p class="x-eyebrow">New in the app</p>
-              <h2 class="x-h2">Now live in the app</h2>
-              <p class="x-hi" lang="hi">अब ऐप में उपलब्ध</p>
+              <h2 class="x-h2"><span class="i-en">Now live in the app</span><span class="i-hi" lang="hi">अब ऐप में उपलब्ध</span></h2>
             </div>
             <div class="x-cards">
               <article class="x-card x-up" style="--i: 1"><span class="x-soon x-live">Live in app</span><h3 class="x-h3">Document review report</h3><p>Upload a document and get a structured review.</p></article>
@@ -569,26 +571,25 @@
           <div class="x-wrap">
             <div class="x-head x-head--c x-up">
               <p class="x-eyebrow">How it works</p>
-              <h2 class="x-h2">Up and running in three steps</h2>
-              <p class="x-hi" lang="hi">तीन आसान कदम</p>
+              <h2 class="x-h2"><span class="i-en">Up and running in three steps</span><span class="i-hi" lang="hi">तीन आसान कदम</span></h2>
             </div>
             <div class="x-steps">
               <article class="x-card x-step x-up" style="--i: 1">
                 <p class="x-step__n">1</p>
                 <h3 class="x-h3">Sign up with your mobile number</h3>
-                <p class="x-hi" lang="hi">मोबाइल नंबर से साइन अप करें</p>
+                <p class="x-hi i-hi" lang="hi">मोबाइल नंबर से साइन अप करें</p>
                 <p>Free plan with 10 cases, no time limit.</p>
               </article>
               <article class="x-card x-step x-up" style="--i: 2">
                 <p class="x-step__n">2</p>
                 <h3 class="x-h3">Add cases by CNR</h3>
-                <p class="x-hi" lang="hi">CNR डालें, डायरी खुद भरेगी</p>
+                <p class="x-hi i-hi" lang="hi">CNR डालें, डायरी खुद भरेगी</p>
                 <p>Your diary fills itself from eCourts.</p>
               </article>
               <article class="x-card x-step x-up" style="--i: 3">
                 <p class="x-step__n">3</p>
                 <h3 class="x-h3">Draft, research, get reminded</h3>
-                <p class="x-hi" lang="hi">ड्राफ्ट, रिसर्च और हर सुबह रिमाइंडर</p>
+                <p class="x-hi i-hi" lang="hi">ड्राफ्ट, रिसर्च और हर सुबह रिमाइंडर</p>
                 <p>Reminders arrive every morning at 07:00 AM.</p>
               </article>
             </div>
@@ -599,15 +600,15 @@
           <div class="x-wrap">
             <div class="x-head x-up">
               <p class="x-eyebrow">Free legal tools</p>
-              <h2 class="x-h2">Free tools for every advocate</h2>
-              <p class="x-hi" lang="hi">हर वकील के लिए मुफ़्त टूल</p>
-              <p class="x-sub">We publish only verified official data, so each tool goes live once its data is checked.</p>
+              <h2 class="x-h2"><span class="i-en">Free tools for every advocate</span><span class="i-hi" lang="hi">हर वकील के लिए मुफ़्त टूल</span></h2>
+              <p class="x-sub i-en">We publish only verified official data, so each tool goes live once its data is checked.</p>
+              <p class="x-sub i-hi" lang="hi">हम केवल सत्यापित आधिकारिक डेटा प्रकाशित करते हैं, इसलिए हर टूल उसका डेटा जांचने के बाद ही लाइव होता है।</p>
             </div>
             <div class="x-cards">
-              <article class="x-card x-up" style="--i: 1" id="ipc-bns"><span class="x-soon x-live">Free</span><h3 class="x-h3"><a href="ipc-to-bns.html">IPC → BNS conversion table</a></h3><p class="x-hi" lang="hi">IPC से BNS धारा तालिका</p><p>Find the BNS section for any IPC section. <a href="crpc-to-bnss.html">CrPC → BNSS</a> and <a href="evidence-act-to-bsa.html">Evidence → BSA</a> too, from official tables.</p></article>
-              <article class="x-card x-up" style="--i: 2" id="hc-vc"><span class="x-soon">Coming soon</span><h3 class="x-h3">High Court VC links</h3><p class="x-hi" lang="hi">हाई कोर्ट वीडियो कॉन्फ्रेंसिंग लिंक</p><p>Video-conferencing links for High Court benches.</p></article>
-              <article class="x-card x-up" style="--i: 3" id="hc-sites"><span class="x-soon x-live">Free</span><h3 class="x-h3"><a href="high-court-websites.html">High Court websites directory</a></h3><p class="x-hi" lang="hi">सभी हाई कोर्ट वेबसाइट</p><p>Official websites of all High Courts in one list, from eCourts.</p></article>
-              <article class="x-card x-up" style="--i: 4" id="formats"><span class="x-soon x-live">Free</span><h3 class="x-h3"><a href="legal-formats.html">Legal format guides</a></h3><p class="x-hi" lang="hi">हिंदी और अंग्रेज़ी में फ़ॉर्मेट</p><p>In Hindi and English:</p><ul><li><a href="legal-notice-format.html">Legal notice</a></li><li><a href="rental-agreement-format.html">Rental agreement</a></li><li><a href="nda-format.html">NDA</a></li><li><a href="affidavit-format.html">Affidavit</a></li><li><a href="vakalatnama-format.html">Vakalatnama</a></li><li><a href="adjournment-application-format.html">Adjournment application</a></li><li><a href="bail-application-format.html">Bail application</a></li><li><a href="reply-to-legal-notice-format.html">Reply to legal notice</a></li></ul></article>
+              <article class="x-card x-up" style="--i: 1" id="ipc-bns"><span class="x-soon x-live">Free</span><h3 class="x-h3"><a href="ipc-to-bns.html">IPC → BNS conversion table</a></h3><p class="x-hi i-hi" lang="hi">IPC से BNS धारा तालिका</p><p>Find the BNS section for any IPC section. <a href="crpc-to-bnss.html">CrPC → BNSS</a> and <a href="evidence-act-to-bsa.html">Evidence → BSA</a> too, from official tables.</p></article>
+              <article class="x-card x-up" style="--i: 2" id="hc-vc"><span class="x-soon">Coming soon</span><h3 class="x-h3">High Court VC links</h3><p class="x-hi i-hi" lang="hi">हाई कोर्ट वीडियो कॉन्फ्रेंसिंग लिंक</p><p>Video-conferencing links for High Court benches.</p></article>
+              <article class="x-card x-up" style="--i: 3" id="hc-sites"><span class="x-soon x-live">Free</span><h3 class="x-h3"><a href="high-court-websites.html">High Court websites directory</a></h3><p class="x-hi i-hi" lang="hi">सभी हाई कोर्ट वेबसाइट</p><p>Official websites of all High Courts in one list, from eCourts.</p></article>
+              <article class="x-card x-up" style="--i: 4" id="formats"><span class="x-soon x-live">Free</span><h3 class="x-h3"><a href="legal-formats.html">Legal format guides</a></h3><p class="x-hi i-hi" lang="hi">हिंदी और अंग्रेज़ी में फ़ॉर्मेट</p><p>In Hindi and English:</p><ul><li><a href="legal-notice-format.html">Legal notice</a></li><li><a href="rental-agreement-format.html">Rental agreement</a></li><li><a href="nda-format.html">NDA</a></li><li><a href="affidavit-format.html">Affidavit</a></li><li><a href="vakalatnama-format.html">Vakalatnama</a></li><li><a href="adjournment-application-format.html">Adjournment application</a></li><li><a href="bail-application-format.html">Bail application</a></li><li><a href="reply-to-legal-notice-format.html">Reply to legal notice</a></li></ul></article>
             </div>
           </div>
         </section>
@@ -616,9 +617,9 @@
           <div class="x-wrap">
             <div class="x-head x-up">
               <p class="x-eyebrow">Find an advocate</p>
-              <h2 class="x-h2">A public directory of verified advocates</h2>
-              <p class="x-hi" lang="hi">अपने शहर और कोर्ट के वकील खोजें</p>
-              <p class="x-sub">Search by city, court and practice area. It is opt-in: advocates choose to list their profile from the app.</p>
+              <h2 class="x-h2"><span class="i-en">A public directory of verified advocates</span><span class="i-hi" lang="hi">अपने शहर और कोर्ट के वकील खोजें</span></h2>
+              <p class="x-sub i-en">Search by city, court and practice area. It is opt-in: advocates choose to list their profile from the app.</p>
+              <p class="x-sub i-hi" lang="hi">शहर, कोर्ट और प्रैक्टिस क्षेत्र से वकील खोजें। यह वैकल्पिक है: वकील ऐप से खुद अपनी प्रोफ़ाइल सूचीबद्ध करते हैं।</p>
             </div>
             <form class="x-search x-up" aria-label="Sample advocate search" onsubmit="return false">
               <label><span>City</span><input type="text" placeholder="Beawar" disabled /></label>
@@ -657,8 +658,7 @@
           <div class="x-wrap x-sec-grid">
             <div class="x-head x-up">
               <p class="x-eyebrow">Security &amp; privacy</p>
-              <h2 class="x-h2">Your clients' trust stays with you</h2>
-              <p class="x-hi" lang="hi">आपका डेटा, सिर्फ़ आपका</p>
+              <h2 class="x-h2"><span class="i-en">Your clients' trust stays with you</span><span class="i-hi" lang="hi">आपका डेटा, सिर्फ़ आपका</span></h2>
             </div>
             <ul class="x-checks">
               <li class="x-up" style="--i: 1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg><div><b>Private to your account</b><span>Your case data is visible only to you.</span></div></li>
@@ -674,8 +674,7 @@
           <div class="x-wrap">
             <div class="x-head x-head--c x-up">
               <p class="x-eyebrow">Who it's for</p>
-              <h2 class="x-h2">Built for every desk in the courtroom</h2>
-              <p class="x-hi" lang="hi">हर वकील के लिए</p>
+              <h2 class="x-h2"><span class="i-en">Built for every desk in the courtroom</span><span class="i-hi" lang="hi">हर वकील के लिए</span></h2>
             </div>
             <div class="x-cards">
               <article class="x-card x-up" style="--i: 1"><h3 class="x-h3">Solo advocates</h3><p>Run your whole practice without a clerk.</p></article>
@@ -690,8 +689,7 @@
           <div class="x-wrap" style="text-align: center">
             <div class="x-head x-head--c x-up">
               <p class="x-eyebrow">Pricing</p>
-              <h2 class="x-h2">Simple plans, prices include GST</h2>
-              <p class="x-hi" lang="hi">सरल प्लान, GST सहित</p>
+              <h2 class="x-h2"><span class="i-en">Simple plans, prices include GST</span><span class="i-hi" lang="hi">सरल प्लान, GST सहित</span></h2>
             </div>
             <div class="x-toggle" role="group" aria-label="Billing period">
               <button type="button" data-bill="m" aria-pressed="true">Monthly</button>
@@ -758,8 +756,7 @@
           <div class="x-wrap">
             <div class="x-head x-head--c x-up">
               <p class="x-eyebrow">FAQ</p>
-              <h2 class="x-h2">Questions advocates ask</h2>
-              <p class="x-hi" lang="hi">अक्सर पूछे जाने वाले सवाल</p>
+              <h2 class="x-h2"><span class="i-en">Questions advocates ask</span><span class="i-hi" lang="hi">अक्सर पूछे जाने वाले सवाल</span></h2>
             </div>
             <div class="x-faq">
               <details><summary>Is it only for advocates?</summary><p>Yes. Advocate AI is built for practicing advocates. Law students and interns can use it to practise research and drafting.</p></details>
@@ -777,9 +774,9 @@
         <section class="x-sec" id="contact" style="padding-bottom: 0">
           <div class="x-wrap">
             <div class="x-cta x-up">
-              <h2 class="x-h2">Your next hearing, already in your diary</h2>
-              <p class="x-hi" lang="hi">आज ही मुफ़्त शुरू करें</p>
-              <p class="x-sub">10 cases free, no time limit. Questions? WhatsApp <a href="https://wa.me/919587733334" target="_blank" rel="noopener">+91 95877 33334</a>.</p>
+              <h2 class="x-h2"><span class="i-en">Your next hearing, already in your diary</span><span class="i-hi" lang="hi">आज ही मुफ़्त शुरू करें</span></h2>
+              <p class="x-sub i-en">10 cases free, no time limit. Questions? WhatsApp <a href="https://wa.me/919587733334" target="_blank" rel="noopener">+91 95877 33334</a>.</p>
+              <p class="x-sub i-hi" lang="hi">10 केस मुफ़्त, कोई समय सीमा नहीं। कोई सवाल? WhatsApp करें <a href="https://wa.me/919587733334" target="_blank" rel="noopener">+91 95877 33334</a>।</p>
               <div class="x-actions">
                 <a class="x-btn x-btn--gold" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Start free — 10 cases</a>
                 <a class="x-btn x-btn--onnavy" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Login</a>
@@ -797,8 +794,8 @@
                 <img class="x-mark" src="logo-mark.png" width="40" height="40" alt="" />
                 <span>Advocate AI</span>
               </a>
-              <p>Case diary, eCourts tracking and AI drafting for Indian advocates.</p>
-              <p lang="hi" style="font-family: var(--x-dev)">भारतीय वकीलों के लिए स्मार्ट ऐप</p>
+              <p class="i-en">Case diary, eCourts tracking and AI drafting for Indian advocates.</p>
+              <p class="i-hi" lang="hi" style="font-family: var(--x-dev)">भारतीय वकीलों के लिए स्मार्ट ऐप</p>
               <div class="x-play" aria-label="Google Play, coming soon">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19l10-9.5zM15.3 13.2l2.7 2.6-11 6.2zM15.3 10.8 7 2l11 6.2zM19.2 9l2.3 1.3c.8.5.8 1.9 0 2.4L19.2 15l-2.9-3z" /></svg>
                 <span><small>Coming soon</small><b>Google Play</b></span>

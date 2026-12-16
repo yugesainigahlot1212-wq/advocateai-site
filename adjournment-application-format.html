@@ -25,6 +25,9 @@
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Sans+Devanagari:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="lang.css" />
+    <script>try{if(localStorage.getItem("aai-lang")==="hi"){document.documentElement.classList.add("lang-hi");document.documentElement.lang="hi"}}catch(e){}</script>
+    <script src="lang.js" defer></script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://advocateai.co.in/"}, {"@type": "ListItem", "position": 2, "name": "Legal formats", "item": "https://advocateai.co.in/legal-formats.html"}, {"@type": "ListItem", "position": 3, "name": "Adjournment Application Format", "item": "https://advocateai.co.in/adjournment-application-format.html"}]}</script>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Under which law is adjournment granted in civil cases?", "acceptedAnswer": {"@type": "Answer", "text": "Order XVII of the Code of Civil Procedure, 1908. The court may adjourn for sufficient cause and may award costs. The proviso to Rule 1 says no more than three adjournments are to be granted to a party during the hearing of the suit."}}, {"@type": "Question", "name": "Which section of BNSS deals with adjournment in criminal cases?", "acceptedAnswer": {"@type": "Answer", "text": "Section 346 of the Bharatiya Nagarik Suraksha Sanhita, 2023, which corresponds to Section 309 of the old CrPC, deals with the power to postpone or adjourn proceedings."}}, {"@type": "Question", "name": "Does an adjournment application need an affidavit?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not, but attach proof of the reason, such as a medical certificate. The court may ask for an affidavit if it doubts the reason."}}, {"@type": "Question", "name": "Can the court impose costs for adjournment?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Courts often grant an adjournment subject to costs, especially when a party has sought time before."}}]}</script>
     <style>
@@ -359,7 +362,7 @@
       .t-sec li { margin: 6px 0; }
       .t-warn { margin-top: 28px; max-width: 860px; border-left: 4px solid var(--x-gold); background: var(--x-soft); padding: 14px 18px; border-radius: 0 12px 12px 0; font-size: 15px; line-height: 1.6; color: #22304f; }
       .t-warn p { margin: 0; }
-      .t-warn p + p { margin-top: 6px; font-family: var(--x-dev); }
+      .t-warn p.i-hi { font-family: var(--x-dev); line-height: 1.8; }
       .fmt { margin-top: 18px; border: 1px solid var(--x-line); border-radius: 14px; background: #fff; overflow: hidden; }
       .fmt__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px 10px 18px; background: var(--x-soft); border-bottom: 1px solid var(--x-line); }
       .fmt__bar h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--x-navy); }
@@ -415,6 +418,7 @@
             <a class="x-btn x-btn--out" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Login</a>
             <a class="x-btn x-btn--gold" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Start free</a>
           </div>
+          <div class="x-lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">English</button><span class="x-lang__sep" aria-hidden="true"></span><button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिंदी</button></div>
           <button class="x-burger" type="button" aria-expanded="false" aria-controls="x-drawer" aria-label="Menu"><span></span></button>
         </div>
         <div class="x-drawer" id="x-drawer">
@@ -438,18 +442,19 @@
             <div class="t-head">
               <nav class="t-crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="legal-formats.html">Legal formats</a> / Adjournment Application Format</nav>
               <p class="x-eyebrow">Legal format guide</p>
-              <h1 class="x-h1">Adjournment Application Format</h1>
-              <p class="x-hi" lang="hi">स्थगन प्रार्थना पत्र का प्रारूप</p>
-              <p class="t-meta">Updated December 2026 · English and Hindi (हिंदी) formats with a copy button</p>
+              <h1 class="x-h1"><span class="i-en">Adjournment Application Format</span><span class="i-hi" lang="hi">स्थगन प्रार्थना पत्र का प्रारूप</span></h1>
+              <p class="t-meta">Updated December 2026 · English and Hindi formats with a copy button</p>
             </div>
-            <p class="t-intro">An adjournment application asks the court to postpone a hearing to another date for a genuine reason, such as illness, a clash with another court, or a document that is not yet available. Adjournment is at the court&#x27;s discretion, so the reason should be specific and honest.</p>
-            <div class="t-box-hi" lang="hi">स्थगन प्रार्थना पत्र (तारीख़ की अर्ज़ी) द्वारा न्यायालय से किसी वास्तविक कारण, जैसे बीमारी, अन्य न्यायालय में व्यस्तता या दस्तावेज़ उपलब्ध न होने, के आधार पर सुनवाई आगे की तिथि पर करने का अनुरोध किया जाता है। स्थगन न्यायालय के विवेक पर है, अतः कारण स्पष्ट एवं सत्य होना चाहिए।</div>
-            <section class="t-sec"><h2>When is it used? <span class="x-hi" lang="hi">कब उपयोग होता है?</span></h2><ul><li>The advocate or party cannot attend because of illness or an unavoidable reason.</li><li>The advocate is engaged in another court at the same time.</li><li>A witness, document or certified copy is not yet available despite steps taken.</li></ul></section>
-            <section class="t-sec"><h2>Key points <span class="x-hi" lang="hi">मुख्य बातें</span></h2><ul><li>In civil suits, adjournments are governed by Order XVII of the Code of Civil Procedure, 1908. The court may grant time for sufficient cause and may impose costs, and the proviso to Rule 1 limits adjournments to not more than three times to a party during the hearing of the suit.</li><li>In criminal trials and inquiries, the power to postpone or adjourn proceedings is in Section 346 of the Bharatiya Nagarik Suraksha Sanhita, 2023 (earlier Section 309 CrPC).</li><li>Give the specific reason and attach proof where possible (medical certificate, cause list of the other court).</li><li>Mention the next date fixed and the stage of the case; ask for a short date.</li><li>Courts may refuse repeated or vague requests, or allow them only on costs.</li></ul></section>
-            <section class="t-sec"><h2>Stamp paper and notary <span class="x-hi" lang="hi">स्टाम्प पेपर एवं नोटरी</span></h2><p>No stamp paper is needed. Some courts require a court-fee stamp on applications under local rules; check the practice of your court. An affidavit is usually needed only if the court asks for one or the reason is disputed.</p></section>
-            <div class="t-warn"><p><strong>Note:</strong> This is a general format for reference. Adapt to your facts and the applicable law and court rules before use.</p><p lang="hi">यह केवल संदर्भ हेतु सामान्य प्रारूप है। उपयोग से पहले इसे अपने तथ्यों, लागू विधि एवं न्यायालय के नियमों के अनुसार बदलें।</p></div>
-            <section class="t-sec" id="english"><h2>Format in English <span class="x-hi" lang="hi">अंग्रेज़ी में प्रारूप</span></h2>
-              <div class="fmt"><div class="fmt__bar"><h3>Adjournment application — English</h3><button class="fmt__copy" type="button" data-target="fmt-en" hidden>Copy</button></div><pre id="fmt-en" lang="en">IN THE COURT OF [name of court], [PLACE]
+            <p class="t-intro i-en">An adjournment application asks the court to postpone a hearing to another date for a genuine reason, such as illness, a clash with another court, or a document that is not yet available. Adjournment is at the court&#x27;s discretion, so the reason should be specific and honest.</p>
+            <p class="t-intro i-hi" lang="hi">स्थगन प्रार्थना पत्र (तारीख़ की अर्ज़ी) द्वारा न्यायालय से किसी वास्तविक कारण, जैसे बीमारी, अन्य न्यायालय में व्यस्तता या दस्तावेज़ उपलब्ध न होने, के आधार पर सुनवाई आगे की तिथि पर करने का अनुरोध किया जाता है। स्थगन न्यायालय के विवेक पर है, अतः कारण स्पष्ट एवं सत्य होना चाहिए।</p>
+            <section class="t-sec"><h2><span class="i-en">When is it used?</span><span class="i-hi" lang="hi">कब उपयोग होता है?</span></h2><ul><li>The advocate or party cannot attend because of illness or an unavoidable reason.</li><li>The advocate is engaged in another court at the same time.</li><li>A witness, document or certified copy is not yet available despite steps taken.</li></ul></section>
+            <section class="t-sec"><h2><span class="i-en">Key points</span><span class="i-hi" lang="hi">मुख्य बातें</span></h2><ul><li>In civil suits, adjournments are governed by Order XVII of the Code of Civil Procedure, 1908. The court may grant time for sufficient cause and may impose costs, and the proviso to Rule 1 limits adjournments to not more than three times to a party during the hearing of the suit.</li><li>In criminal trials and inquiries, the power to postpone or adjourn proceedings is in Section 346 of the Bharatiya Nagarik Suraksha Sanhita, 2023 (earlier Section 309 CrPC).</li><li>Give the specific reason and attach proof where possible (medical certificate, cause list of the other court).</li><li>Mention the next date fixed and the stage of the case; ask for a short date.</li><li>Courts may refuse repeated or vague requests, or allow them only on costs.</li></ul></section>
+            <section class="t-sec"><h2><span class="i-en">Stamp paper and notary</span><span class="i-hi" lang="hi">स्टाम्प पेपर एवं नोटरी</span></h2><p>No stamp paper is needed. Some courts require a court-fee stamp on applications under local rules; check the practice of your court. An affidavit is usually needed only if the court asks for one or the reason is disputed.</p></section>
+            <div class="t-warn"><p class="i-en"><strong>Note:</strong> This is a general format for reference. Adapt to your facts and the applicable law and court rules before use.</p><p class="i-hi" lang="hi"><strong>ध्यान दें:</strong> यह केवल संदर्भ हेतु सामान्य प्रारूप है। उपयोग से पहले इसे अपने तथ्यों, लागू विधि एवं न्यायालय के नियमों के अनुसार बदलें।</p></div>
+            <section class="t-sec fmt-tabs" id="format"><h2><span class="i-en">The format</span><span class="i-hi" lang="hi">प्रारूप</span></h2>
+              <div class="fmt-tabs__list" role="tablist" aria-label="Format language"><button type="button" role="tab" id="tab-en" data-tab="en" aria-controls="english" aria-selected="true">English format</button><button type="button" role="tab" id="tab-hi" data-tab="hi" lang="hi" aria-controls="hindi" aria-selected="false" tabindex="-1">हिंदी प्रारूप</button></div>
+              <div class="fmt-tabs__panel" id="english" data-panel="en" role="tabpanel" aria-labelledby="tab-en">
+                <div class="fmt"><div class="fmt__bar"><h3>Adjournment application — English</h3><button class="fmt__copy" type="button" data-target="fmt-en" hidden>Copy</button></div><pre id="fmt-en" lang="en">IN THE COURT OF [name of court], [PLACE]
 
 [Case type] No. [__] of [year]
 Next date: [DD/MM/YYYY]    Stage: [e.g. evidence / arguments]
@@ -482,9 +487,9 @@ Date: [DD/MM/YYYY]
 [Signature]
 [Name of Advocate / Applicant]
 Advocate for the [plaintiff / defendant / accused]</pre></div>
-            </section>
-            <section class="t-sec" id="hindi"><h2>Format in Hindi <span class="x-hi" lang="hi">हिंदी में प्रारूप</span></h2>
-              <div class="fmt"><div class="fmt__bar"><h3 lang="hi">स्थगन प्रार्थना पत्र — हिंदी</h3><button class="fmt__copy" type="button" data-target="fmt-hi" hidden>कॉपी करें</button></div><pre id="fmt-hi" lang="hi">न्यायालय [न्यायालय का नाम], [स्थान]
+              </div>
+              <div class="fmt-tabs__panel" id="hindi" data-panel="hi" role="tabpanel" aria-labelledby="tab-hi">
+                <div class="fmt"><div class="fmt__bar"><h3 lang="hi">स्थगन प्रार्थना पत्र — हिंदी</h3><button class="fmt__copy" type="button" data-target="fmt-hi" lang="hi" hidden>कॉपी करें</button></div><pre id="fmt-hi" lang="hi">न्यायालय [न्यायालय का नाम], [स्थान]
 
 [मामले का प्रकार] सं. [__] वर्ष [वर्ष]
 आगामी तिथि: [दिन/माह/वर्ष]    प्रक्रम: [जैसे साक्ष्य / बहस]
@@ -519,11 +524,12 @@ Advocate for the [plaintiff / defendant / accused]</pre></div>
 [हस्ताक्षर]
 [अधिवक्ता / प्रार्थी का नाम]
 अधिवक्ता [वादी / प्रतिवादी / अभियुक्त]</pre></div>
+              </div>
             </section>
-            <div class="t-warn"><p>This is a general format for reference. Adapt to your facts and the applicable law and court rules before use.</p><p lang="hi">यह केवल संदर्भ हेतु सामान्य प्रारूप है। उपयोग से पहले इसे अपने तथ्यों, लागू विधि एवं न्यायालय के नियमों के अनुसार बदलें।</p></div>
-            <div class="t-cta"><div><h2>Draft this in 30 seconds with AI Draft — Start free</h2><p>Fill in your client&#x27;s facts and get a ready draft in English or Hindi, saved to your case diary.</p><p class="x-hi" lang="hi">AI ड्राफ्ट से 30 सेकंड में ड्राफ्ट बनाएं — मुफ़्त शुरू करें</p></div><a class="x-btn x-btn--gold" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Start free</a></div>
+            <div class="t-warn"><p class="i-en">This is a general format for reference. Adapt to your facts and the applicable law and court rules before use.</p><p class="i-hi" lang="hi">यह केवल संदर्भ हेतु सामान्य प्रारूप है। उपयोग से पहले इसे अपने तथ्यों, लागू विधि एवं न्यायालय के नियमों के अनुसार बदलें।</p></div>
+            <div class="t-cta"><div><h2>Draft this in 30 seconds with AI Draft — Start free</h2><p class="i-en">Fill in your client&#x27;s facts and get a ready draft in English or Hindi, saved to your case diary.</p><p class="x-hi i-hi" lang="hi">AI ड्राफ्ट से 30 सेकंड में ड्राफ्ट बनाएं — मुफ़्त शुरू करें</p></div><a class="x-btn x-btn--gold" href="https://app.advocateai.co.in" target="_blank" rel="noopener">Start free</a></div>
 
-            <section class="t-sec"><h2>Frequently asked questions <span class="x-hi" lang="hi">अक्सर पूछे जाने वाले प्रश्न</span></h2><div class="t-faq"><details><summary>Under which law is adjournment granted in civil cases?</summary><p>Order XVII of the Code of Civil Procedure, 1908. The court may adjourn for sufficient cause and may award costs. The proviso to Rule 1 says no more than three adjournments are to be granted to a party during the hearing of the suit.</p></details><details><summary>Which section of BNSS deals with adjournment in criminal cases?</summary><p>Section 346 of the Bharatiya Nagarik Suraksha Sanhita, 2023, which corresponds to Section 309 of the old CrPC, deals with the power to postpone or adjourn proceedings.</p></details><details><summary>Does an adjournment application need an affidavit?</summary><p>Usually not, but attach proof of the reason, such as a medical certificate. The court may ask for an affidavit if it doubts the reason.</p></details><details><summary>Can the court impose costs for adjournment?</summary><p>Yes. Courts often grant an adjournment subject to costs, especially when a party has sought time before.</p></details></div></section>
+            <section class="t-sec"><h2><span class="i-en">Frequently asked questions</span><span class="i-hi" lang="hi">अक्सर पूछे जाने वाले प्रश्न</span></h2><div class="t-faq"><details><summary>Under which law is adjournment granted in civil cases?</summary><p>Order XVII of the Code of Civil Procedure, 1908. The court may adjourn for sufficient cause and may award costs. The proviso to Rule 1 says no more than three adjournments are to be granted to a party during the hearing of the suit.</p></details><details><summary>Which section of BNSS deals with adjournment in criminal cases?</summary><p>Section 346 of the Bharatiya Nagarik Suraksha Sanhita, 2023, which corresponds to Section 309 of the old CrPC, deals with the power to postpone or adjourn proceedings.</p></details><details><summary>Does an adjournment application need an affidavit?</summary><p>Usually not, but attach proof of the reason, such as a medical certificate. The court may ask for an affidavit if it doubts the reason.</p></details><details><summary>Can the court impose costs for adjournment?</summary><p>Yes. Courts often grant an adjournment subject to costs, especially when a party has sought time before.</p></details></div></section>
 
             <p class="t-related">More formats: <a href="legal-notice-format.html">Legal notice</a> · <a href="reply-to-legal-notice-format.html">Reply to legal notice</a> · <a href="rental-agreement-format.html">Rental agreement</a> · <a href="nda-format.html">NDA</a> · <a href="affidavit-format.html">Affidavit</a> · <a href="vakalatnama-format.html">Vakalatnama</a> · <a href="bail-application-format.html">Bail application</a> · <a href="legal-formats.html">All legal formats</a></p>
           </div>
@@ -538,8 +544,8 @@ Advocate for the [plaintiff / defendant / accused]</pre></div>
                 <img class="x-mark" src="logo-mark.png" width="40" height="40" alt="" />
                 <span>Advocate AI</span>
               </a>
-              <p>Case diary, eCourts tracking and AI drafting for Indian advocates.</p>
-              <p lang="hi" style="font-family: var(--x-dev)">भारतीय वकीलों के लिए स्मार्ट ऐप</p>
+              <p class="i-en">Case diary, eCourts tracking and AI drafting for Indian advocates.</p>
+              <p class="i-hi" lang="hi" style="font-family: var(--x-dev)">भारतीय वकीलों के लिए स्मार्ट ऐप</p>
               <div class="x-play" aria-label="Google Play, coming soon">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.5v19l10-9.5zM15.3 13.2l2.7 2.6-11 6.2zM15.3 10.8 7 2l11 6.2zM19.2 9l2.3 1.3c.8.5.8 1.9 0 2.4L19.2 15l-2.9-3z" /></svg>
                 <span><small>Coming soon</small><b>Google Play</b></span>
