@@ -167,6 +167,9 @@
       .x-card { border: 1px solid var(--x-line); border-radius: var(--r-l); background: #fff; padding: 24px; box-shadow: var(--x-shadow); transition: transform var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out); }
       .x-card:hover { transform: translateY(-3px); box-shadow: var(--x-shadow-lg); border-color: #d9dfea; }
       .x-card h3 { margin: 12px 0 0; }
+      .x-card h3 a { text-decoration: none; }
+      .x-card h3 a:hover, .x-card p a:hover, .x-card li a:hover { color: var(--x-gold-text); }
+      .x-card p a, .x-card li a { text-decoration: underline; text-decoration-color: #d8c79c; text-underline-offset: 3px; }
       .x-card p { margin: 10px 0 0; color: var(--x-muted); font-size: 14.5px; line-height: 1.55; }
       .x-card .x-hi { font-size: 14px; margin-top: 8px; }
       .x-card ul { margin: 12px 0 0; padding-left: 18px; color: var(--x-muted); font-size: 14px; line-height: 1.7; }
@@ -601,10 +604,10 @@
               <p class="x-sub">We publish only verified official data, so each tool goes live once its data is checked.</p>
             </div>
             <div class="x-cards">
-              <article class="x-card x-up" style="--i: 1" id="ipc-bns"><span class="x-soon x-live">Live in app</span><h3 class="x-h3">IPC → BNS conversion table</h3><p class="x-hi" lang="hi">IPC से BNS धारा तालिका</p><p>Find the BNS section for any IPC section. CrPC → BNSS and Evidence → BSA too, from official tables.</p></article>
+              <article class="x-card x-up" style="--i: 1" id="ipc-bns"><span class="x-soon x-live">Free</span><h3 class="x-h3"><a href="ipc-to-bns.html">IPC → BNS conversion table</a></h3><p class="x-hi" lang="hi">IPC से BNS धारा तालिका</p><p>Find the BNS section for any IPC section. <a href="crpc-to-bnss.html">CrPC → BNSS</a> and <a href="evidence-act-to-bsa.html">Evidence → BSA</a> too, from official tables.</p></article>
               <article class="x-card x-up" style="--i: 2" id="hc-vc"><span class="x-soon">Coming soon</span><h3 class="x-h3">High Court VC links</h3><p class="x-hi" lang="hi">हाई कोर्ट वीडियो कॉन्फ्रेंसिंग लिंक</p><p>Video-conferencing links for High Court benches.</p></article>
-              <article class="x-card x-up" style="--i: 3" id="hc-sites"><span class="x-soon x-live">Live in app</span><h3 class="x-h3">High Court websites directory</h3><p class="x-hi" lang="hi">सभी हाई कोर्ट वेबसाइट</p><p>Official websites of all High Courts in one list, from eCourts.</p></article>
-              <article class="x-card x-up" style="--i: 4" id="formats"><span class="x-soon">Coming soon</span><h3 class="x-h3">Legal format guides</h3><p class="x-hi" lang="hi">हिंदी और अंग्रेज़ी में फ़ॉर्मेट</p><p>In Hindi and English:</p><ul><li>Legal notice</li><li>Rental agreement</li><li>NDA</li><li>Affidavit</li><li>Vakalatnama</li><li>Adjournment application</li></ul></article>
+              <article class="x-card x-up" style="--i: 3" id="hc-sites"><span class="x-soon x-live">Free</span><h3 class="x-h3"><a href="high-court-websites.html">High Court websites directory</a></h3><p class="x-hi" lang="hi">सभी हाई कोर्ट वेबसाइट</p><p>Official websites of all High Courts in one list, from eCourts.</p></article>
+              <article class="x-card x-up" style="--i: 4" id="formats"><span class="x-soon x-live">Free</span><h3 class="x-h3"><a href="legal-formats.html">Legal format guides</a></h3><p class="x-hi" lang="hi">हिंदी और अंग्रेज़ी में फ़ॉर्मेट</p><p>In Hindi and English:</p><ul><li><a href="legal-notice-format.html">Legal notice</a></li><li><a href="rental-agreement-format.html">Rental agreement</a></li><li><a href="nda-format.html">NDA</a></li><li><a href="affidavit-format.html">Affidavit</a></li><li><a href="vakalatnama-format.html">Vakalatnama</a></li><li><a href="adjournment-application-format.html">Adjournment application</a></li><li><a href="bail-application-format.html">Bail application</a></li><li><a href="reply-to-legal-notice-format.html">Reply to legal notice</a></li></ul></article>
             </div>
           </div>
         </section>
@@ -807,9 +810,9 @@
                 <li><a href="#features">Case diary app for advocates</a></li>
                 <li><a href="#features">eCourts CNR case tracker</a></li>
                 <li><a href="#features">AI legal drafting in Hindi</a></li>
-                <li><a href="#features">Bail application draft</a></li>
-                <li><a href="#features">Legal notice draft</a></li>
-                <li><a href="#features">Vakalatnama format</a></li>
+                <li><a href="bail-application-format.html">Bail application draft</a></li>
+                <li><a href="legal-notice-format.html">Legal notice draft</a></li>
+                <li><a href="vakalatnama-format.html">Vakalatnama format</a></li>
                 <li><a href="#features">Cause list app</a></li>
                 <li><a href="#features">Advocate fees tracker</a></li>
                 <li><a href="#directory">Find an advocate</a></li>
@@ -820,13 +823,15 @@
               <h3>Guides</h3>
               <ul>
                 <li><a href="#how">How to track case by CNR</a></li>
-                <li><a href="#formats">Adjournment application format</a></li>
-                <li><a href="#ipc-bns">IPC to BNS table</a></li>
+                <li><a href="adjournment-application-format.html">Adjournment application format</a></li>
+                <li><a href="ipc-to-bns.html">IPC to BNS table</a></li>
+                <li><a href="crpc-to-bnss.html">CrPC to BNSS table</a></li>
+                <li><a href="evidence-act-to-bsa.html">Evidence Act to BSA table</a></li>
                 <li><a href="#features">Legal research with AI</a></li>
                 <li><a href="#tools">Free legal tools</a></li>
                 <li><a href="#hc-vc">High Court VC links</a></li>
-                <li><a href="#hc-sites">High Court websites directory</a></li>
-                <li><a href="#formats">Legal formats in Hindi &amp; English</a></li>
+                <li><a href="high-court-websites.html">High Court websites directory</a></li>
+                <li><a href="legal-formats.html">Legal formats in Hindi &amp; English</a></li>
               </ul>
             </div>
             <div>
